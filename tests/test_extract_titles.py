@@ -3,7 +3,7 @@
 The script inspects the filesystem only *structurally* (os.listdir / isdir /
 isfile) and classifies discs by **name**; it never reads disc contents. So these
 tests reconstruct an empty skeleton filesystem from a `find -printf '%y\\t%p\\n'`
-listing (see TESTING.md) and run the real functions against it -- no logic is
+listing (see TESTING.md) and run the real phases against it -- no logic is
 re-implemented here.
 
 The big regression case is `test_golden_nothing_to_do`: a real snapshot of the
@@ -26,8 +26,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 # Helpers
 # --------------------------------------------------------------------------- #
 def load_et():
-    """Load a *fresh* copy of the module so the module-level title dicts start
-    empty for every test."""
+    """Load a fresh copy of the module for each test."""
     spec = importlib.util.spec_from_file_location(
         "extract_titles_under_test", REPO / "extract_titles.py"
     )
@@ -65,34 +64,32 @@ def build_from_fixture(name, root):
     return build_skeleton((FIXTURES / name).read_text(), root)
 
 
-def run_discovery(et, discs_root, monkeypatch):
-    """Run the real discovery phase against a reconstructed library and return
-    copies of the (uhd, hd, sd) title dicts."""
+def discover(et, discs_root, monkeypatch):
+    """Run the real discovery phase against a reconstructed library."""
     monkeypatch.chdir(discs_root)
     et.BACKUP_DIR = "."
-    et.uhd_titles.clear()
-    et.hd_titles.clear()
-    et.sd_titles.clear()
-    with contextlib.redirect_stdout(io.StringIO()):
-        et.discover_dir(".")
-    return dict(et.uhd_titles), dict(et.hd_titles), dict(et.sd_titles)
+    return et.discover(".")
+
+
+def keys(et, discs, quality):
+    """Sorted, de-duplicated dedup-keys at a given quality."""
+    return sorted({d.key for d in discs if d.quality is quality})
 
 
 def run_main(et, discs_root, service_dirs, extract_dir, monkeypatch):
-    """Run the real main() (dry-run) and return its stdout."""
+    """Run the real main() via the --dry-run CLI and return its stdout."""
     monkeypatch.chdir(discs_root)
-    et.do_it = False  # never actually rip
     et.BACKUP_DIR = "."
     et.EXTRACT_DIR = str(extract_dir)
     et.SERVICE_DIRS = [str(s) for s in service_dirs]
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        et.main()
+        et.main(["--dry-run"])
     return buf.getvalue()
 
 
 def extract_lines(output):
-    """The 'N of M: Extract <movie> from <path>' lines main() prints per rip."""
+    """The 'N of M: Extract <movie> from <path>' lines emitted per rip."""
     return [l for l in output.splitlines() if ": Extract " in l]
 
 
@@ -103,9 +100,8 @@ def test_golden_nothing_to_do(et, tmp_path, monkeypatch):
     """Snapshot of the real 'up to date' library: every deduped winner is
     already served, so the script must rip nothing.
 
-    This is the high-value regression: it exercises classification, the skip
-    markers, UHD>HD>SD dedup, and the already-serving skip across both service
-    dirs all at once.
+    Exercises classification, the skip markers, UHD>HD>SD dedup, and the
+    already-serving skip across both service dirs all at once.
     """
     discs = build_from_fixture("Discs-Movies.txt", tmp_path / "discs")
     srv_movies = build_from_fixture("Service-Movies.txt", tmp_path / "srv-movies")
@@ -121,16 +117,12 @@ def test_golden_nothing_to_do(et, tmp_path, monkeypatch):
 def test_golden_discovery_counts(et, tmp_path, monkeypatch):
     """Pin the discovered/deduped counts for the snapshot library so an
     accidental change in classification is caught explicitly."""
-    discs = build_from_fixture("Discs-Movies.txt", tmp_path / "discs")
-    uhd, hd, sd = run_discovery(et, discs, monkeypatch)
+    discs = discover(et, build_from_fixture("Discs-Movies.txt", tmp_path / "discs"), monkeypatch)
 
-    assert (len(uhd), len(hd), len(sd)) == (149, 255, 145)
-
-    winners = {}
-    for d in (uhd, hd, sd):
-        for key, path in d.items():
-            winners.setdefault(key, path)
-    assert len(winners) == 403
+    assert len(keys(et, discs, et.Quality.UHD)) == 149
+    assert len(keys(et, discs, et.Quality.HD)) == 255
+    assert len(keys(et, discs, et.Quality.SD)) == 145
+    assert len(et.deduplicate(discs)) == 403
 
 
 # --------------------------------------------------------------------------- #
@@ -145,25 +137,23 @@ d\t./Movie B (1991) (HD)
 d\t./Movie B (1991) (HD)/BDMV
 f\t./Movie C (1992) (SD).iso
 """
-    discs = build_skeleton(listing, tmp_path / "discs")
-    uhd, hd, sd = run_discovery(et, discs, monkeypatch)
+    discs = discover(et, build_skeleton(listing, tmp_path / "discs"), monkeypatch)
 
-    assert list(uhd) == ["./Movie A (1990)"]
-    assert list(hd) == ["./Movie B (1991)"]
-    assert list(sd) == ["./Movie C (1992)"]
+    assert keys(et, discs, et.Quality.UHD) == ["./Movie A (1990)"]
+    assert keys(et, discs, et.Quality.HD) == ["./Movie B (1991)"]
+    assert keys(et, discs, et.Quality.SD) == ["./Movie C (1992)"]
 
 
 def test_unpacked_dvd_with_video_ts_is_not_a_bluray(et, tmp_path, monkeypatch):
     """A folder with VIDEO_TS but no BDMV and no .iso is not classified as a
-    disc by discovery (it is only handled later, in main, for an .iso entry)."""
+    disc by discovery (it is only handled when its name ends in .iso)."""
     listing = """\
 d\t.
 d\t./Plain Folder (HD)
 d\t./Plain Folder (HD)/VIDEO_TS
 """
-    discs = build_skeleton(listing, tmp_path / "discs")
-    uhd, hd, sd = run_discovery(et, discs, monkeypatch)
-    assert (uhd, hd, sd) == ({}, {}, {})
+    discs = discover(et, build_skeleton(listing, tmp_path / "discs"), monkeypatch)
+    assert discs == []
 
 
 # --------------------------------------------------------------------------- #
@@ -172,6 +162,7 @@ d\t./Plain Folder (HD)/VIDEO_TS
 SKIP_FOLDERS = [
     "Movie (HD) (Broken)",
     "Movie (HD) (Bonus Disc)",
+    "Movie (HD) (Bonus Disc 2 - The Unseen)",  # numbered/elaborated variant
     "Movie (HD) (Fullscreen)",
     "Movie (HD) (Interactive)",
     "Movie (HD) (Side A)",
@@ -186,16 +177,14 @@ SKIP_FOLDERS = [
 @pytest.mark.parametrize("name", SKIP_FOLDERS)
 def test_skip_markers_bluray(et, tmp_path, monkeypatch, name):
     listing = f"d\t.\nd\t./{name}\nd\t./{name}/BDMV\n"
-    discs = build_skeleton(listing, tmp_path / "discs")
-    uhd, hd, sd = run_discovery(et, discs, monkeypatch)
-    assert (uhd, hd, sd) == ({}, {}, {}), f"{name!r} should be skipped"
+    discs = discover(et, build_skeleton(listing, tmp_path / "discs"), monkeypatch)
+    assert discs == [], f"{name!r} should be skipped"
 
 
 def test_skip_marker_on_iso(et, tmp_path, monkeypatch):
     listing = "d\t.\nf\t./Movie (SD) (Bonus Disc).iso\n"
-    discs = build_skeleton(listing, tmp_path / "discs")
-    uhd, hd, sd = run_discovery(et, discs, monkeypatch)
-    assert sd == {}
+    discs = discover(et, build_skeleton(listing, tmp_path / "discs"), monkeypatch)
+    assert discs == []
 
 
 # --------------------------------------------------------------------------- #
@@ -248,17 +237,17 @@ d\t./Some Film (1980) (Criterion Collection) (UHD)/BDMV
 d\t./Some Film (1980) (HD)
 d\t./Some Film (1980) (HD)/BDMV
 """
-    discs = build_skeleton(listing, tmp_path / "discs")
-    uhd, hd, sd = run_discovery(et, discs, monkeypatch)
-    assert list(uhd) == ["./Some Film (1980)"]
-    assert list(hd) == ["./Some Film (1980)"]
+    root = build_skeleton(listing, tmp_path / "discs")
+    discs = discover(et, root, monkeypatch)
+    assert keys(et, discs, et.Quality.UHD) == ["./Some Film (1980)"]
+    assert keys(et, discs, et.Quality.HD) == ["./Some Film (1980)"]
 
-    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch)
+    out = run_main(et, root, [], tmp_path / "extract", monkeypatch)
     assert len(extract_lines(out)) == 1  # deduped to a single title
 
 
 # --------------------------------------------------------------------------- #
-# Already-serving skip
+# Already-serving / already-extracted skip
 # --------------------------------------------------------------------------- #
 def test_skips_already_served_title(et, tmp_path, monkeypatch):
     listing = """\
@@ -290,6 +279,70 @@ d\t./Pending Movie (2000) (UHD)/BDMV
     assert extract_lines(out) == []
 
 
-# NOTE: behavior that doesn't exist yet (warn on an unmarked BDMV folder,
-# synthesize (SD) for an unmarked .iso) is tracked in TODO.md. Tests for those
-# will be added alongside their implementation, not before.
+# --------------------------------------------------------------------------- #
+# Bonus-disc skip widening (M1): numbered variants are skipped, and a numbered
+# bonus disc no longer collides with its feature's dedup key.
+# --------------------------------------------------------------------------- #
+def test_numbered_bonus_disc_does_not_collide_with_feature(et, tmp_path, monkeypatch):
+    listing = """\
+d\t.
+d\t./Citizen Kane (1941) (HD)
+d\t./Citizen Kane (1941) (HD)/BDMV
+d\t./Citizen Kane (1941) (HD) (Bonus Disc 1)
+d\t./Citizen Kane (1941) (HD) (Bonus Disc 1)/BDMV
+"""
+    discs = discover(et, build_skeleton(listing, tmp_path / "discs"), monkeypatch)
+    # Only the feature is discovered; the numbered bonus disc is skipped.
+    assert [d.name for d in discs] == ["Citizen Kane (1941) (HD)"]
+
+
+# --------------------------------------------------------------------------- #
+# Extraction seam: the makemkvcon invocation (--dry-run vs real) and argv.
+# --------------------------------------------------------------------------- #
+def _stub_runner(et, monkeypatch):
+    """Record makemkvcon argv; stub out the real side effects."""
+    recorded = []
+    monkeypatch.setattr(et.subprocess, "run", lambda args, **k: recorded.append(args))
+    monkeypatch.setattr(et.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(et.os, "makedirs", lambda *a, **k: None)
+    monkeypatch.setattr(et.os, "rename", lambda *a, **k: None)
+    return recorded
+
+
+def test_makemkvcon_iso_source_argv(et, tmp_path, monkeypatch):
+    recorded = _stub_runner(et, monkeypatch)
+    out = str(tmp_path / "Movie (SD)")
+    et.makemkvcon("./Movie (SD).iso", out, dry_run=False)
+    assert recorded == [[et.MAKEMKVCON, "mkv", "iso:./Movie (SD).iso", "all", out + ".temp"]]
+
+
+def test_makemkvcon_bdmv_file_source_argv(et, tmp_path, monkeypatch):
+    recorded = _stub_runner(et, monkeypatch)
+    out = str(tmp_path / "Movie (HD)")
+    et.makemkvcon("./Movie (HD)/BDMV", out, dry_run=False)
+    assert recorded == [[et.MAKEMKVCON, "mkv", "file:./Movie (HD)/BDMV", "all", out + ".temp"]]
+
+
+def test_makemkvcon_dry_run_does_not_invoke_subprocess(et, tmp_path, monkeypatch):
+    recorded = _stub_runner(et, monkeypatch)
+    et.makemkvcon("./Movie (SD).iso", str(tmp_path / "out"), dry_run=True)
+    assert recorded == []
+
+
+def test_default_invocation_executes(et, tmp_path, monkeypatch):
+    """No --dry-run => the script actually invokes makemkvcon (polarity check)."""
+    listing = "d\t.\nd\t./Movie (2000) (UHD)\nd\t./Movie (2000) (UHD)/BDMV\n"
+    monkeypatch.chdir(build_skeleton(listing, tmp_path / "discs"))
+    et.BACKUP_DIR = "."
+    et.EXTRACT_DIR = str(tmp_path / "extract")
+    et.SERVICE_DIRS = []
+    recorded = _stub_runner(et, monkeypatch)
+    with contextlib.redirect_stdout(io.StringIO()):
+        et.main([])  # default: execute
+    assert recorded == [[et.MAKEMKVCON, "mkv", "file:./Movie (2000) (UHD)/BDMV",
+                         "all", str(tmp_path / "extract" / "Movie (2000) (UHD)") + ".temp"]]
+
+
+# NOTE: behavior that doesn't exist yet (the diagnostics/problems report — warn on
+# unmarked BDMV / unparsable Television span; synthesize (SD) for an unmarked .iso)
+# is tracked in TODO.md / DECISIONS.md and will be tested alongside M6, not before.

@@ -157,8 +157,6 @@ d	./Charlies Angels (2000) (HD)
 d	./Charlies Angels (2000) (HD)/BDMV
 d	./Charlies Angels (2000) (UHD)
 d	./Charlies Angels (2000) (UHD)/BDMV
-d	./Charlies Angels (2000) (UHD)/MAKEMKV
-d	./Charlies Angels (2000) (UHD)/MAKEMKV/BDMV
 d	./Children of Men (2006) (HD)
 d	./Children of Men (2006) (HD)/BDMV
 d	./Chinatown (1974) (UHD)

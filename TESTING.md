@@ -103,7 +103,7 @@ python3 -m pytest tests/ -v
 tests/
 ├── fixtures/
 │   ├── Discs-Movies.txt         # pruned snapshot of the input disc library
-│   ├── Discs-Television.txt     # pruned snapshot of the TV disc library
+│   ├── Discs-Television.txt     # pruned snapshot of the Television disc library
 │   ├── Service-Movies.txt       # served titles -> Movies/Rips
 │   └── Service-Movies-Anime.txt # served titles -> Movies - Anime/Rips
 └── test_extract_titles.py
