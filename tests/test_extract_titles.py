@@ -343,6 +343,94 @@ def test_default_invocation_executes(et, tmp_path, monkeypatch):
                          "all", str(tmp_path / "extract" / "Movie (2000) (UHD)") + ".temp"]]
 
 
+# --------------------------------------------------------------------------- #
+# Television discovery (M3): show-vs-movie, fidelity resolution, span parsing
+# --------------------------------------------------------------------------- #
+def television(discs, et):
+    return [d for d in discs if d.media is et.Media.TELEVISION]
+
+
+def test_television_discovery_counts(et, tmp_path, monkeypatch):
+    """Pin Television discovery against the real fixture."""
+    discs = discover(et, build_from_fixture("Discs-Television.txt", tmp_path / "discs"), monkeypatch)
+    tv = television(discs, et)
+    assert len(tv) == 388
+    assert len({d.key for d in tv}) == 60          # distinct shows
+    assert sum(1 for d in tv if d.span is None) == 41  # discs needing a range (M6)
+    assert all(d.quality is not None and d.show for d in tv)
+    # No movie should be misclassified as Television (or vice-versa).
+    assert [d for d in discs if d.media is et.Media.MOVIE] == []
+
+
+def test_movies_fixture_has_no_television(et, tmp_path, monkeypatch):
+    discs = discover(et, build_from_fixture("Discs-Movies.txt", tmp_path / "discs"), monkeypatch)
+    assert television(discs, et) == []
+
+
+def test_television_bdmv_show(et, tmp_path, monkeypatch):
+    listing = """\
+d\t.
+d\t./Chernobyl (UHD)
+d\t./Chernobyl (UHD)/Chernobyl S01E01-E03
+d\t./Chernobyl (UHD)/Chernobyl S01E01-E03/BDMV
+d\t./Chernobyl (UHD)/Chernobyl S01E04-E05
+d\t./Chernobyl (UHD)/Chernobyl S01E04-E05/BDMV
+"""
+    tv = television(discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch), et)
+    assert {d.name for d in tv} == {"Chernobyl S01E01-E03", "Chernobyl S01E04-E05"}
+    assert {d.key for d in tv} == {"Chernobyl"}                  # one show key
+    assert all(d.quality is et.Quality.UHD for d in tv)         # from folder
+    assert all(d.show == "Chernobyl (UHD)" for d in tv)
+    first = next(d for d in tv if d.name.endswith("E01-E03"))
+    assert (first.span.season, first.span.start, first.span.end) == (1, 1, 3)
+    assert first.source.endswith("Chernobyl S01E01-E03/BDMV")
+
+
+def test_television_iso_show(et, tmp_path, monkeypatch):
+    listing = "d\t.\nd\t./24 (SD)\nf\t./24 (SD)/24 (2001) S01E01-E04.iso\n"
+    tv = television(discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch), et)
+    assert len(tv) == 1
+    disc = tv[0]
+    assert disc.quality is et.Quality.SD
+    assert disc.key == "24"
+    assert disc.name == "24 (2001) S01E01-E04"
+    assert (disc.span.season, disc.span.start, disc.span.end) == (1, 1, 4)
+    assert disc.source.endswith("24 (2001) S01E01-E04.iso")
+
+
+def test_television_fidelity_override(et, tmp_path, monkeypatch):
+    """A disc carrying its own marker overrides the show-folder default."""
+    listing = """\
+d\t.
+d\t./Twin Peaks (HD)
+d\t./Twin Peaks (HD)/Twin Peaks S01E01-E03
+d\t./Twin Peaks (HD)/Twin Peaks S01E01-E03/BDMV
+d\t./Twin Peaks (HD)/Twin Peaks S00E01 (UHD)
+d\t./Twin Peaks (HD)/Twin Peaks S00E01 (UHD)/BDMV
+"""
+    tv = television(discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch), et)
+    by_q = {d.name: d.quality for d in tv}
+    assert by_q["Twin Peaks S01E01-E03"] is et.Quality.HD          # inherits folder
+    assert by_q["Twin Peaks S00E01 (UHD)"] is et.Quality.UHD       # override
+    assert {d.key for d in tv} == {"Twin Peaks"}
+
+
+@pytest.mark.parametrize("disc_name,expected", [
+    ("Show S02E04-E07", (2, 4, 7)),
+    ("Show S00E03", (0, 3, 3)),          # single special
+    ("Show S1E1", (1, 1, 1)),            # un-padded still parses
+    ("Show Disc One", None),             # no range -> None (M6 problem)
+    ("MAD_MEN_S1_D1", None),             # volume label -> None
+])
+def test_television_span_parsing(et, tmp_path, monkeypatch, disc_name, expected):
+    listing = f"d\t.\nd\t./Show (HD)\nd\t./Show (HD)/{disc_name}\nd\t./Show (HD)/{disc_name}/BDMV\n"
+    tv = television(discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch), et)
+    assert len(tv) == 1
+    span = tv[0].span
+    got = None if span is None else (span.season, span.start, span.end)
+    assert got == expected
+
+
 # NOTE: behavior that doesn't exist yet (the diagnostics/problems report — warn on
 # unmarked BDMV / unparsable Television span; synthesize (SD) for an unmarked .iso)
 # is tracked in TODO.md / DECISIONS.md and will be tested alongside M6, not before.

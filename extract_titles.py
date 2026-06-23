@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import re
 import subprocess
 import time
 from dataclasses import dataclass
@@ -42,14 +43,27 @@ class Media(Enum):
 
 
 @dataclass(frozen=True)
+class EpisodeRange:
+    """The episodes a single Television disc covers, e.g. S01E04-E07."""
+    season: int
+    start: int
+    end: int           # == start for a single-episode disc
+
+    def episodes(self):
+        """(season, episode) pairs covered, inclusive."""
+        return [(self.season, e) for e in range(self.start, self.end + 1)]
+
+
+@dataclass(frozen=True)
 class Disc:
     """A single extraction unit discovered on disk."""
     source: str        # path fed to makemkvcon (.iso file, VIDEO_TS dir, or BDMV dir)
-    name: str          # output basename, e.g. "Alien (1979) (UHD)"
-    quality: Quality
-    key: str           # deduplication key (the title, format markers stripped)
+    name: str          # output basename: movie "Alien (1979) (UHD)" / Television disc "Chernobyl S01E01-E03"
+    quality: Quality   # RESOLVED: own marker if present, else show-folder default
+    key: str           # deduplication key: movie title, or show title
     media: Media = Media.MOVIE
-    span: object = None  # reserved for Television (episode range)
+    span: EpisodeRange = None      # Television only; None if the name has no parsable range
+    show: str = None               # Television only; the show-folder basename, e.g. "Chernobyl (UHD)"
 
 
 @dataclass(frozen=True)
@@ -205,16 +219,130 @@ def _discover_dir(path, discs):
         if result is _SKIP:
             continue
         if result is not None:
-            discs.append(result)
+            discs.append(result)  # a movie disc
             continue
+        if os.path.isdir(child):
+            if _is_show_folder(child):
+                _discover_show(child, discs)  # a Television show: its children are discs
+            else:
+                _discover_dir(child, discs)
+
+
+# --------------------------------------------------------------------------- #
+# 1b. Television discovery
+#
+# A *show folder* carries a quality marker and contains discs as children (vs a
+# movie, where the marked entry *is* the disc). Each child disc inherits the show
+# folder's quality unless it carries its own marker (the resolution rule), and its
+# SxxEyy[-Ezz] episode range is parsed from its name.
+# --------------------------------------------------------------------------- #
+_SPAN_RE = re.compile(r"S(\d+)E(\d+)(?:-E(\d+))?")
+_QUALITY_MARKERS = (("(UHD)", Quality.UHD), ("(HD)", Quality.HD), ("(SD)", Quality.SD))
+
+
+def _marker_quality(name):
+    """The quality a name's own marker denotes, or None if it has no marker."""
+    for marker, quality in _QUALITY_MARKERS:
+        if marker in name:
+            return quality
+    return None
+
+
+def _strip_quality(name):
+    """Remove a trailing-ish quality marker from a name (for the show key)."""
+    for marker, _ in _QUALITY_MARKERS:
+        i = name.find(marker)
+        if i != -1:
+            return (name[:i] + name[i + len(marker):]).strip()
+    return name.strip()
+
+
+def _parse_span(name):
+    """Parse an SxxEyy[-Ezz] episode range from a disc name, or None."""
+    m = _SPAN_RE.search(name)
+    if not m:
+        return None
+    start = int(m.group(2))
+    end = int(m.group(3)) if m.group(3) else start
+    return EpisodeRange(season=int(m.group(1)), start=start, end=end)
+
+
+def _is_disc(path):
+    """True if ``path`` is itself a rip-able disc (BDMV folder or .iso file/dir)."""
+    return os.path.isdir(os.path.join(path, "BDMV")) or path.endswith(".iso")
+
+
+def _is_show_folder(path):
+    """A folder with a quality marker whose children include at least one disc."""
+    if _marker_quality(os.path.basename(path)) is None:
+        return False
+    for name in os.listdir(path):
+        if name.startswith("."):
+            continue
+        if _is_disc(os.path.join(path, name)):
+            return True
+    return False
+
+
+def _discover_show(show_path, discs):
+    show_folder = os.path.basename(show_path)              # "Chernobyl (UHD)"
+    folder_quality = _marker_quality(show_folder)
+    show_key = sanitize_title(_strip_quality(show_folder))  # "Chernobyl"
+    for name in sorted(os.listdir(show_path)):
+        if name.startswith("."):
+            continue
+        child = os.path.join(show_path, name)
+        if _is_skipped(child):
+            continue
+        disc = _classify_tv_disc(child, show_folder, folder_quality, show_key)
+        if disc is not None:
+            discs.append(disc)
+            continue
+        # Non-disc child of a show (e.g. an "Extras/" subfolder) — recurse.
+        # TODO(M6): content nested inside a show is still classified by the movie
+        # path here; a stray non-bonus .iso under a show would be mis-typed.
         if os.path.isdir(child):
             _discover_dir(child, discs)
 
 
+def _classify_tv_disc(child, show_folder, folder_quality, show_key):
+    """Build a Television ``Disc`` for a show's child, or None if it isn't a disc."""
+    disc_name = os.path.basename(child)
+    if os.path.isdir(os.path.join(child, "BDMV")):
+        source = os.path.join(child, "BDMV")
+        out_name = disc_name
+    elif child.endswith(".iso"):
+        source = child
+        video_ts = os.path.join(child, "VIDEO_TS")
+        if os.path.isdir(child) and os.path.isdir(video_ts):
+            source = video_ts
+        out_name = disc_name.removesuffix(".iso")
+    else:
+        return None
+
+    return Disc(
+        source=source,
+        name=out_name,
+        quality=_marker_quality(disc_name) or folder_quality,  # resolution rule
+        key=show_key,
+        media=Media.TELEVISION,
+        span=_parse_span(disc_name),
+        show=show_folder,
+    )
+
+
 # --------------------------------------------------------------------------- #
-# 2. Deduplication (highest quality wins, one per title)
+# 2. Deduplication
 # --------------------------------------------------------------------------- #
 def deduplicate(discs):
+    """Movies: one winner per title (UHD>HD>SD). Television: per-episode best
+    fidelity (M4). Movies and Television never deduplicate against each other."""
+    movies = [d for d in discs if d.media is Media.MOVIE]
+    television = [d for d in discs if d.media is Media.TELEVISION]
+    return _dedup_movies(movies) + _dedup_television(television)
+
+
+def _dedup_movies(discs):
     """Collapse same-title discs across formats, preferring UHD > HD > SD."""
     by_quality = {q: {} for q in QUALITY_PRIORITY}
     for disc in discs:
@@ -227,23 +355,40 @@ def deduplicate(discs):
     return list(winners.values())
 
 
+def _dedup_television(discs):
+    # TODO(M4): episode-level best-fidelity dedup (union coverage). For now, every
+    # discovered Television disc is kept as-is (no cross-fidelity resolution yet).
+    return list(discs)
+
+
 # --------------------------------------------------------------------------- #
 # 3. Planning (drop already-extracted / already-served)
 # --------------------------------------------------------------------------- #
+def _out_subpath(disc):
+    """Path under EXTRACT_DIR where a disc's rip lands."""
+    if disc.media is Media.TELEVISION and disc.show:
+        return os.path.join(disc.show, disc.name)  # "<Show (Q)>/<disc>"
+    return disc.name
+
+
 def plan(discs, extract_dir, service_dirs):
     """Turn deduplicated discs into the jobs that still need ripping."""
     jobs = []
-    for disc in sorted(discs, key=lambda d: d.name):
-        out_dir = os.path.join(extract_dir, disc.name)
+    for disc in sorted(discs, key=_out_subpath):
+        subpath = _out_subpath(disc)
+        out_dir = os.path.join(extract_dir, subpath)
         if os.path.isdir(out_dir):
             continue  # already extracted
-        served = any(
-            os.path.isfile(os.path.join(srv, disc.name + ".mkv"))
-            for srv in service_dirs
-        )
-        if served:
-            continue
-        jobs.append(Job(source=disc.source, out_dir=out_dir, name=disc.name))
+        if disc.media is Media.MOVIE:
+            served = any(
+                os.path.isfile(os.path.join(srv, disc.name + ".mkv"))
+                for srv in service_dirs
+            )
+            if served:
+                continue
+        # TODO(M5): Television serving-skip (range-existence glob against the
+        # Television service root) + SERVICE_DIRS split by media type.
+        jobs.append(Job(source=disc.source, out_dir=out_dir, name=subpath))
     return jobs
 
 
