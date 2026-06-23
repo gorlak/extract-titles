@@ -1,0 +1,458 @@
+d	.
+f	./12 Monkeys (1995) (UHD).mkv
+f	./2001 - A Space Odyssey (1968) (HD).mkv
+f	./2010 - The Year We Make Contact (1984) (SD).mkv
+f	./2 Everything 2 Terrible 2 - Tokyo Drift (2010) (SD).mkv
+f	./300 (2006) (HD).mkv
+f	./911 (2002) (SD).mkv
+f	./A Brief History of Time (1991) (Criterion Collection) (HD).mkv
+f	./A Fistful of Dollars (1964) (HD).mkv
+f	./After the Rehearsal (1984) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Airplane (1980) (UHD).mkv
+f	./Albert Nobbs (2011) (SD).mkv
+f	./A Lesson in Love (1954) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Alien (1979) (UHD).mkv
+f	./Alien³ (1992) (HD).mkv
+f	./Alien Resurrection (1997) (HD).mkv
+f	./Aliens (1986) {edition-AI Upscale Edition} (UHD).mkv
+f	./Aliens (1986) (HD).mkv
+f	./All About Eve (1950) (Criterion Collection) (HD).mkv
+f	./All These Women (1964) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Amadeus (1984) (SD).mkv
+f	./Amazon Women on the Moon (1987) (SD).mkv
+f	./American Beauty (1999) (SD).mkv
+f	./American Graffiti (1973) (UHD).mkv
+f	./American Hustle (2013) (HD).mkv
+f	./American Pie (1999) (SD).mkv
+f	./American Pie 2 (2001) (Unrated) (SD).mkv
+f	./American Psycho (2000) (UHD).mkv
+f	./American Wedding (2003) (Unrated) (SD).mkv
+f	./Anchorman - The Legend of Ron Burgundy (2004) {edition-Unrated Edition} (HD).mkv
+f	./Anchorman - The Legend of Ron Burgundy (2004) (UHD).mkv
+f	./Anchorman - Wake Up, Ron Burgundy - The Lost Movie (2004) (HD).mkv
+f	./Apollo 11 (2019) (UHD).mkv
+f	./Apollo 13 (1995) (UHD).mkv
+f	./Arrival (2016) (HD).mkv
+f	./A Scanner Darkly (2006) (HD).mkv
+f	./A Ship to India (1947) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Atomic Blonde (2017) (UHD).mkv
+f	./Austin Powers - The Spy Who Shagged Me (1999) (SD).mkv
+f	./Autumn Sonata (1978) (Criterion Collection) (HD).mkv
+f	./A View to a Kill (1985) (Bond 50 Boxed Set) (HD).mkv
+f	./Backdraft (1991) (SD).mkv
+f	./Back to the Future (1985) (UHD).mkv
+f	./Back to the Future Part II (1989) (UHD).mkv
+f	./Back to the Future Part III (1990) (UHD).mkv
+f	./Barbarella (1968) (UHD).mkv
+f	./Barbie (2023) (UHD).mkv
+f	./Batman Begins (2005) (UHD).mkv
+f	./Beauty Shop (2005) (Rental Shop) (SD).mkv
+f	./Bells Are Ringing (1960) (HD).mkv
+f	./Best in Show (2000) (SD).mkv
+f	./Birdemic - Shock and Terror (2010) (SD).mkv
+f	./Black Hawk Down (2001) (HD).mkv
+f	./Blade Runner (1982) {edition-Director's Cut (1992)} (HD).mkv
+f	./Blade Runner (1982) {edition-Final Cut (2007) (Japanese)} (UHD).mkv
+f	./Blade Runner (1982) {edition-Final Cut (2007)} (UHD).mkv
+f	./Blade Runner (1982) {edition-International Cut} (HD).mkv
+f	./Blade Runner (1982) (HD).mkv
+f	./Blade Runner 2049 (2017) (UHD).mkv
+f	./Blue Velvet (1986) (Criterion Collection) (UHD).mkv
+f	./Born Yesterday (1950) (HD).mkv
+f	./Bound (1996) (Criterion Collection) (UHD).mkv
+f	./Braveheart (1995) (SD).mkv
+f	./Brazil (1985) (Criterion Collection) (UHD).mkv
+f	./Bring It On (2000) (SD).mkv
+f	./Brink of Life (1958) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Brokeback Mountain (2005) (UHD).mkv
+f	./Bumblebee (2018) (UHD).mkv
+f	./Burden of Dreams (1982) (Criterion Collection) (UHD).mkv
+f	./But I'm a Cheerleader (1999) (SD).mkv
+f	./Captain America - The First Avenger (2011) (HD).mkv
+f	./Casino Royale (2006) (Bond 50 Boxed Set) (HD).mkv
+f	./Charlies Angels (2000) (UHD).mkv
+f	./Chasing Amy (1997) (Criterion Collection) (SD).mkv
+f	./Children of Men (2006) (HD).mkv
+f	./Chinatown (1974) (UHD).mkv
+f	./Citizen Kane (1941) (Criterion Collection) (UHD).mkv
+f	./City Lights (1931) (Criterion Collection) (HD).mkv
+f	./Closer (2004) (Rental Shop) (SD).mkv
+f	./Clueless (1995) (SD).mkv
+f	./Cold Creek Manor (2003) (Rental Shop) (SD).mkv
+f	./Conan the Barbarian (1982) (UHD).mkv
+f	./Confessions of a Dangerous Mind (2002) (SD).mkv
+f	./Confidence (2003) (Rental Shop) (SD).mkv
+f	./Constantine (2005) (UHD).mkv
+f	./Cries and Whispers (1972) (Criterion Collection) (HD).mkv
+f	./Crisis (1946) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Crouching Tiger Hidden Dragon (2000) (UHD).mkv
+f	./Daltry Calhoun (2005) (Rental Shop) (SD).mkv
+f	./Dance Flick (2009) (Rental Shop) (SD).mkv
+f	./Dark City (1998) {edition-Director's Cut} (UHD).mkv
+f	./Dark City (1998) (UHD).mkv
+f	./Date Movie (2006) {edition-Unrated Edition} (SD).mkv
+f	./Dear Me (2008) (Rental Shop) (SD).mkv
+f	./Demolition Man (1993) (UHD).mkv
+f	./Diamonds are Forever (1971) (Bond 50 Boxed Set) (HD).mkv
+f	./Die Another Day (2002) (Bond 50 Boxed Set) (HD).mkv
+f	./Die Hard (1988) (UHD).mkv
+f	./DodgeBall - A True Underdog Story (2004) (SD).mkv
+f	./Donnie Darko (2001) {edition-Directors Cut} (UHD).mkv
+f	./Donnie Darko (2001) (UHD).mkv
+f	./Doubt (2008) (HD).mkv
+f	./Down with Love (2003) (HD).mkv
+f	./Dreams (1955) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Dr. No (1962) (Bond 50 Boxed Set) (HD).mkv
+f	./Drop Dead Gorgeous (1999) (SD).mkv
+f	./Dr. Strangelove or How I Learned to Stop Worrying and Love the Bomb (1964) (UHD).mkv
+f	./Drunken Master II (1994) (HD).mkv
+f	./.DS_Store
+f	./Dune (1984) (UHD).mkv
+f	./Enchanted (2007) (HD).mkv
+f	./End of Days (1999) (SD).mkv
+f	./Enter the Dragon (1973) (Bruce Lee - His Greatest Hits Boxed Set) (Criterion Collection) (HD).mkv
+f	./Escape from Alcatraz (1979) (UHD).mkv
+f	./Eternal Sunshine of the Spotless Mind (2004) (UHD).mkv
+f	./Every Day (2010) (Rental Shop) (SD).mkv
+f	./Everything Everywhere All at Once (2022) (UHD).mkv
+f	./Everything is Terrible - Doggiewoggiez Poochiewoochiez (2016) (SD).mkv
+f	./Everything is Terrible - Kidz Klub (2022) (SD).mkv
+f	./Everything is Terrible - The Great Satan (2017) (SD).mkv
+f	./Everything Is Terrible - The Movie (2009) (SD).mkv
+f	./Evil Dead 2 (1987) (SD).mkv
+f	./Evita (1996) (SD).mkv
+f	./Ex Machina (2014) (UHD).mkv
+f	./Explicit Ills (2008) (Rental Shop) (SD).mkv
+f	./Extract (2009) (HD).mkv
+f	./Eyes Wide Shut (1999) (Criterion Collection) (UHD).mkv
+f	./Face Off (1997) (UHD).mkv
+f	./Fanny and Alexander (1982) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Fantastic Mr Fox (2009) (Criterion Collection) (HD).mkv
+f	./Faro Document (1970) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Faro Document (1979) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Fear and Desire (1952) (UHD).mkv
+f	./Fear and Loathing in Las Vegas (1998) (Criterion Collection) (UHD).mkv
+f	./Fight Club (1999) (HD).mkv
+f	./Fight For Space (2016) (HD).mkv
+f	./Fired (2007) (Rental Shop) (SD).mkv
+f	./Fist of Fury (1972) (Bruce Lee - His Greatest Hits Boxed Set) (Criterion Collection) (HD).mkv
+f	./Flashbacks of a Fool (2008) (Rental Shop) (SD).mkv
+f	./Flow (2024) (Criterion Collection) (UHD).mkv
+f	./Flying Clipper - Dream Voyage under White Sails (1962) (UHD).mkv
+f	./Fools Gold (2008) (Rental Shop) (SD).mkv
+f	./For a Few Dollars More (1965) (HD).mkv
+f	./For All Mankind (1989) (Criterion Collection) (HD).mkv
+f	./Forgetting Sarah Marshall (2008) (Rental Shop) {edition-Unrated Edition} (SD).mkv
+f	./Forgetting Sarah Marshall (2008) (Rental Shop) (SD).mkv.mkv
+f	./For Your Eyes Only (1981) (Bond 50 Boxed Set) (HD).mkv
+f	./Friends with Money (2006) (Rental Shop) (SD).mkv
+f	./From Russia With Love (1963) (Bond 50 Boxed Set) (HD).mkv
+f	./From the Life of the Marionettes (1980) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Frozen River (2008) (Rental Shop) (SD).mkv
+f	./Galaxy Quest (1999) (HD).mkv
+f	./Game of Death (1978) (Bruce Lee - His Greatest Hits Boxed Set) (Criterion Collection) (HD).mkv
+f	./Gattaca (1997) (UHD).mkv
+f	./Ghostbusters (1984) (SD).mkv
+f	./Ghosts of Girlfriends Past (2009) (Rental Shop) (SD).mkv
+f	./Gladiator (2000) {edition-Extended Edition} (UHD).mkv
+f	./Gladiator (2000) (UHD).mkv
+f	./Go (1999) (SD).mkv
+f	./God Said Ha (1998) (SD).mkv
+f	./Godzilla (2014) (UHD).mkv
+f	./Godzilla Minus One (2023) (UHD).mkv
+f	./GoldenEye (1995) (Bond 50 Boxed Set) (HD).mkv
+f	./Goldfinger (1964) (Bond 50 Boxed Set) (HD).mkv
+f	./Goodbye Solo (2008) (Rental Shop) (SD).mkv
+f	./Goodfellas (1990) (UHD).mkv
+f	./Gravity (2013) (HD).mkv
+f	./Hamlet (1996) (HD).mkv
+f	./Hard Boiled (1992) (UHD).mkv
+f	./Hard Target (1993) (UHD).mkv
+f	./Harry Potter and the Chamber of Secrets (2002) (SD).mkv
+f	./Harry Potter and the Prisoner of Azkaban (2004) (SD).mkv
+f	./Harry Potter and the Sorcerers Stone (2001) (SD).mkv
+f	./Haywire (2011) (HD).mkv
+f	./Heat (1995) {edition-Directors Definitive Edition} (HD).mkv
+f	./Heat (1995) (SD).mkv
+f	./Hellboy (2004) {edition-Directors Cut} (HD).mkv
+f	./Her (2013) (HD).mkv
+f	./Hot Fuzz (2007) (UHD).mkv
+f	./Hour of the Wolf (1968) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Hubble (2010) (HD).mkv
+f	./Idiocracy (2006) (SD).mkv
+f	./Inception (2010) (UHD).mkv
+f	./Infernal Affairs (2002) (Criterion Collection) (HD).mkv
+f	./Infernal Affairs II (2003) (Criterion Collection) (HD).mkv
+f	./Infernal Affairs III (2003) (Criterion Collection) (HD).mkv
+f	./Insomnia (2002) (HD).mkv
+f	./Interstellar (2014) (UHD).mkv
+f	./In the Line of Duty 3 (1988) (HD).mkv
+f	./In the Line of Duty 4 (1989) (HD).mkv
+f	./Intolerance (1916) (HD).mkv
+f	./Invasion of the Body Snatchers (1978) (UHD).mkv
+f	./I Pastafari (2019) (HD).mkv
+f	./Isle of Dogs (2018) (Criterion Collection) (UHD).mkv
+f	./It Happened One Night (1934) (Criterion Collection) (HD).mkv
+f	./Its Kind of a Funny Story (2010) (Rental Shop) (SD).mkv
+f	./It's Such a Beautiful Day (2012) (HD).mkv
+f	./Ive Loved You So Long (2008) (Rental Shop) (SD).mkv
+f	./John Wick (2014) (UHD).mkv
+f	./Julia Sweeney’s - Letting Go of God (2008) (SD).mkv
+f	./Julie and Julia (2009) (HD).mkv
+f	./Junebug (2005) (SD).mkv
+f	./Jurassic Park (1993) (SD).mkv
+f	./Kevin James - Sweat the Small Stuff (2001) (SD).mkv
+f	./Kill Bill - Vol. 1 (2003) (HD).mkv
+f	./Kill Bill - Vol. 2 (2004) (HD).mkv
+f	./Kingdom of Heaven (2005) {edition-Director's Cut} (HD).mkv
+f	./Kingdom of Heaven (2005) {edition-Roadshow Version} (HD).mkv
+f	./Kingdom of Heaven (2005) (HD).mkv
+f	./King Kong (1933) (HD).mkv
+f	./LA Confidential (1997) (SD).mkv
+f	./LA Story (1991) (SD).mkv
+f	./License to Kill (1989) (Bond 50 Boxed Set) (HD).mkv
+f	./Little Shop of Horrors (1986) {edition-Directors Cut} (HD).mkv
+f	./Little Shop of Horrors (1986) (HD).mkv
+f	./Live and Let Die (1973) (Bond 50 Boxed Set) (HD).mkv
+f	./Logan (2017) (UHD).mkv
+f	./Looper (2012) (UHD).mkv
+f	./Lost Highway (1997) (Criterion Collection) (UHD).mkv
+f	./Lost Horizon (1973) (SD).mkv
+f	./Lost in Translation (2003) (SD).mkv
+f	./Mad Max - Fury Road (2015) (UHD).mkv
+f	./Magnolia (1999) (SD).mkv
+f	./Mars Express (2023) (HD).mkv
+f	./Mary and Max (2009) (HD).mkv
+f	./Master and Commander (2003) (UHD).mkv
+f	./Memento (2000) {edition-Chronological Edition} (SD).mkv
+f	./Memento (2000) (HD).mkv
+f	./Memories (1995) (SD).mkv
+f	./Miss Pettigrew Lives For A Day (2008) (SD).mkv
+f	./Monty Python and the Holy Grail (1975) (SD).mkv
+f	./Moon (2009) (UHD).mkv
+f	./Moonraker (1979) (Bond 50 Boxed Set) (HD).mkv
+f	./Mr and Mrs Smith (2005) (HD).mkv
+f	./Mr Smith Goes to Washington (1939) (HD).mkv
+f	./Mulholland Drive (2001) (Criterion Collection) (UHD).mkv
+f	./My Fair Lady (1964) (SD).mkv
+f	./Napoleon Dynamite (2004) (SD).mkv
+f	./Network (1976) (Criterion Collection) (UHD).mkv
+f	./North by Northwest (1959) (UHD).mkv
+f	./North Country (2005) (Rental Shop) (SD).mkv
+f	./Octopussy (1983) (Bond 50 Boxed Set) (HD).mkv
+f	./Office Space (1999) (SD).mkv
+f	./One Flew Over the Cuckoo's Nest (1975) (UHD).mkv
+f	./On Her Majesty's Secret Service (1969) (Bond 50 Boxed Set) (HD).mkv
+f	./Oppenheimer (2023) (UHD).mkv
+f	./Out of Sight (1998) (UHD).mkv
+f	./Outrage (2009) (SD).mkv
+f	./Pacific Rim (2013) (3D) {edition-3d} (HD).mkv
+f	./Penn and Teller Get Killed (1989) (SD).mkv
+f	./Persona (1966) (Criterion Collection) (HD).mkv
+f	./Pi (1998) (SD).mkv
+f	./Pleasantville (1998) (HD).mkv
+f	./Point Break (2015) (UHD).mkv
+f	./Police Story (1985) (Criterion Collection) (HD).mkv
+f	./Police Story 2 (1988) (Criterion Collection) (HD).mkv
+f	./Police Story 3 - Supercop (1992) (HD).mkv
+f	./Port of Call (1948) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Predator (1987) (UHD).mkv
+f	./Primer (2005) (SD).mkv
+f	./Psycho (1960) (UHD).mkv
+f	./Psycho Beach Party (2000) (SD).mkv
+f	./Pulp Fiction (1994) (UHD).mkv
+f	./Quantum of Solace (2008) (Bond 50 Boxed Set) (HD).mkv
+f	./Rambo - First Blood Part II (1985) (SD).mkv
+f	./Rashomon (1950) (Criterion Collection) (HD).mkv
+f	./Ratatouille (2007) (HD).mkv
+f	./Rear Window (1954) (UHD).mkv
+f	./Return of the Jedi (1983) (UHD) (4k83 no-DNR v1.1).mkv
+f	./Riding Giants (2004) (HD).mkv
+f	./Rip It Off (2002) (SD).mkv
+f	./RoboCop (1987) {edition-Director's Cut} (UHD).mkv
+f	./RoboCop (1987) (UHD).mkv
+f	./Ronin (1998) (UHD).mkv
+f	./Rosencrantz and Guildenstern are Dead (1991) (SD).mkv
+f	./Royal Warriors (1986) (HD).mkv
+f	./Rush Hour (1998) (SD).mkv
+f	./Sanjuro (1962) (Criterion Collection) (HD).mkv
+f	./Saraband (2003) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Sawdust and Tinsel (1953) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Scenes from a Marriage (1974) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Senna (2010) (HD).mkv
+f	./Serenity (2005) (SD).mkv
+f	./Seven Samurai (1954) (Criterion Collection) (HD).mkv
+f	./Shaft (1971) (Criterion Collection) (UHD).mkv
+f	./Shakespeare in Love (1998) (SD).mkv
+f	./Shame (1968) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Shaun of the Dead (2004) (UHD).mkv
+f	./Silent Running (1972) (UHD).mkv
+f	./Skyfall (2012) (HD).mkv
+f	./Smiles of a Summer Night (1955) (Criterion Collection) (HD).mkv
+f	./Sneakers (1992) (UHD).mkv
+f	./Snow White (1937) (UHD).mkv
+f	./Solaris (1972) (Criterion Collection) (HD).mkv
+f	./Southland Tales (2006) {edition-Cannes Cut} (UHD).mkv
+f	./Southland Tales (2006) (UHD).mkv
+f	./Speed (1994) (UHD).mkv
+f	./Spider-Man (2002) (UHD).mkv
+f	./Spider-Man 2 (2004) (UHD).mkv
+f	./Spider-Man 3 (2007) (UHD).mkv
+f	./Spider-Man - Across the Spider-Verse (2023) (UHD).mkv
+f	./Spider-Man - Into the Spider-Verse (2018) (UHD).mkv
+f	./Stalker (1979) (Criterion Collection) (HD).mkv
+f	./Stargate (1994) (SD).mkv
+f	./Starship Troopers (1997) (UHD).mkv
+f	./Star Wars (1977) (UHD) (4K77 no-DNR v1.0).mkv
+f	./Star Wars - Episode I - The Phantom Menace (1999) (SD).mkv
+f	./Step Brothers (2008) {edition-Unrated Edition} (UHD).mkv
+f	./Step Brothers (2008) (UHD).mkv
+f	./Stephen Lynch - Live at The El Rey (2004) (SD).mkv
+f	./Step into Liquid (2003) (HD).mkv
+f	./Strange Days (1995) (HD).mkv
+f	./Summer Interlude (1951) (Criterion Collection) (HD).mkv
+f	./Summer with Monika (1953) (Criterion Collection) (HD).mkv
+f	./Sunshine Cleaning (2008) (HD).mkv
+f	./Talladega Nights - The Ballad of Ricky Bobby (2006) (HD).mkv
+f	./Team America - World Police (2004) {edition-Unrated Edition} (SD).mkv
+f	./Team America - World Police (2004) (UHD).mkv
+f	./Tenet (2020) (UHD).mkv
+f	./Terminator 2 - Judgment Day (1991) (UHD).mkv
+f	./The 40-Year-Old Virgin (2005) {edition-Unrated Edition} (SD).mkv
+f	./The Abyss (1989) {edition-Special Edition} (UHD).mkv
+f	./The Abyss (1989) (UHD).mkv
+f	./The Andromeda Strain (1971) (UHD).mkv
+f	./The Apple (1980) (SD).mkv
+f	./The Avengers (2012) (3D) {edition-3d} (HD).mkv
+f	./The Avengers (2012) (HD).mkv
+f	./The Big Boss (1971) (Bruce Lee - His Greatest Hits Boxed Set) (Criterion Collection) (HD).mkv
+f	./The Big Lebowski (1998) (UHD).mkv
+f	./The Birds (1963) (UHD).mkv
+f	./The Clearing (2004) (Rental Shop) (SD).mkv
+f	./The Company (2003) (Rental Shop) (SD).mkv
+f	./The Cookout (2004) (Rental Shop) (SD).mkv
+f	./The Cutting Edge (1992) (Rental Shop) (SD).mkv
+f	./The Dark Knight (2008) (UHD).mkv
+f	./The Dark Knight Rises (2012) (UHD).mkv
+f	./The Devils Eye (1960) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Eiger Sanction (1975) (UHD).mkv
+f	./The Empire Strikes Back (1980) (UHD) (4K80 no-DNR v1.0).mkv
+f	./The Endless Summer (1966) (SD).mkv
+f	./The Fall (2006) (UHD).mkv
+f	./The Fifth Element (1997) (UHD).mkv
+f	./The General (1926) (HD).mkv
+f	./The Godfather (1972) (UHD).mkv
+f	./The Godfather - Part 2 (1974) (UHD).mkv
+f	./The Golden Compass (2007) (HD).mkv
+f	./The Good Guy (2009) (Rental Shop) (SD).mkv
+f	./The Good the Bad and the Ugly (1966) (HD).mkv
+f	./The Great Buck Howard (2008) (Rental Shop) (SD).mkv
+f	./The Great Escape (1963) (UHD).mkv
+f	./The Hunt for Red October (1990) (SD).mkv
+f	./The Iron Giant (1999) (SD).mkv
+f	./The Killer (1989) (UHD).mkv
+f	./The Living Daylights (1987) (Bond 50 Boxed Set) (HD).mkv
+f	./The Long Kiss Goodnight (1996) (UHD).mkv
+f	./The Lord of the Rings - The Fellowship of the Ring (2001) {edition-Special Extended Edition} (UHD).mkv
+f	./The Lord of the Rings - The Fellowship of the Ring (2001) (UHD).mkv
+f	./The Lord of the Rings - The Return of the King (2003) {edition-Special Extended Edition} (UHD).mkv
+f	./The Lord of the Rings - The Return of the King (2003) (UHD).mkv
+f	./The Lord of the Rings - The Two Towers (2002) {edition-Special Extended Edition} (UHD).mkv
+f	./The Lord of the Rings - The Two Towers (2002) (UHD).mkv
+f	./The Lost Skeleton of Cadavra (2001) (SD).mkv
+f	./The Magic Flute (1975) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Magician (1958) (Criterion Collection) (HD).mkv
+f	./The Manchurian Candidate (1962) (UHD).mkv
+f	./The Man from U.N.C.L.E. (2015) (UHD).mkv
+f	./The Man with the Golden Gun (1974) (Bond 50 Boxed Set) (HD).mkv
+f	./The Matrix (1999) (UHD).mkv
+f	./The Matrix Reloaded (2003) (UHD).mkv
+f	./The Matrix Revolutions (2003) (UHD).mkv
+f	./The Naked Gun (1988) (UHD).mkv
+f	./The Natural (1984) (UHD).mkv
+f	./The Passion of Anna (1969) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Philadelphia Story (1940) (SD).mkv
+f	./The Piano (1993) (Criterion Collection) (UHD).mkv
+f	./The Player (1992) (SD).mkv
+f	./The Presitge (2006) (UHD).mkv
+f	./The Princess Bride (1987) (Criterion Collection) (UHD).mkv
+f	./There's Something About Mary (1998) (SD).mkv
+f	./The Right Stuff (1984) (SD).mkv
+f	./The Rite (1969) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Rock (1996) (SD).mkv
+f	./The Rock-afire Explosion (2008) (SD).mkv
+f	./The Searchers (1956) (UHD).mkv
+f	./The Serpent's Egg (1977) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Seventh Seal (1957) (Criterion Collection) (HD).mkv
+f	./The Shawshank Redemption (1994) (UHD).mkv
+f	./The Silence (1963) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Sixth Sense (1999) (SD).mkv
+f	./The Social Network (2010) (UHD).mkv
+f	./The Spy Who Loved Me (1977) (Bond 50 Boxed Set) (HD).mkv
+f	./The Taking of Pelham One Two Three (1974) (UHD).mkv
+f	./The Thin Red Line (1998) (SD).mkv
+f	./The Thrilling Adventure Hour Live (2015) (SD).mkv
+f	./The Touch (1971) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Transformers - The Movie (1986) (UHD).mkv
+f	./The Tree of Life (2011) (Criterion Collection) (HD).mkv
+f	./The Tree of Life (2011) {edition-Extended Version} (Criterion Collection) (HD).mkv
+f	./The Usual Suspects (1995) (UHD).mkv
+f	./The Virgin Spring (1960) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./The Way of the Dragon (1972) (Bruce Lee - His Greatest Hits Boxed Set) (Criterion Collection) (HD).mkv
+f	./The Wizard of Oz (1939) (UHD).mkv
+f	./The World is Not Enough (1999) (Bond 50 Boxed Set) (HD).mkv
+f	./The World's End (2013) (UHD).mkv
+f	./They Live (1988) (UHD).mkv
+f	./Thirst (1949) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./This Film Is Not Yet Rated (2006) (SD).mkv
+f	./This Is Spinal Tap (1984) (Criterion Collection) (UHD).mkv
+f	./Three Ages (1923) (HD).mkv
+f	./Through a Glass Darkly (1961) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Thunderball (1965) (Bond 50 Boxed Set) (HD).mkv
+f	./TimeScapes (2012) (HD).mkv
+f	./Tinker Tailor Soldier Spy (2011) (UHD).mkv
+f	./Titanic (1997) (SD).mkv
+f	./To Joy (1950) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./To Live and Die in LA (1985) (UHD).mkv
+f	./Tombstone (1993) (UHD).mkv
+f	./Tomorrow Never Dies (1997) (Bond 50 Boxed Set) (HD).mkv
+f	./Top Gun (1986) (UHD).mkv
+f	./Top Secret (1984) (UHD).mkv
+f	./Total Recall (1990) (UHD).mkv
+f	./Tremors (1990) (UHD).mkv
+f	./Tropic Thunder (2008) {edition-Directors Cut} (HD).mkv
+f	./Tropic Thunder (2008) (UHD).mkv
+f	./Trouble with the Curve (2012) (HD).mkv
+f	./True Lies (1994) {edition-AI Upscale Edition} (UHD).mkv
+f	./True Lies (1994) (SD).mkv
+f	./True Romance (1993) (UHD).mkv
+f	./Twin Peaks Fire Walk with Me (1992) (Criterion Collection) (UHD).mkv
+f	./Twister (1996) (SD).mkv
+f	./Twist of Faith (2005) (SD).mkv
+f	./Unbreakable (2000) (SD).mkv
+f	./Under the Skin (2013) (HD).mkv
+f	./Unforgiven (1992) (SD).mkv
+f	./Up (2009) (HD).mkv
+f	./US Marshals (1998) (SD).mkv
+f	./Vertigo (1958) (UHD).mkv
+f	./V for Vendetta (2005) (HD).mkv
+f	./Videodrome (1983) (Criterion Collection) (UHD).mkv
+f	./Waiting for Guffman (1996) (SD).mkv
+f	./Waiting Women (1952) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Waitress - The Musical (2023) (HD).mkv
+f	./WALL-E (2008) (Criterion Collection) (UHD).mkv
+f	./WarGames (1983) (UHD).mkv
+f	./Watchmen (2009) (HD).mkv
+f	./Weird Science (1985) (UHD).mkv
+f	./When We Were Apollo (2019) (HD).mkv
+f	./Who Framed Roger Rabbit (1988) (UHD).mkv
+f	./Wild At Heart (1990) (HD).mkv
+f	./Wild Strawberries (1957) (Criterion Collection) (HD).mkv
+f	./Winter Light (1963) (Criterion Collection) (Ingmar Bergmans Cinema) (HD).mkv
+f	./Wonder Woman (2017) (UHD).mkv
+f	./X2 - X-men United (2003) (SD).mkv
+f	./X-Men (2000) (SD).mkv
+f	./Yes Madam (1985) (HD).mkv
+f	./Yojimbo (1961) (Criterion Collection) (HD).mkv
+f	./You Only Live Twice (1967) (Bond 50 Boxed Set) (HD).mkv
+f	./Zoolander (2001) (HD).mkv

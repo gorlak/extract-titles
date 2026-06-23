@@ -1,0 +1,20 @@
+d	.
+f	./Akira (1988) (HD).mkv
+f	./Cowboy Bebop - The Movie (2001) (HD).mkv
+f	./Evangelion - 1.0 You Are (Not) Alone (2007) (HD).mkv
+f	./Evangelion - 2.0 You Can (Not) Advance (2009) (HD).mkv
+f	./Evangelion - 3.0+1.0 Thrice Upon a Time (2021) (UHD).mkv
+f	./Evangelion - 3.0 You Can (Not) Redo (2012) (HD).mkv
+f	./Ghost in the Shell (1995) (UHD).mkv
+f	./Ghost in the Shell 2.0 (2008) (HD).mkv
+f	./Ghost in the Shell - Stand Alone Complex - Solid State Society (2007) (SD).mkv
+f	./Macross II - Lovers Again (1992) (SD).mkv
+f	./Millennium Actress (2002) (SD).mkv
+f	./Ninja Scroll (1993) (SD).mkv
+f	./Paprika (2006) (HD).mkv
+f	./Princess Mononoke (1997) (SD).mkv
+f	./Redline (2009) (HD).mkv
+f	./Robotech - The Shadow Chronicles (2006) (SD).mkv
+f	./Short Peace (2013) (HD).mkv
+f	./Summer Wars (2009) (HD).mkv
+f	./The Girl Who Leapt Through Time (2006) (SD).mkv

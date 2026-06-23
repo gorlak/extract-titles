@@ -1,0 +1,645 @@
+d	.
+d	./24 (SD)
+d	./Aeon Flux (SD)
+d	./Angel (SD)
+d	./Aquarion (SD)
+d	./Archer (SD)
+d	./Archer (SD)/Archer S01E01-E10
+d	./Archer (SD)/Archer S01E01-E10/BDMV
+d	./Azumanga Daioh (SD)
+d	./Baccano (HD)
+d	./Baccano (HD)/Baccano S01E01-E06
+d	./Baccano (HD)/Baccano S01E01-E06/BDMV
+d	./Baccano (HD)/Baccano S01E07-E11
+d	./Baccano (HD)/Baccano S01E07-E11/BDMV
+d	./Baccano (HD)/Baccano S01E12-E16
+d	./Baccano (HD)/Baccano S01E12-E16/BDMV
+d	./Baccano (SD)
+d	./Batman - The Animated Series (HD)
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series (Bonus Disc)
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series (Bonus Disc)/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S00E02 - Mask of the Phantasm (1993)
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S00E02 - Mask of the Phantasm (1993)/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S00E03 - Batman & Mr. Freeze - SubZero (1998)
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S00E03 - Batman & Mr. Freeze - SubZero (1998)/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E01-E13
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E01-E13/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E14-E26
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E14-E26/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E27-E39
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E27-E39/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E40-E52
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E40-E52/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E53-E65
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S01E53-E65/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S02E01-E10
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S02E01-E10/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S02E11-E20
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S02E11-E20/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S03E01-E12
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S03E01-E12/BDMV
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S03E13-E24
+d	./Batman - The Animated Series (HD)/Batman - The Animated Series S03E13-E24/BDMV
+d	./Battlestar Galactica (HD)
+d	./Battlestar Galactica (HD)/Battlestar Galactica S00E01-E02
+d	./Battlestar Galactica (HD)/Battlestar Galactica S00E01-E02/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S00E04-E05
+d	./Battlestar Galactica (HD)/Battlestar Galactica S00E04-E05/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S01E01-E05
+d	./Battlestar Galactica (HD)/Battlestar Galactica S01E01-E05/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S01E06-E10
+d	./Battlestar Galactica (HD)/Battlestar Galactica S01E06-E10/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S01E11-E13
+d	./Battlestar Galactica (HD)/Battlestar Galactica S01E11-E13/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E01-E05
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E01-E05/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E06-E10
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E06-E10/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E10-E13
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E10-E13/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E14-E17
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E14-E17/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E18-E20
+d	./Battlestar Galactica (HD)/Battlestar Galactica S02E18-E20/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E01-E05
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E01-E05/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E06-E09
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E06-E09/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E09-E12
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E09-E12/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E13-E17
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E13-E17/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E18-E20
+d	./Battlestar Galactica (HD)/Battlestar Galactica S03E18-E20/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E01-E05
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E01-E05/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E06-E10
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E06-E10/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E11-E14
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E11-E14/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E15-E18
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E15-E18/BDMV
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E19-E20
+d	./Battlestar Galactica (HD)/Battlestar Galactica S04E19-E20/BDMV
+d	./Buffy the Vampire Slayer (SD)
+d	./Cagney and Lacey (SD)
+d	./Chernobyl (UHD)
+d	./Chernobyl (UHD)/Chernobyl S01E01-E03
+d	./Chernobyl (UHD)/Chernobyl S01E01-E03/BDMV
+d	./Chernobyl (UHD)/Chernobyl S01E04-E05
+d	./Chernobyl (UHD)/Chernobyl S01E04-E05/BDMV
+d	./Cop Rock (SD)
+d	./Cosmos (SD)
+d	./Cowboy Bebop (HD)
+d	./Cowboy Bebop (HD)/Cowboy Bebop (Bonus Disc)
+d	./Cowboy Bebop (HD)/Cowboy Bebop (Bonus Disc)/BDMV
+d	./Cowboy Bebop (HD)/Cowboy Bebop S01E01-E09
+d	./Cowboy Bebop (HD)/Cowboy Bebop S01E01-E09/BDMV
+d	./Cowboy Bebop (HD)/Cowboy Bebop S01E10-E18
+d	./Cowboy Bebop (HD)/Cowboy Bebop S01E10-E18/BDMV
+d	./Cowboy Bebop (HD)/Cowboy Bebop S01E19-E26
+d	./Cowboy Bebop (HD)/Cowboy Bebop S01E19-E26/BDMV
+d	./Danger 5 (HD)
+d	./Danger 5 (HD)/Danger 5 S01E01-E07
+d	./Danger 5 (HD)/Danger 5 S01E01-E07/BDMV
+d	./Danger 5 (HD)/Danger 5 S02E01-E07
+d	./Danger 5 (HD)/Danger 5 S02E01-E07/BDMV
+d	./Danger 5 (SD)
+d	./Disneyland (SD)
+d	./Double Fine PsychOdyssey (HD)
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey (Bonus Disc 1 - The Seen)
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey (Bonus Disc 1 - The Seen)/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey (Bonus Disc 2 - The Unseen)
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey (Bonus Disc 2 - The Unseen)/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E01-E07
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E01-E07/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E08-E13
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E08-E13/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E14-E19
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E14-E19/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E20-E25
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E20-E25/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E26-E29
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E26-E29/BDMV
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E30-E33
+d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey S01E30-E33/BDMV
+d	./Dr. Horrible's Sing-Along Blog (SD)
+d	./Eden of the East (HD)
+d	./Eden of the East (HD)/Eden of the East S01E01-E08
+d	./Eden of the East (HD)/Eden of the East S01E01-E08/BDMV
+d	./Eden of the East (HD)/Eden of the East S01E09-E11
+d	./Eden of the East (HD)/Eden of the East S01E09-E11/BDMV
+d	./Elvis - Aloha from Hawaii (SD)
+d	./Elvis Presley - '68 Comeback (SD)
+d	./Fanny and Alexander (HD)
+d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD)
+d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD)/BDMV
+d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD) (Bonus Disc)
+d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD) (Bonus Disc)/BDMV
+d	./Fanny and Alexander (HD)/Fanny and Alexander S01E01-E04 (Criterion Collection) (HD)
+d	./Fanny and Alexander (HD)/Fanny and Alexander S01E01-E04 (Criterion Collection) (HD)/BDMV
+d	./Firefly (SD)
+d	./Firefly (SD)/Firefly (2002) S01E01-E03.iso
+d	./Firefly (SD)/Firefly (2002) S01E01-E03.iso/VIDEO_TS
+d	./Firefly (SD)/Firefly (2002) S01E04-E07.iso
+d	./Firefly (SD)/Firefly (2002) S01E04-E07.iso/VIDEO_TS
+d	./Firefly (SD)/Firefly (2002) S01E08-E11.iso
+d	./Firefly (SD)/Firefly (2002) S01E08-E11.iso/VIDEO_TS
+d	./Firefly (SD)/Firefly (2002) S01E12-E14.iso
+d	./Firefly (SD)/Firefly (2002) S01E12-E14.iso/VIDEO_TS
+d	./FLCL (SD)
+d	./Game Changer (HD)
+d	./Game Changer (HD)/Game Changer S01E01-E05
+d	./Game Changer (HD)/Game Changer S01E01-E05/BDMV
+d	./Game Changer (HD)/Game Changer S02E01-E06
+d	./Game Changer (HD)/Game Changer S02E01-E06/BDMV
+d	./Gantz (SD)
+d	./Ga Rei Zero (HD)
+d	./Ga Rei Zero (HD)/Ga Rei Zero E01E01-E09
+d	./Ga Rei Zero (HD)/Ga Rei Zero E01E01-E09/BDMV
+d	./Ga Rei Zero (HD)/Ga Rei Zero S01E10-E12
+d	./Ga Rei Zero (HD)/Ga Rei Zero S01E10-E12/BDMV
+d	./Ghost in the Shell - Stand Alone Complex (SD)
+d	./How I Met Your Mother (SD)
+d	./Invader Zim (SD)
+d	./Loki (UHD)
+d	./Loki (UHD)/Loki S01E01-E03
+d	./Loki (UHD)/Loki S01E01-E03/BDMV
+d	./Loki (UHD)/Loki S01E04-E06
+d	./Loki (UHD)/Loki S01E04-E06/BDMV
+d	./Loki (UHD)/Loki S02E01-E03
+d	./Loki (UHD)/Loki S02E01-E03/BDMV
+d	./Loki (UHD)/Loki S02E04-E06
+d	./Loki (UHD)/Loki S02E04-E06/BDMV
+d	./Look Around You (SD)
+d	./Macross Plus (SD)
+d	./Mad Men (HD)
+d	./Mad Men (HD)/MAD_MEN_S1_D1
+d	./Mad Men (HD)/MAD_MEN_S1_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S1_D2
+d	./Mad Men (HD)/MAD_MEN_S1_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S1_D3
+d	./Mad Men (HD)/MAD_MEN_S1_D3/BDMV
+d	./Mad Men (HD)/MAD_MEN_S2_D1
+d	./Mad Men (HD)/MAD_MEN_S2_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S2_D2
+d	./Mad Men (HD)/MAD_MEN_S2_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S2_D3
+d	./Mad Men (HD)/MAD_MEN_S2_D3/BDMV
+d	./Mad Men (HD)/MAD_MEN_S3_D1
+d	./Mad Men (HD)/MAD_MEN_S3_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S3_D2
+d	./Mad Men (HD)/MAD_MEN_S3_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S3_D3
+d	./Mad Men (HD)/MAD_MEN_S3_D3/BDMV
+d	./Mad Men (HD)/MAD_MEN_S4_D1
+d	./Mad Men (HD)/MAD_MEN_S4_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S4_D2
+d	./Mad Men (HD)/MAD_MEN_S4_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S4_D3
+d	./Mad Men (HD)/MAD_MEN_S4_D3/BDMV
+d	./Mad Men (HD)/MAD_MEN_S5_D1
+d	./Mad Men (HD)/MAD_MEN_S5_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S5_D2
+d	./Mad Men (HD)/MAD_MEN_S5_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S5_D3
+d	./Mad Men (HD)/MAD_MEN_S5_D3/BDMV
+d	./Mad Men (HD)/MAD_MEN_S6_D1
+d	./Mad Men (HD)/MAD_MEN_S6_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S6_D2
+d	./Mad Men (HD)/MAD_MEN_S6_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S6_D3
+d	./Mad Men (HD)/MAD_MEN_S6_D3/BDMV
+d	./Mad Men (HD)/MAD_MEN_S7_P1_D1
+d	./Mad Men (HD)/MAD_MEN_S7_P1_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S7_P1_D2
+d	./Mad Men (HD)/MAD_MEN_S7_P1_D2/BDMV
+d	./Mad Men (HD)/MAD_MEN_S7_P2_D1
+d	./Mad Men (HD)/MAD_MEN_S7_P2_D1/BDMV
+d	./Mad Men (HD)/MAD_MEN_S7_P2_D2
+d	./Mad Men (HD)/MAD_MEN_S7_P2_D2/BDMV
+d	./Marvel's Agent Carter (HD)
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 1 (Disc 1)
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 1 (Disc 1)/BDMV
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 1 (Disc 2)
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 1 (Disc 2)/BDMV
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 2 (Disc 1)
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 2 (Disc 1)/BDMV
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 2 (Disc 2)
+d	./Marvel's Agent Carter (HD)/Marvels Agent Carter Season 2 (Disc 2)/BDMV
+d	./Neon Genesis Evangelion (SD)
+d	./Newlyweds - Nick and Jessica (SD)
+d	./Parks and Recreation (HD)
+d	./Parks and Recreation (HD)/Parks and Recreation S01E01-E06
+d	./Parks and Recreation (HD)/Parks and Recreation S01E01-E06/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S02E01-E08
+d	./Parks and Recreation (HD)/Parks and Recreation S02E01-E08/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S02E09-E15
+d	./Parks and Recreation (HD)/Parks and Recreation S02E09-E15/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S02E16-E22
+d	./Parks and Recreation (HD)/Parks and Recreation S02E16-E22/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S02E23-E24
+d	./Parks and Recreation (HD)/Parks and Recreation S02E23-E24/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S03E01-E07
+d	./Parks and Recreation (HD)/Parks and Recreation S03E01-E07/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S03E08-E13
+d	./Parks and Recreation (HD)/Parks and Recreation S03E08-E13/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S03E14-E16
+d	./Parks and Recreation (HD)/Parks and Recreation S03E14-E16/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S04E01-E06
+d	./Parks and Recreation (HD)/Parks and Recreation S04E01-E06/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S04E07-E14
+d	./Parks and Recreation (HD)/Parks and Recreation S04E07-E14/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S04E15-E19
+d	./Parks and Recreation (HD)/Parks and Recreation S04E15-E19/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S04E20-E22
+d	./Parks and Recreation (HD)/Parks and Recreation S04E20-E22/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S05E01-E07
+d	./Parks and Recreation (HD)/Parks and Recreation S05E01-E07/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S05E08-E14
+d	./Parks and Recreation (HD)/Parks and Recreation S05E08-E14/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S05E15-E22
+d	./Parks and Recreation (HD)/Parks and Recreation S05E15-E22/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S06E01-E08
+d	./Parks and Recreation (HD)/Parks and Recreation S06E01-E08/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S06E09-E15
+d	./Parks and Recreation (HD)/Parks and Recreation S06E09-E15/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S06E16-E20
+d	./Parks and Recreation (HD)/Parks and Recreation S06E16-E20/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S07E01-E07
+d	./Parks and Recreation (HD)/Parks and Recreation S07E01-E07/BDMV
+d	./Parks and Recreation (HD)/Parks and Recreation S07E08-E12
+d	./Parks and Recreation (HD)/Parks and Recreation S07E08-E12/BDMV
+d	./Princess Tutu (SD)
+d	./Pro Football Hall of Fame - 85 Years of Greatness (SD)
+d	./Randy Feltface (SD)
+d	./Read or Die (HD)
+d	./Read or Die (HD)/R.O.D Read or Die S01E01-E06
+d	./Read or Die (HD)/R.O.D Read or Die S01E01-E06/BDMV
+d	./Read or Die (HD)/R.O.D The TV S01E01-E07
+d	./Read or Die (HD)/R.O.D The TV S01E01-E07/BDMV
+d	./Read or Die (HD)/R.O.D The TV S01E08-E13
+d	./Read or Die (HD)/R.O.D The TV S01E08-E13/BDMV
+d	./Read or Die (HD)/R.O.D The TV S01E14-E19
+d	./Read or Die (HD)/R.O.D The TV S01E14-E19/BDMV
+d	./Read or Die (HD)/R.O.D The TV S01E20-E26
+d	./Read or Die (HD)/R.O.D The TV S01E20-E26/BDMV
+d	./Read or Die (SD)
+d	./Red vs. Blue (SD)
+d	./Robotech (SD)
+d	./Robotech (SD)/Extras
+d	./Scenes From a Marriage (SD)
+d	./Sealab 2021 (SD)
+d	./Severance (HD)
+d	./Severance (HD)/Severance S01E01-E03
+d	./Severance (HD)/Severance S01E01-E03/BDMV
+d	./Severance (HD)/Severance S01E04-E06
+d	./Severance (HD)/Severance S01E04-E06/BDMV
+d	./Severance (HD)/Severance S01E07-E09
+d	./Severance (HD)/Severance S01E07-E09/BDMV
+d	./Sex and the City (SD)
+d	./Strike Witches (SD)
+d	./The Animation Show (SD)
+d	./The Maxx (SD)
+d	./The Offer (SD)
+d	./This American Life (SD)
+d	./Tomorrowland (SD)
+d	./Twin Peaks (HD)
+d	./Twin Peaks (HD)/Twin Peaks S00E01 (UHD) (Twin Peaks From A to Z)
+d	./Twin Peaks (HD)/Twin Peaks S00E01 (UHD) (Twin Peaks From A to Z)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992)
+d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992) (Bonus Disc)
+d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992) (Bonus Disc)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S01E01-E03 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S01E01-E03 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S01E04-E08 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S01E04-E08 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S02E01-E03 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S02E01-E03 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S02E04-E07 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S02E04-E07 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S02E08-E11 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S02E08-E11 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S02E12-E15 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S02E12-E15 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S02E16-E19 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S02E16-E19 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S02E20-E22 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S02E20-E22 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03 (Bonus Disc 1) (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03 (Bonus Disc 1) (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03 (Bonus Disc 2) (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03 (Bonus Disc 2) (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03 (Bonus Disc 3) (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03 (Bonus Disc 3) (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E01-E02 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E01-E02 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E03-E04 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E03-E04 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E05-E07 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E05-E07 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E08-E10 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E08-E10 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E11-E13 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E11-E13 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E14-E16 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E14-E16 (HD)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S03E17-E18 (HD)
+d	./Twin Peaks (HD)/Twin Peaks S03E17-E18 (HD)/BDMV
+d	./Twin Peaks (SD)
+d	./Twin Peaks (SD)/Twin Peaks S01E01-E02.iso
+d	./Twin Peaks (SD)/Twin Peaks S01E01-E02.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S01E03-E04.iso
+d	./Twin Peaks (SD)/Twin Peaks S01E03-E04.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S01E05-E06.iso
+d	./Twin Peaks (SD)/Twin Peaks S01E05-E06.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S01E07.iso
+d	./Twin Peaks (SD)/Twin Peaks S01E07.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S02E01-E03.iso
+d	./Twin Peaks (SD)/Twin Peaks S02E01-E03.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S02E04-E07.iso
+d	./Twin Peaks (SD)/Twin Peaks S02E04-E07.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S02E08-E11.iso
+d	./Twin Peaks (SD)/Twin Peaks S02E08-E11.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S02E12-E15.iso
+d	./Twin Peaks (SD)/Twin Peaks S02E12-E15.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S02E16-E19.iso
+d	./Twin Peaks (SD)/Twin Peaks S02E16-E19.iso/VIDEO_TS
+d	./Twin Peaks (SD)/Twin Peaks S02E20-E22.iso
+d	./Twin Peaks (SD)/Twin Peaks S02E20-E22.iso/VIDEO_TS
+d	./WandaVision (UHD)
+d	./WandaVision (UHD)/WandaVision S01E01-E05
+d	./WandaVision (UHD)/WandaVision S01E01-E05/BDMV
+d	./WandaVision (UHD)/WandaVision S01E06-E09
+d	./WandaVision (UHD)/WandaVision S01E06-E09/BDMV
+d	./WBs Superstar USA (SD)
+d	./When We Left Earth (HD)
+d	./When We Left Earth (HD)/When We Left Earth (Bonus Disc)
+d	./When We Left Earth (HD)/When We Left Earth (Bonus Disc)/BDMV
+d	./When We Left Earth (HD)/When We Left Earth (Disc 1)
+d	./When We Left Earth (HD)/When We Left Earth (Disc 1)/BDMV
+d	./When We Left Earth (HD)/When We Left Earth (Disc 2)
+d	./When We Left Earth (HD)/When We Left Earth (Disc 2)/BDMV
+d	./When We Left Earth (HD)/When We Left Earth (Disc 3)
+d	./When We Left Earth (HD)/When We Left Earth (Disc 3)/BDMV
+d	./Wynnona Earp (HD)
+d	./Wynnona Earp (HD)/Wynonna Earp S01E01-E13
+d	./Wynnona Earp (HD)/Wynonna Earp S01E01-E13/BDMV
+f	./24 (SD)/24 (2001) S01E01-E04.iso
+f	./24 (SD)/24 (2001) S01E05-E08.iso
+f	./24 (SD)/24 (2001) S01E09-E12.iso
+f	./24 (SD)/24 (2001) S01E13-E16.iso
+f	./24 (SD)/24 (2001) S01E17-E20.iso
+f	./24 (SD)/24 (2001) S01E21-E24.iso
+f	./Aeon Flux (SD)/Aeon Flux S00E01-E02.iso
+f	./Aeon Flux (SD)/Aeon Flux S01E01-E05.iso
+f	./Aeon Flux (SD)/Aeon Flux S01E06-E10.iso
+f	./Angel (SD)/Angel (1999) S01E01-E04.iso
+f	./Angel (SD)/Angel (1999) S01E05-E08.iso
+f	./Angel (SD)/Angel (1999) S01E09-E11.iso
+f	./Angel (SD)/Angel (1999) S01E12-E15.iso
+f	./Angel (SD)/Angel (1999) S01E16-E19.iso
+f	./Angel (SD)/Angel (1999) S01E20-E22.iso
+f	./Aquarion (SD)/Aquarion (2005) S01E01-E07.iso
+f	./Aquarion (SD)/Aquarion (2005) S01E08-E13.iso
+f	./Aquarion (SD)/Aquarion (2005) S01E14-E20.iso
+f	./Aquarion (SD)/Aquarion (2005) S01E21-E26.iso
+f	./Azumanga Daioh (SD)/Azumanga Daioh S01E01-E05.iso
+f	./Azumanga Daioh (SD)/Azumanga Daioh S01E06-E09.iso
+f	./Azumanga Daioh (SD)/Azumanga Daioh S01E10-E14.iso
+f	./Azumanga Daioh (SD)/Azumanga Daioh S01E15-E19.iso
+f	./Azumanga Daioh (SD)/Azumanga Daioh S01E20-E23.iso
+f	./Azumanga Daioh (SD)/Azumanga Daioh S01E24-E26.iso
+f	./Baccano (SD)/Baccano S01E01-E06.iso
+f	./Baccano (SD)/Baccano S01E07-E12.iso
+f	./Baccano (SD)/Baccano S01E13-E16.iso
+f	./Battlestar Galactica (HD)/.DS_Store
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S01E01-E04.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S01E05-E08.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S01E09-E12.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S02E01-E04.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S02E05-E08.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S02E09-E12.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S02E13-E16.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S02E17-E20.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S02E21-E22.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S03E01-E04.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S03E05-E08.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S03E09-E11.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S03E12-E15.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S03E16-E19.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S03E20-E22.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S04E01-E04.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S04E05-E08.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S04E09-E11.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S04E12-E15.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S04E16-E19.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S04E20-E22.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S05E01-E04.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S05E05-E08.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S05E09-E11.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S05E12-E15.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S05E16-E19.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S05E20-E22.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S06E01-E04.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S06E05-E08.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S06E09-E11.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S06E12-E15.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S06E16-E19.iso
+f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S06E20-E22.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey (Bonus Disc).iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S00E02-E03.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S00E04-E05.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S01E01-E02.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S01E03-E06.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S02E01-E04.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S02E05-E08.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S02E09-E12.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S02E13-E17.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S02E18-E22.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S03E01-E04.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S03E05-E07.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S04E01-E06.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S04E07-E12.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S04E13-E17.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S04E18-E22.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S05E01-E06.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S05E07-E12.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S05E13-E18.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S05E19-E24.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S06E01-E06.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S06E07-E12.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S06E13-E17.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S06E18-E22.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S07E01-E06.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S07E07-E12.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S07E13-E17.iso
+f	./Cagney and Lacey (SD)/Cagney and Lacey S07E18-E22.iso
+f	./Cop Rock (SD)/Cop Rock S01E01-E04.iso
+f	./Cop Rock (SD)/Cop Rock S01E05-E08.iso
+f	./Cop Rock (SD)/Cop Rock S01E09-E11.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E01.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E02-E03.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E04-E05.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E06-E07.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E08-E09.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E10-E11.iso
+f	./Cosmos (SD)/Cosmos (1980) S01E12-E13.iso
+f	./Danger 5 (SD)/Danger 5 S01E01-E07.iso
+f	./Danger 5 (SD)/Danger 5 S02E01-E07.iso
+f	./Disneyland (SD)/Disneyland Secrets Stories and Magic S01E01-E02.iso
+f	./Disneyland (SD)/Disneyland Secrets Stories and Magic S01E03-E07.iso
+f	./Disneyland (SD)/Disneyland USA S01E01-E02.iso
+f	./Disneyland (SD)/Disneyland USA S01E03-E06.iso
+f	./Dr. Horrible's Sing-Along Blog (SD)/Dr. Horrible's Sing-Along Blog (2008) S01E01-E03.iso
+f	./.DS_Store
+f	./Elvis - Aloha from Hawaii (SD)/Elvis - Aloha from Hawaii (1973) (Bonus Disc).iso
+f	./Elvis - Aloha from Hawaii (SD)/Elvis - Aloha from Hawaii (1973).iso
+f	./Elvis Presley - '68 Comeback (SD)/Elvis Presley – ‘68 Comeback (1968) (Bonus Disc 1).iso
+f	./Elvis Presley - '68 Comeback (SD)/Elvis Presley – ‘68 Comeback (1968) (Bonus Disc 2).iso
+f	./Elvis Presley - '68 Comeback (SD)/Elvis Presley – ‘68 Comeback (1968).iso
+f	./Firefly (SD)/.DS_Store
+f	./FLCL (SD)/FLCL S01E01-E02.iso
+f	./FLCL (SD)/FLCL S01E03-E04.iso
+f	./FLCL (SD)/FLCL S01E05-E06.iso
+f	./Gantz (SD)/Gantz (2004) S01E01-E02.iso
+f	./Gantz (SD)/Gantz (2004) S01E03-E04.iso
+f	./Gantz (SD)/Gantz (2004) S01E05-E06.iso
+f	./Gantz (SD)/Gantz (2004) S01E07-E08.iso
+f	./Gantz (SD)/Gantz (2004) S01E09-E10.iso
+f	./Gantz (SD)/Gantz (2004) S01E11-E13.iso
+f	./Gantz (SD)/Gantz (2004) S01E14-E17.iso
+f	./Gantz (SD)/Gantz (2004) S01E18-E20.iso
+f	./Gantz (SD)/Gantz (2004) S01E21-E23.iso
+f	./Gantz (SD)/Gantz (2004) S01E24-E26.iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E01-E04 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E01-E04 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E05-E08 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E05-E08 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E09-E12 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E09-E12 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E13-E16 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E13-E16 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E17-E20 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E17-E20 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E21-E23 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E21-E23 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E24-E26 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E24-E26 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E01-E04 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E01-E04 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E05-E08 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E05-E08 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E09-E12 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E09-E12 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E13-E16 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E13-E16 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E17-E20 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E17-E20 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E21-E23 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E21-E23 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E24-E26 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E24-E26 (DTS).iso
+f	./How I Met Your Mother (SD)/How I Met Your Mother S03E01-E06.iso
+f	./How I Met Your Mother (SD)/How I Met Your Mother S03E07-E13.iso
+f	./How I Met Your Mother (SD)/How I Met Your Mother S03E14-E20.iso
+f	./Invader Zim (SD)/Invader Zim S01E01-E05.iso
+f	./Invader Zim (SD)/Invader Zim S01E06-E09.iso
+f	./Invader Zim (SD)/Invader Zim S01E10-E14.iso
+f	./Invader Zim (SD)/Invader Zim S01E15-E18.iso
+f	./Invader Zim (SD)/Invader Zim S01E19-E23.iso
+f	./Invader Zim (SD)/Invader Zim S01E24-E27.iso
+f	./Look Around You (SD)/Look Around You (2002) S01E01-E08.iso
+f	./Macross Plus (SD)/Macross Plus (1994) S01E01-E02.iso
+f	./Macross Plus (SD)/Macross Plus (1994) S01E03-E04.iso
+f	./Mad Men (HD)/.DS_Store
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E01-E05.iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E06-E10.iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E11-E15.iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E16-E20.iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E21-E24 (Directors Cut).iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E21-E25.iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion - S00E01 (Bonus Disc).iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion - S00E01.iso
+f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion - S00E02.iso
+f	./Newlyweds - Nick and Jessica (SD)/Newlyweds - Nick and Jessica (2003) S01E01-E06.iso
+f	./Newlyweds - Nick and Jessica (SD)/Newlyweds - Nick and Jessica (2003) S01E07-E10.iso
+f	./Parks and Recreation (HD)/.DS_Store
+f	./Princess Tutu (SD)/Princess Tutu S01E01-E05.iso
+f	./Princess Tutu (SD)/Princess Tutu S01E06-E09.iso
+f	./Princess Tutu (SD)/Princess Tutu S01E10-E13.iso
+f	./Princess Tutu (SD)/Princess Tutu S01E14-E18.iso
+f	./Princess Tutu (SD)/Princess Tutu S01E19-E22.iso
+f	./Princess Tutu (SD)/Princess Tutu S01E23-E26.iso
+f	./Pro Football Hall of Fame - 85 Years of Greatness (SD)/Pro Football Hall of Fame - 85 Years of Greatness (Disc 1).iso
+f	./Pro Football Hall of Fame - 85 Years of Greatness (SD)/Pro Football Hall of Fame - 85 Years of Greatness (Disc 2).iso
+f	./Pro Football Hall of Fame - 85 Years of Greatness (SD)/Pro Football Hall of Fame - 85 Years of Greatness (Disc 3).iso
+f	./Randy Feltface (SD)/Randy Feltface - Randy Writes a Novel S00E03 (SD).iso
+f	./Read or Die (SD)/R.O.D Read or Die S01E01-E06.iso
+f	./Red vs. Blue (SD)/Red vs. Blue S01E01-E19.iso
+f	./Red vs. Blue (SD)/Red vs. Blue S02E01-E20.iso
+f	./Robotech (SD)/.DS_Store
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 1).iso
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 2).iso
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 3).iso
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 4).iso
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 5).iso
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 6).iso
+f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 7).iso
+f	./Robotech (SD)/Robotech (1985) S01E01-E06.iso
+f	./Robotech (SD)/Robotech (1985) S01E07-E12.iso
+f	./Robotech (SD)/Robotech (1985) S01E13-E18.iso
+f	./Robotech (SD)/Robotech (1985) S01E19-E24.iso
+f	./Robotech (SD)/Robotech (1985) S01E25-30.iso
+f	./Robotech (SD)/Robotech (1985) S01E31-36.iso
+f	./Robotech (SD)/Robotech (1985) S02E01-E06.iso
+f	./Robotech (SD)/Robotech (1985) S02E07-E12.iso
+f	./Robotech (SD)/Robotech (1985) S02E13-E18.iso
+f	./Robotech (SD)/Robotech (1985) S02E19-E24.iso
+f	./Robotech (SD)/Robotech (1985) S03E01-E07.iso
+f	./Robotech (SD)/Robotech (1985) S03E08-E13.iso
+f	./Robotech (SD)/Robotech (1985) S03E14-E19.iso
+f	./Robotech (SD)/Robotech (1985) S03E20-E25.iso
+f	./Scenes From a Marriage (SD)/Scenes From a Marriage (1974) (Criterion Collection) (SD).iso
+f	./Scenes From a Marriage (SD)/Scenes From a Marriage S01E01-E03 (Criterion Collection) (SD).iso
+f	./Scenes From a Marriage (SD)/Scenes From a Marriage S01E04-E06 (Criterion Collection) (SD).iso
+f	./Sealab 2021 (SD)/Sealab 2021 S01E01-E08.iso
+f	./Sealab 2021 (SD)/Sealab 2021 S01E09-E13.iso
+f	./Sex and the City (SD)/Sex and the City S01E01-E06.iso
+f	./Sex and the City (SD)/Sex and the City S01E07-E12.iso
+f	./Sex and the City (SD)/Sex and the City S02E01-E06.iso
+f	./Sex and the City (SD)/Sex and the City S02E07-E12.iso
+f	./Sex and the City (SD)/Sex and the City S02E13-E18.iso
+f	./Sex and the City (SD)/Sex and the City S03E01-E06.iso
+f	./Sex and the City (SD)/Sex and the City S03E07-E12.iso
+f	./Sex and the City (SD)/Sex and the City S03E13-E18.iso
+f	./Sex and the City (SD)/Sex and the City S04E01-E06.iso
+f	./Sex and the City (SD)/Sex and the City S04E07-E12.iso
+f	./Sex and the City (SD)/Sex and the City S04E13-E18.iso
+f	./Sex and the City (SD)/Sex and the City S05E01-E04.iso
+f	./Sex and the City (SD)/Sex and the City S05E05-E08.iso
+f	./Sex and the City (SD)/Sex and the City S06E01-E06.iso
+f	./Sex and the City (SD)/Sex and the City S06E07-E12.iso
+f	./Sex and the City (SD)/Sex and the City S06E13-E18.iso
+f	./Sex and the City (SD)/Sex and the City S06E19-E20.iso
+f	./Strike Witches (SD)/Strike Witches S01E01-E06.iso
+f	./Strike Witches (SD)/Strike Witches S01E07-E12.iso
+f	./The Animation Show (SD)/The Animation Show S01E01-E18.iso
+f	./The Animation Show (SD)/The Animation Show S02E01-E13.iso
+f	./The Animation Show (SD)/The Animation Show S03E01-E17.iso
+f	./The Maxx (SD)/The Maxx (1995) S01E01-E08.iso
+f	./The Maxx (SD)/The Maxx (1995) S01E09-E13.iso
+f	./The Offer (SD)/The Offer S01E01-E03.iso
+f	./The Offer (SD)/The Offer S01E04-E06.iso
+f	./The Offer (SD)/The Offer S01E07-E09.iso
+f	./The Offer (SD)/The Offer S01E10.iso
+f	./This American Life (SD)/This American Life - Lost Buildings.iso
+f	./This American Life (SD)/This American Life - Return to the Scene of the Crime (2009).iso
+f	./This American Life (SD)/This American Life S01E01-E06.iso
+f	./This American Life (SD)/This American Life S0SE01-E06.iso
+f	./Tomorrowland (SD)/Tomorroland S01E01-E03.iso
+f	./Tomorrowland (SD)/Tomorroland S01E04-E08.iso
+f	./Twin Peaks (SD)/.DS_Store
+f	./Twin Peaks (SD)/Twin Peaks S00E01.iso
+f	./WBs Superstar USA (SD)/WBs Superstar USA (2004).iso
