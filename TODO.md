@@ -1,30 +1,20 @@
 # TODO
 
+## Done
+
+- **`do_it` → `--dry-run` CLI flag** (M2). Default is **execute**; `--dry-run`
+  previews. Tests migrated off the `do_it` global; the `makemkvcon` argv is now
+  covered by a `subprocess`-mocked test.
+- **Unmarked-`BDMV` no longer silently dropped** (M6). It's now collected as an
+  `unresolved-fidelity` problem and printed in the report. See **Diagnostics**
+  below — the warning behavior this section asked for is implemented.
+
 ## Up next
 
-### Replace the `do_it` global with a `--dry-run` CLI flag
+### Synthesize `(SD)` for an unmarked `.iso` (movies)
 
-Right now extraction is gated by the module-level constant `do_it = False`, which
-you have to edit in the source to actually rip. Replace it with a proper command
-line flag (`argparse`, `main(argv)`), inverting the sense to a `--dry-run`
-option.
-
-**Open decision — default safety polarity:** today the default is
-*preview-only*; a `--dry-run` flag implies the default becomes *execute*. That is
-probably fine because rips are **non-destructive and idempotent** (the script
-never deletes, refuses when a `.temp` folder exists, and skips already-extracted
-/ already-served titles), so a bare run just does the right work or nothing.
-Decide whether to:
-
-- (a) execute by default, `--dry-run` to preview (standard CLI convention), or
-- (b) keep preview as the default and require e.g. `--execute` to rip.
-
-**Test coverage is part of this item** (written alongside the change, not after):
-- migrate the existing tests to pass `--dry-run` via the CLI instead of
-  monkeypatching the `do_it` global;
-- cover the chosen default behavior (bare invocation) and the `--dry-run` path,
-  asserting that `--dry-run` prints the planned `Extract …` lines but never
-  invokes `makemkvcon`.
+Still open (movies-side; all current `.iso`s already carry `(SD)`, so it's
+defensive). See the "Synthesize `(SD)`" section below.
 
 ## Known issues / error conditions
 

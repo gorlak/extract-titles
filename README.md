@@ -3,20 +3,30 @@
 A tool for managing a physical disc backup library and turning it into a
 streamable collection. `extract_titles.py` trawls a directory of disc backups
 (DVD ISOs and Blu-ray / UHD `BDMV` folders), figures out which discs are worth
-ripping, deduplicates the same movie across formats, and rips each title to MKV
-with [`makemkvcon`](https://www.makemkv.com/).
+ripping, deduplicates across formats, and rips each title to MKV with
+[`makemkvcon`](https://www.makemkv.com/). It handles both **movies** and
+**television** (see [Television](#television)), and reports any discs it can't
+fully handle instead of silently dropping them.
 
 ## What it does
 
-The script runs in three phases:
+The script is a pipeline of four pure phases over a `Disc` record:
 
 1. **Discover** — recursively walk `BACKUP_DIR`, classifying each entry as a
-   disc, skipping it, or descending into it.
-2. **Deduplicate** — the same movie may exist as DVD, Blu-ray, and UHD. Keep
-   only the highest-quality copy, preferring **UHD > Blu-ray (HD) > DVD (SD)**.
-3. **Extract** — for each surviving title, rip all titles to MKV with
-   `makemkvcon`, unless that movie has already been extracted or is already
-   being served.
+   movie disc, a television show (a marked folder whose children are discs), a
+   skip, or a directory to descend into.
+2. **Deduplicate** — movies: keep only the highest-quality copy of each title,
+   **UHD > Blu-ray (HD) > DVD (SD)**. Television: per-episode best fidelity (keep
+   every disc that's the best source for some episode).
+3. **Plan** — drop anything already extracted (in `EXTRACT_DIR`) or already
+   served, producing the list of rip jobs.
+4. **Extract** — run each job through `makemkvcon` (unless `--dry-run`).
+
+Afterwards it prints a **problems report**: discs that need a human fix (no
+quality marker, no episode range, etc.) — see [Diagnostics](#diagnostics).
+
+Design rationale for every rule below lives in [DECISIONS.md](DECISIONS.md);
+the television build sequence is in [docs/television-plan.md](docs/television-plan.md).
 
 ### 1. Discovery
 
@@ -87,27 +97,30 @@ Edit the constants at the top of `extract_titles.py`:
 
 | Constant       | Meaning                                                        |
 | -------------- | -------------------------------------------------------------- |
-| `do_it`        | **Dry-run switch.** `False` (default) only prints what it would do; `True` actually rips. |
 | `MAKEMKVCON`   | Path to the `makemkvcon` executable.                           |
 | `BACKUP_DIR`   | Root folder of disc backups to scan (default `.`).             |
 | `EXTRACT_DIR`  | Where ripped MKVs are written.                                 |
-| `SERVICE_DIRS` | Folders of already-served titles; used to skip re-ripping.     |
+| `SERVICE_DIRS` | Movie folders of already-served titles; used to skip re-ripping. |
+| `TELEVISION_SERVICE_DIRS` | Television service root(s); used for the episode-range serving-skip. |
 | `collection_strings` | Substrings stripped from titles (e.g. ` (Criterion Collection)`). |
 
 ### Safety notes
 
 - The script **never deletes** files. If a `<title>.temp` folder already exists
   it refuses to re-rip and asks you to remove it manually.
-- With `do_it = False` nothing is written or ripped — run it this way first to
-  preview the plan.
+- Extraction writes to `<out>.temp` and only renames to the final name on success,
+  so an interrupted rip never looks complete.
+- Use `--dry-run` to preview the plan without ripping anything.
 
 ## Usage
 
-```bash
-# Preview (do_it = False): prints what would be discovered and ripped
-./extract_titles.py
+Run from **inside** `BACKUP_DIR` (paths are resolved relative to `.`):
 
-# Real run: set do_it = True in the script, then
+```bash
+# Preview: print the plan + problems report, rip nothing
+./extract_titles.py --dry-run
+
+# Real run: actually rip (default is execute)
 ./extract_titles.py
 ```
 
@@ -134,6 +147,52 @@ Library/
 ├── Akira (Broken) (HD)/        # skipped: (Broken)
 └── Dune (Extended Edition) (HD)/   # skipped: " Edition)"
 ```
+
+## Television
+
+A **show folder** carries the quality marker and contains one folder/`.iso` per
+disc; each disc names the **episode range** it covers as `SxxEyy-Ezz` (single
+episode: `SxxEyy`; specials/home-video: `S00Eyy`):
+
+```
+Television/
+├── Chernobyl (UHD)/
+│   ├── Chernobyl S01E01-E03/ └─ BDMV/...
+│   └── Chernobyl S01E04-E05/ └─ BDMV/...
+├── 24 (SD)/
+│   └── 24 (2001) S01E01-E04.iso
+└── Twin Peaks (HD)/
+    ├── Twin Peaks S01E01-E03/        └─ BDMV/...   # inherits (HD)
+    └── Twin Peaks S00E01 (UHD)/      └─ BDMV/...   # per-disc override -> UHD
+```
+
+Key rules (full rationale in [DECISIONS.md](DECISIONS.md)):
+
+- **Fidelity resolution:** a disc's quality is its own marker if present, else the
+  show-folder default. So a show is normally single-fidelity with clean disc
+  names, and exceptions (a UHD special in an HD set) are marked per-disc.
+- **Per-episode dedup:** if a show exists in two fidelities, each episode is kept
+  at its best available quality; lower-fidelity discs that are wholly superseded
+  are dropped. Same-fidelity overlaps are **never** dropped (they may be distinct
+  content) — they're flagged instead.
+- **Serving-skip:** a disc is skipped only when **every** episode in its range
+  already exists in `TELEVISION_SERVICE_DIRS` (matched as `<Show> SxxEyy*`,
+  tolerating a trailing episode title and any video extension).
+- **Episode → file mapping is *your* job.** The script rips a disc's titles into
+  `EXTRACT_DIR/<Show (Q)>/<disc>/`; you identify and rename the episodes (there's
+  no reliable machine source for disc-title → `SxxEyy`).
+
+## Diagnostics
+
+After a run (and in `--dry-run`), the script prints a **problems report** of discs
+that need a human fix rather than silently dropping them:
+
+- `unresolved-fidelity` — a `BDMV` disc with no quality marker (can't classify it).
+- `unparsable-span` — a Television disc with no `SxxEyy` range (rips, but can't be
+  serving-skipped).
+- `redundant-marker` — a per-disc marker matching the show default (cosmetic).
+- `episode-collision` — two same-fidelity discs in one show share episode numbers
+  (a duplicate to delete, or distinct content to renumber).
 
 ## Testing
 

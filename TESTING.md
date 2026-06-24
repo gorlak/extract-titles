@@ -65,13 +65,14 @@ titles.
 
 ## How the tests drive the real code
 
-No refactor of `extract_titles.py` was needed. The tests import the module
-fresh per test (so the module-level `uhd_titles` / `hd_titles` / `sd_titles`
-start empty), monkeypatch the config constants (`BACKUP_DIR`, `SERVICE_DIRS`,
-`EXTRACT_DIR`, `do_it`) to point at throwaway `tmp_path` directories, and call
-the real `discover_dir()` / `main()`. The dry-run flag (`do_it = False`) keeps
-`main()` side-effect-free — it prints what it *would* rip but never invokes
-`makemkvcon`, so the tests assert on those `Extract …` log lines.
+The tests import the module fresh per test and monkeypatch the config constants
+(`BACKUP_DIR`, `SERVICE_DIRS`, `TELEVISION_SERVICE_DIRS`, `EXTRACT_DIR`) to point
+at throwaway `tmp_path` directories, then call the real phases — `discover()`,
+`deduplicate()`, or `main(["--dry-run"])`. `--dry-run` keeps `main()`
+side-effect-free (it prints the planned `Extract …` lines but never invokes
+`makemkvcon`); a separate `subprocess`-mocked test covers the real `makemkvcon`
+argv. The pipeline is `discover → deduplicate → plan → execute`, each a pure
+function over a list of `Disc` records.
 
 Coverage:
 

@@ -4,6 +4,11 @@ Sequenced plan for adding Television extraction to `extract_titles.py`. The **de
 behind this design live in `DECISIONS.md`; this document is the *how* and the
 *order*. Episode-number mapping is explicitly **out of scope** (a human job).
 
+> **Status (2026-06-23):** M1–M6 implemented on branch `television-support`
+> (55 tests pass; movies golden preserved at 149/255/145 → 403). **M7
+> (fidelity-aware upgrade) is deferred** — not needed for the current library.
+> See `IMPLEMENTATION_REPORT.md` for the run-down and follow-ups.
+
 ## Guardrail principle
 
 Television is **additive**. The movie pipeline is pinned by the golden regression
