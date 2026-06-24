@@ -76,12 +76,13 @@ def keys(et, discs, quality):
     return sorted({d.key for d in discs if d.quality is quality})
 
 
-def run_main(et, discs_root, service_dirs, extract_dir, monkeypatch):
+def run_main(et, discs_root, service_dirs, extract_dir, monkeypatch, tv_service_dirs=()):
     """Run the real main() via the --dry-run CLI and return its stdout."""
     monkeypatch.chdir(discs_root)
     et.BACKUP_DIR = "."
     et.EXTRACT_DIR = str(extract_dir)
     et.SERVICE_DIRS = [str(s) for s in service_dirs]
+    et.TELEVISION_SERVICE_DIRS = [str(s) for s in tv_service_dirs]
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         et.main(["--dry-run"])
@@ -510,6 +511,64 @@ d\t./Show (HD)/Show Bonus Reel/BDMV
 """
     deduped = tv_deduped(et, discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch))
     assert {d.name for d in deduped} == {"Show S01E01-E03", "Show Bonus Reel"}
+
+
+# --------------------------------------------------------------------------- #
+# Television serving-skip + temp layout (M5)
+# --------------------------------------------------------------------------- #
+_SHOW = "d\t.\nd\t./Chernobyl (UHD)\nd\t./Chernobyl (UHD)/Chernobyl S01E01-E03\nd\t./Chernobyl (UHD)/Chernobyl S01E01-E03/BDMV\n"
+
+
+def test_television_skipped_when_all_episodes_served(et, tmp_path, monkeypatch):
+    discs = build_skeleton(_SHOW, tmp_path / "discs")
+    # service folder name *without* the quality marker; titled + .m4v episodes
+    srv = build_skeleton(
+        "d\t.\nd\t./Chernobyl\n"
+        "f\t./Chernobyl/Chernobyl S01E01 - 1-23-87.mkv\n"
+        "f\t./Chernobyl/Chernobyl S01E02.m4v\n"
+        "f\t./Chernobyl/Chernobyl S01E03 - Open Wide O Earth.mkv\n",
+        tmp_path / "tv-srv",
+    )
+    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[srv])
+    assert "Nothing to do!" in out
+    assert extract_lines(out) == []
+
+
+def test_television_ripped_when_an_episode_missing(et, tmp_path, monkeypatch):
+    discs = build_skeleton(_SHOW, tmp_path / "discs")
+    srv = build_skeleton(
+        "d\t.\nd\t./Chernobyl (UHD)\n"
+        "f\t./Chernobyl (UHD)/Chernobyl S01E01.mkv\n"
+        "f\t./Chernobyl (UHD)/Chernobyl S01E02.mkv\n",  # E03 missing
+        tmp_path / "tv-srv",
+    )
+    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[srv])
+    lines = extract_lines(out)
+    assert len(lines) == 1
+    assert "Chernobyl (UHD)/Chernobyl S01E01-E03" in lines[0]  # nested output layout
+
+
+def test_television_episode_boundary_not_prefix_matched(et, tmp_path, monkeypatch):
+    """S01E01 must not be satisfied by an S01E010+ file."""
+    discs = build_skeleton(_SHOW, tmp_path / "discs")
+    srv = build_skeleton(
+        "d\t.\nd\t./Chernobyl\n"
+        "f\t./Chernobyl/Chernobyl S01E010.mkv\n"
+        "f\t./Chernobyl/Chernobyl S01E02.mkv\n"
+        "f\t./Chernobyl/Chernobyl S01E03.mkv\n",  # E01 only matchable by S01E010 (a decoy)
+        tmp_path / "tv-srv",
+    )
+    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[srv])
+    assert extract_lines(out) != []  # E01 is NOT served -> must rip
+
+
+def test_television_unranged_disc_is_never_served(et, tmp_path, monkeypatch):
+    """A disc with no parsable range can't be range-checked -> always rips."""
+    listing = "d\t.\nd\t./Show (HD)\nd\t./Show (HD)/Show Disc One\nd\t./Show (HD)/Show Disc One/BDMV\n"
+    discs = build_skeleton(listing, tmp_path / "discs")
+    srv = build_skeleton("d\t.\nd\t./Show\nf\t./Show/Show S01E01.mkv\n", tmp_path / "tv-srv")
+    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[srv])
+    assert extract_lines(out) != []
 
 
 # NOTE: behavior that doesn't exist yet (the diagnostics/problems report — warn on

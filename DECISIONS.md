@@ -327,6 +327,12 @@ problems list returns everything that *couldn't* become a clean `Disc`.
   (`MAD_MEN_S1_D1`, `Agent Carter … (Disc 1)`, the `Ga Rei Zero E01E01` typo).
 - **`redundant-marker`** — a per-disc quality marker matching the folder default.
   Cosmetic only; emit as a low-severity hint, not an error.
+- **`episode-collision`** — two same-fidelity discs in one show share episode
+  numbers (found in the fixture: `Read or Die (HD)` files an OVA *and* the TV
+  series both as `S01E…`; `Disneyland (SD)` files two different series both as
+  `S01E…`). M4 keeps both (dropping one could lose distinct content), so this must
+  be surfaced: it's either a genuine duplicate to delete or distinct content to
+  renumber (e.g. one as `S00`).
 - *(future, M7)* **`upgrade-available`** — an episode served below a disc's
   resolved fidelity.
 

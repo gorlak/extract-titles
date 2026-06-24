@@ -17,10 +17,14 @@ BACKUP_DIR = "."
 # Output folder for extracted files
 EXTRACT_DIR = "/mnt/your-media/Temp"
 
-# Output folder for titles being served (to skip extraction)
+# Output folders for titles already being served (to skip extraction).
+# Split by media type: movies and Television use different naming conventions.
 SERVICE_DIRS = [
     "/mnt/your-media/Media/Video/Movies/Rips",
     "/mnt/your-media/Media/Video/Movies - Anime/Rips",
+]
+TELEVISION_SERVICE_DIRS = [
+    "/mnt/your-media/Media/Video/Television/Rips",
 ]
 
 
@@ -413,7 +417,7 @@ def _out_subpath(disc):
     return disc.name
 
 
-def plan(discs, extract_dir, service_dirs):
+def plan(discs, extract_dir, service_dirs, television_service_dirs):
     """Turn deduplicated discs into the jobs that still need ripping."""
     jobs = []
     for disc in sorted(discs, key=_out_subpath):
@@ -422,16 +426,60 @@ def plan(discs, extract_dir, service_dirs):
         if os.path.isdir(out_dir):
             continue  # already extracted
         if disc.media is Media.MOVIE:
-            served = any(
-                os.path.isfile(os.path.join(srv, disc.name + ".mkv"))
-                for srv in service_dirs
-            )
-            if served:
+            if _movie_served(disc, service_dirs):
                 continue
-        # TODO(M5): Television serving-skip (range-existence glob against the
-        # Television service root) + SERVICE_DIRS split by media type.
+        elif _television_served(disc, television_service_dirs):
+            continue
         jobs.append(Job(source=disc.source, out_dir=out_dir, name=subpath))
     return jobs
+
+
+def _movie_served(disc, service_dirs):
+    return any(
+        os.path.isfile(os.path.join(srv, disc.name + ".mkv"))
+        for srv in service_dirs
+    )
+
+
+def _television_served(disc, service_dirs):
+    """A Television disc is served iff *every* episode in its range already
+    exists in the Television library. A disc with no parsable range can't be
+    range-checked, so it is never considered served (it rips, and M6 flags it).
+    """
+    if disc.span is None:
+        return False
+    return all(
+        _episode_served(disc.key, season, episode, service_dirs)
+        for season, episode in disc.span.episodes()
+    )
+
+
+def _episode_served(show_title, season, episode, service_dirs):
+    """Glob for `<show_title> SssEee*` in the show's service folder, tolerating a
+    trailing episode title and any video extension (.mkv / .m4v / ...)."""
+    prefix = f"{show_title} S{season:02d}E{episode:02d}"
+    for root in service_dirs:
+        folder = _find_service_show(root, show_title)
+        if folder is None:
+            continue
+        for name in os.listdir(folder):
+            # require a non-digit right after the code so S01E01 != S01E010
+            if name.startswith(prefix) and (
+                len(name) == len(prefix) or not name[len(prefix)].isdigit()
+            ):
+                return True
+    return False
+
+
+def _find_service_show(root, show_title):
+    """Locate a show's service folder by name, ignoring its quality marker."""
+    if not os.path.isdir(root):
+        return None
+    for name in os.listdir(root):
+        full = os.path.join(root, name)
+        if os.path.isdir(full) and _strip_quality(name) == show_title:
+            return full
+    return None
 
 
 # --------------------------------------------------------------------------- #
@@ -466,7 +514,7 @@ def main(argv=None):
     os.makedirs(EXTRACT_DIR, exist_ok=True)
     discs = discover(BACKUP_DIR)
     winners = deduplicate(discs)
-    jobs = plan(winners, EXTRACT_DIR, SERVICE_DIRS)
+    jobs = plan(winners, EXTRACT_DIR, SERVICE_DIRS, TELEVISION_SERVICE_DIRS)
     execute(jobs, dry_run=args.dry_run)
 
 
