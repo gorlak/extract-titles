@@ -78,6 +78,18 @@ class Job:
     name: str
 
 
+@dataclass(frozen=True)
+class Problem:
+    """A disc the script couldn't fully handle; reported for the user to fix.
+
+    The script does all the work it can and never silently drops a disc — it
+    collects these and prints a report (see report_problems / DECISIONS.md).
+    """
+    path: str      # which disc needs attention
+    kind: str      # 'unresolved-fidelity' | 'unparsable-span' | 'redundant-marker' | 'episode-collision'
+    detail: str    # what's wrong and how to fix it
+
+
 # --------------------------------------------------------------------------- #
 # makemkvcon
 # --------------------------------------------------------------------------- #
@@ -157,7 +169,7 @@ def _is_skipped(path):
 # --------------------------------------------------------------------------- #
 # 1. Discovery
 # --------------------------------------------------------------------------- #
-def _classify(path):
+def _classify(path, problems):
     """Classify a directory entry.
 
     Returns a ``Disc`` if it is a recognized disc, the sentinel ``_SKIP`` if it
@@ -173,7 +185,13 @@ def _classify(path):
         elif "(HD)" in path:
             quality, marker = Quality.HD, "(HD)"
         else:
-            return None  # BDMV folder with no quality marker: not classified
+            # A BDMV folder is a disc, but with no marker we can't classify it.
+            # Don't silently drop it — report it (the Network (1976) case).
+            problems.append(Problem(
+                path=path, kind="unresolved-fidelity",
+                detail="BDMV disc has no (UHD)/(HD)/(SD) marker; add one so it can be classified.",
+            ))
+            return _SKIP  # reported; don't recurse into BDMV internals
         key = sanitize_title(path[:path.find(marker)].strip())
         return Disc(
             source=os.path.join(path, "BDMV"),
@@ -207,19 +225,23 @@ def _classify(path):
 _SKIP = object()  # sentinel: a disc to ignore, don't recurse into it
 
 
-def discover(root):
-    """Walk ``root`` and return every discovered ``Disc``."""
+def discover(root, problems=None):
+    """Walk ``root`` and return every discovered ``Disc``.
+
+    Pass a list as ``problems`` to collect discs that need attention (see
+    ``Problem`` / ``report_problems``); omit it to ignore diagnostics.
+    """
     discs = []
-    _discover_dir(root, discs)
+    _discover_dir(root, discs, problems if problems is not None else [])
     return discs
 
 
-def _discover_dir(path, discs):
+def _discover_dir(path, discs, problems):
     for name in sorted(os.listdir(path)):
         if name.startswith("."):
             continue
         child = os.path.join(path, name)
-        result = _classify(child)
+        result = _classify(child, problems)
         if result is _SKIP:
             continue
         if result is not None:
@@ -227,9 +249,9 @@ def _discover_dir(path, discs):
             continue
         if os.path.isdir(child):
             if _is_show_folder(child):
-                _discover_show(child, discs)  # a Television show: its children are discs
+                _discover_show(child, discs, problems)  # a Television show
             else:
-                _discover_dir(child, discs)
+                _discover_dir(child, discs, problems)
 
 
 # --------------------------------------------------------------------------- #
@@ -288,7 +310,7 @@ def _is_show_folder(path):
     return False
 
 
-def _discover_show(show_path, discs):
+def _discover_show(show_path, discs, problems):
     show_folder = os.path.basename(show_path)              # "Chernobyl (UHD)"
     folder_quality = _marker_quality(show_folder)
     show_key = sanitize_title(_strip_quality(show_folder))  # "Chernobyl"
@@ -298,18 +320,18 @@ def _discover_show(show_path, discs):
         child = os.path.join(show_path, name)
         if _is_skipped(child):
             continue
-        disc = _classify_tv_disc(child, show_folder, folder_quality, show_key)
+        disc = _classify_tv_disc(child, show_folder, folder_quality, show_key, problems)
         if disc is not None:
             discs.append(disc)
             continue
         # Non-disc child of a show (e.g. an "Extras/" subfolder) — recurse.
-        # TODO(M6): content nested inside a show is still classified by the movie
+        # TODO(M6+): content nested inside a show is still classified by the movie
         # path here; a stray non-bonus .iso under a show would be mis-typed.
         if os.path.isdir(child):
-            _discover_dir(child, discs)
+            _discover_dir(child, discs, problems)
 
 
-def _classify_tv_disc(child, show_folder, folder_quality, show_key):
+def _classify_tv_disc(child, show_folder, folder_quality, show_key, problems):
     """Build a Television ``Disc`` for a show's child, or None if it isn't a disc."""
     disc_name = os.path.basename(child)
     if os.path.isdir(os.path.join(child, "BDMV")):
@@ -324,13 +346,28 @@ def _classify_tv_disc(child, show_folder, folder_quality, show_key):
     else:
         return None
 
+    span = _parse_span(disc_name)
+    if span is None:
+        problems.append(Problem(
+            path=child, kind="unparsable-span",
+            detail="no SxxEyy[-Ezz] episode range in the name; add one so the disc "
+                   "can be skipped once its episodes are served.",
+        ))
+    own = _marker_quality(disc_name)
+    if own is not None and own is folder_quality:
+        problems.append(Problem(
+            path=child, kind="redundant-marker",
+            detail=f"per-disc ({own.value}) marker matches the show-folder default; "
+                   "it can be removed (cosmetic).",
+        ))
+
     return Disc(
         source=source,
         name=out_name,
-        quality=_marker_quality(disc_name) or folder_quality,  # resolution rule
+        quality=own or folder_quality,   # resolution rule
         key=show_key,
         media=Media.TELEVISION,
-        span=_parse_span(disc_name),
+        span=span,
         show=show_folder,
     )
 
@@ -338,12 +375,13 @@ def _classify_tv_disc(child, show_folder, folder_quality, show_key):
 # --------------------------------------------------------------------------- #
 # 2. Deduplication
 # --------------------------------------------------------------------------- #
-def deduplicate(discs):
+def deduplicate(discs, problems=None):
     """Movies: one winner per title (UHD>HD>SD). Television: per-episode best
     fidelity (M4). Movies and Television never deduplicate against each other."""
     movies = [d for d in discs if d.media is Media.MOVIE]
     television = [d for d in discs if d.media is Media.TELEVISION]
-    return _dedup_movies(movies) + _dedup_television(television)
+    return _dedup_movies(movies) + _dedup_television(
+        television, problems if problems is not None else [])
 
 
 def _dedup_movies(discs):
@@ -362,7 +400,7 @@ def _dedup_movies(discs):
 _QUALITY_RANK = {q: i for i, q in enumerate(reversed(QUALITY_PRIORITY))}  # UHD high
 
 
-def _dedup_television(discs):
+def _dedup_television(discs, problems):
     """Per-episode best fidelity with union coverage, resolved per show.
 
     For each show, take discs high-fidelity first and keep a disc iff it is the
@@ -376,8 +414,34 @@ def _dedup_television(discs):
 
     kept = []
     for show_discs in by_show.values():
+        _flag_episode_collisions(show_discs, problems)
         kept.extend(_dedup_show(show_discs))
     return kept
+
+
+def _flag_episode_collisions(show_discs, problems):
+    """Two same-fidelity discs in one show sharing episode numbers may be distinct
+    content (an OVA + a series, both S01). Dedup keeps both; flag them so the user
+    can renumber one or delete a genuine duplicate."""
+    first = {}                       # (quality, episode) -> first disc seen
+    colliding = []                   # discs that overlap another at equal fidelity
+    seen_ids = set()
+    for disc in show_discs:
+        for episode in _disc_episodes(disc):
+            slot = (disc.quality, episode)
+            other = first.setdefault(slot, disc)
+            if other is not disc:
+                for d in (other, disc):
+                    if id(d) not in seen_ids:
+                        seen_ids.add(id(d))
+                        colliding.append(d)
+    for disc in colliding:
+        problems.append(Problem(
+            path=os.path.join(disc.show, disc.name), kind="episode-collision",
+            detail=f"shares {disc.quality.value} episode numbers with another disc in "
+                   "this show; if different content, renumber one (e.g. as S00); if a "
+                   "duplicate, remove one.",
+        ))
 
 
 def _disc_episodes(disc):
@@ -504,6 +568,22 @@ def execute(jobs, dry_run):
         print("Nothing to do!")
 
 
+def report_problems(problems):
+    """Print the discs that need human attention, grouped by kind."""
+    if not problems:
+        return
+    print(f"\n{len(problems)} disc(s) need attention:")
+    by_kind = {}
+    for problem in problems:
+        by_kind.setdefault(problem.kind, []).append(problem)
+    for kind in sorted(by_kind):
+        items = by_kind[kind]
+        print(f"\n  [{kind}] ({len(items)})")
+        for problem in items:
+            print(f"    {problem.path}")
+            print(f"        {problem.detail}")
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description="Extract titles from disc backups (ISO / BDMV) with makemkvcon.",
@@ -519,10 +599,12 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     os.makedirs(EXTRACT_DIR, exist_ok=True)
-    discs = discover(BACKUP_DIR)
-    winners = deduplicate(discs)
+    problems = []
+    discs = discover(BACKUP_DIR, problems)
+    winners = deduplicate(discs, problems)
     jobs = plan(winners, EXTRACT_DIR, SERVICE_DIRS, TELEVISION_SERVICE_DIRS)
     execute(jobs, dry_run=args.dry_run)
+    report_problems(problems)
 
 
 if __name__ == "__main__":

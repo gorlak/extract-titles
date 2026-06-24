@@ -14,6 +14,7 @@ nothing left to rip.
 import contextlib
 import importlib.util
 import io
+import os
 from pathlib import Path
 
 import pytest
@@ -596,6 +597,86 @@ def test_television_unranged_disc_is_never_served(et, tmp_path, monkeypatch):
     assert extract_lines(out) != []
 
 
-# NOTE: behavior that doesn't exist yet (the diagnostics/problems report — warn on
-# unmarked BDMV / unparsable Television span; synthesize (SD) for an unmarked .iso)
-# is tracked in TODO.md / DECISIONS.md and will be tested alongside M6, not before.
+# --------------------------------------------------------------------------- #
+# Diagnostics / problems report (M6)
+# --------------------------------------------------------------------------- #
+def problems_for(et, root, monkeypatch):
+    monkeypatch.chdir(root)
+    et.BACKUP_DIR = "."
+    problems = []
+    discs = et.discover(".", problems)
+    et.deduplicate(discs, problems)
+    return discs, problems
+
+
+def kinds(problems):
+    return sorted(p.kind for p in problems)
+
+
+def test_clean_movies_library_has_no_problems(et, tmp_path, monkeypatch):
+    _, problems = problems_for(et, build_from_fixture("Discs-Movies.txt", tmp_path / "d"), monkeypatch)
+    assert problems == []
+
+
+def test_unmarked_bdmv_is_reported_not_dropped(et, tmp_path, monkeypatch):
+    listing = """\
+d\t.
+d\t./Network (1976) (Criterion Collection)
+d\t./Network (1976) (Criterion Collection)/BDMV
+"""
+    discs, problems = problems_for(et, build_skeleton(listing, tmp_path / "d"), monkeypatch)
+    assert discs == []                                   # not classified...
+    assert [p.kind for p in problems] == ["unresolved-fidelity"]  # ...but reported
+    assert "Network" in problems[0].path
+
+
+def test_unparsable_span_is_reported(et, tmp_path, monkeypatch):
+    listing = "d\t.\nd\t./Show (HD)\nd\t./Show (HD)/Show Disc One\nd\t./Show (HD)/Show Disc One/BDMV\n"
+    discs, problems = problems_for(et, build_skeleton(listing, tmp_path / "d"), monkeypatch)
+    assert len(discs) == 1 and discs[0].span is None     # still discovered
+    assert [p.kind for p in problems] == ["unparsable-span"]
+
+
+def test_redundant_marker_is_reported(et, tmp_path, monkeypatch):
+    listing = "d\t.\nd\t./Show (HD)\nd\t./Show (HD)/Show S01E01-E03 (HD)\nd\t./Show (HD)/Show S01E01-E03 (HD)/BDMV\n"
+    _, problems = problems_for(et, build_skeleton(listing, tmp_path / "d"), monkeypatch)
+    assert kinds(problems) == ["redundant-marker"]
+
+
+def test_override_marker_is_not_redundant(et, tmp_path, monkeypatch):
+    """A disc marker that differs from the folder default is a valid override."""
+    listing = "d\t.\nd\t./Show (HD)\nd\t./Show (HD)/Show S00E01 (UHD)\nd\t./Show (HD)/Show S00E01 (UHD)/BDMV\n"
+    _, problems = problems_for(et, build_skeleton(listing, tmp_path / "d"), monkeypatch)
+    assert "redundant-marker" not in kinds(problems)
+
+
+def test_episode_collision_is_reported(et, tmp_path, monkeypatch):
+    listing = """\
+d\t.
+d\t./Show (HD)
+d\t./Show (HD)/OVA S01E01-E03
+d\t./Show (HD)/OVA S01E01-E03/BDMV
+d\t./Show (HD)/Series S01E01-E03
+d\t./Show (HD)/Series S01E01-E03/BDMV
+"""
+    _, problems = problems_for(et, build_skeleton(listing, tmp_path / "d"), monkeypatch)
+    collisions = [p for p in problems if p.kind == "episode-collision"]
+    assert {os.path.basename(p.path) for p in collisions} == {"OVA S01E01-E03", "Series S01E01-E03"}
+
+
+def test_report_problems_groups_by_kind(et, capsys):
+    problems = [
+        et.Problem(path="a", kind="unparsable-span", detail="d1"),
+        et.Problem(path="b", kind="unparsable-span", detail="d2"),
+        et.Problem(path="c", kind="redundant-marker", detail="d3"),
+    ]
+    et.report_problems(problems)
+    out = capsys.readouterr().out
+    assert "3 disc(s) need attention" in out
+    assert "[unparsable-span] (2)" in out
+    assert "[redundant-marker] (1)" in out
+
+
+def test_report_problems_silent_when_clean(et, capsys):
+    et.report_problems([])
+    assert capsys.readouterr().out == ""
