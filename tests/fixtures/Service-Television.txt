@@ -3,8 +3,6 @@ d	./Comedy Central Presents
 d	./Parks and Recreation (HD)
 f	./Comedy Central Presents/Comedy Central Presents S00E07 Kevin James - Sweat the Small Stuff.m4v
 f	./Comedy Central Presents/Comedy Central Presents S03E04 Dane Cook - Harmful if Swallowed.m4v
-f	./.DS_Store
-f	./Parks and Recreation (HD)/.DS_Store
 f	./Parks and Recreation (HD)/Parks and Recreation S01E01.mkv
 f	./Parks and Recreation (HD)/Parks and Recreation S01E02.mkv
 f	./Parks and Recreation (HD)/Parks and Recreation S01E03.mkv

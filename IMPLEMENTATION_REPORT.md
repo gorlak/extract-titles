@@ -44,12 +44,16 @@ principle.
 
 ## What needs your clarification / follow-up
 
-1. **Episode-collision review (38 flagged).** Two flavors, both in the report:
-   - *Distinct content, shared numbers* — `Read or Die` (OVA vs TV), `Disneyland`
-     (two series). Decide: renumber one (e.g. OVA as `S00`) or split folders.
-   - *Adjacent-disc boundary overlap* — e.g. `Battlestar Galactica S02E06-E10`
-     **and** `S02E10-E13` both claim `E10`. Likely a naming slip (should be
-     `…E06-E09` / `…E10-E13`) or `E10` is genuinely on both discs. Your call.
+1. **Episode-collision review (now 32 flagged, 2 shows).** `Read or Die` and
+   `Disneyland` misfilings were corrected (separate folders) — the diagnostic
+   surfaced them. Remaining:
+   - *Boundary typos* — `Battlestar Galactica S02E06-E10` **and** `S02E10-E13`
+     both claim `E10` (and `S03` at `E09`). Fix the ranges to be gap-free.
+   - *Audio editions* — `Ghost in the Shell - Stand Alone Complex` ships each
+     disc as `(Dolby)` and `(DTS)` (28 discs = 14 blocks × 2). Not an error; the
+     model has no audio dimension. Both are kept (so the DTS audio isn't lost).
+     **Open design question:** add an audio-edition concept, or just pick one
+     per show by hand? Left as-is for now.
 2. **Unparsable spans (41 flagged)** — the Mad Men volume labels, Agent Carter,
    the `Ga Rei Zero E01E01` typo, and the one-off/film discs. These rip fine but
    never auto-skip until renamed. The provisional ranges are in

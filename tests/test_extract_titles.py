@@ -352,15 +352,15 @@ def television(discs, et):
     return [d for d in discs if d.media is et.Media.TELEVISION]
 
 
-def test_television_discovery_counts(et, tmp_path, monkeypatch):
-    """Pin Television discovery against the real fixture."""
+def test_television_discovery_invariants(et, tmp_path, monkeypatch):
+    """Invariants over the real Television fixture (robust to ongoing cleanup --
+    exact counts belong to the synthetic tests and the frozen movies golden)."""
     discs = discover(et, build_from_fixture("Discs-Television.txt", tmp_path / "discs"), monkeypatch)
     tv = television(discs, et)
-    assert len(tv) == 388
-    assert len({d.key for d in tv}) == 60          # distinct shows
-    assert sum(1 for d in tv if d.span is None) == 41  # discs needing a range (M6)
+    assert tv, "the Television fixture should discover some discs"
+    # Every Television disc resolves to a quality and belongs to a show.
     assert all(d.quality is not None and d.show for d in tv)
-    # No movie should be misclassified as Television (or vice-versa).
+    # The Television tree contains no movies (and none are misclassified).
     assert [d for d in discs if d.media is et.Media.MOVIE] == []
 
 
@@ -440,13 +440,35 @@ def tv_deduped(et, discs):
     return [d for d in et.deduplicate(discs) if d.media is et.Media.TELEVISION]
 
 
-def test_television_dedup_counts(et, tmp_path, monkeypatch):
-    """Pin post-dedup Television count on the real fixture (only SD superseded
-    by HD is dropped)."""
+def test_television_dedup_invariants(et, tmp_path, monkeypatch):
+    """Over the real fixture: dedup drops a disc *only* if every episode it covers
+    is also covered at strictly higher fidelity, and never loses episode coverage.
+    These hold regardless of how the library is reorganized."""
     discs = discover(et, build_from_fixture("Discs-Television.txt", tmp_path / "discs"), monkeypatch)
+    tv = television(discs, et)
     deduped = tv_deduped(et, discs)
-    assert len(deduped) == 371
-    assert all(d.media is et.Media.TELEVISION for d in deduped)
+    rank = et._QUALITY_RANK
+
+    # Best kept fidelity for each (show, episode).
+    kept_best = {}
+    for d in deduped:
+        for ep in et._disc_episodes(d):
+            kept_best[(d.key, ep)] = max(kept_best.get((d.key, ep), -1), rank[d.quality])
+
+    kept_ids = {id(d) for d in deduped}
+    for d in tv:
+        if id(d) in kept_ids:
+            continue
+        episodes = et._disc_episodes(d)
+        assert episodes, "unrangeable discs must never be dropped"
+        for ep in episodes:
+            assert kept_best.get((d.key, ep), -1) > rank[d.quality], (
+                f"dropped {d.name!r} but episode {ep} isn't covered at higher fidelity")
+
+    # Union coverage is preserved: every (show, episode) seen still covered.
+    seen = {(d.key, ep) for d in tv for ep in et._disc_episodes(d)}
+    kept = {(d.key, ep) for d in deduped for ep in et._disc_episodes(d)}
+    assert seen == kept
 
 
 def test_dedup_drops_lower_fidelity_show(et, tmp_path, monkeypatch):
@@ -564,19 +586,22 @@ def test_television_episode_boundary_not_prefix_matched(et, tmp_path, monkeypatc
 
 
 def test_television_real_fixture_serving(et, tmp_path, monkeypatch):
-    """End-to-end on the real fixtures: 'Parks and Recreation' overlaps both the
-    disc library and the Television service, so its fully-served discs are skipped
-    while everything else is planned. Pins the real serving-skip behavior."""
+    """End-to-end: 'Parks and Recreation' overlaps both the disc library and the
+    Television service. Asserts the service has a real skipping *effect* on the
+    overlapping show (robust to exactly how many episodes the service holds)."""
     discs = build_from_fixture("Discs-Television.txt", tmp_path / "discs")
     tv_srv = build_from_fixture("Service-Television.txt", tmp_path / "tv-srv")
-    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[tv_srv])
-    lines = extract_lines(out)
-    assert len(lines) == 352                       # 371 deduped - 19 Parks served
-    # 19 of 20 Parks discs are fully served and skipped; only S06E01-E08 rips
-    # (the service is missing S06E02), proving the range-existence skip.
-    parks = [l for l in lines if "Parks and Recreation" in l]
-    assert len(parks) == 1
-    assert "S06E01-E08" in parks[0]
+
+    def parks(lines):
+        return sum("Parks and Recreation" in l for l in lines)
+
+    with_srv = extract_lines(
+        run_main(et, discs, [], tmp_path / "x1", monkeypatch, tv_service_dirs=[tv_srv]))
+    without_srv = extract_lines(
+        run_main(et, discs, [], tmp_path / "x2", monkeypatch, tv_service_dirs=[]))
+
+    assert len(with_srv) < len(without_srv)              # the service skips discs...
+    assert parks(without_srv) - parks(with_srv) >= 10    # ...mostly the Parks discs
 
 
 def test_television_malformed_range_is_not_served(et, tmp_path, monkeypatch):

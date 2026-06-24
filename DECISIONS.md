@@ -328,11 +328,17 @@ problems list returns everything that *couldn't* become a clean `Disc`.
 - **`redundant-marker`** — a per-disc quality marker matching the folder default.
   Cosmetic only; emit as a low-severity hint, not an error.
 - **`episode-collision`** — two same-fidelity discs in one show share episode
-  numbers (found in the fixture: `Read or Die (HD)` files an OVA *and* the TV
-  series both as `S01E…`; `Disneyland (SD)` files two different series both as
-  `S01E…`). M4 keeps both (dropping one could lose distinct content), so this must
-  be surfaced: it's either a genuine duplicate to delete or distinct content to
-  renumber (e.g. one as `S00`).
+  numbers. M4 keeps both (dropping one could lose distinct content), so this is
+  surfaced rather than acted on. The report has caught three distinct causes:
+  - *Misfiling* — distinct shows in one folder (`Read or Die (HD)` held an OVA
+    *and* the TV series; `Disneyland (SD)` held two series). Fix: separate folders
+    (both since corrected — the diagnostic is what surfaced them).
+  - *Boundary typos* — adjacent discs with off-by-one ranges (`Battlestar Galactica`
+    `S02E06-E10` / `S02E10-E13` both claim `E10`). Fix: make ranges gap-free.
+  - *Audio editions* — the same discs in two audio formats (`Ghost in the Shell -
+    Stand Alone Complex` `(Dolby)` / `(DTS)`). Not an error; the model has no audio
+    dimension, so both are kept (don't lose the DTS audio) and flagged. Decide
+    per-show whether to rip both or pick one.
 - *(future, M7)* **`upgrade-available`** — an episode served below a disc's
   resolved fidelity.
 

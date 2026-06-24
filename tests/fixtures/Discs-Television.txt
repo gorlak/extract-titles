@@ -105,7 +105,8 @@ d	./Danger 5 (HD)/Danger 5 S01E01-E07/BDMV
 d	./Danger 5 (HD)/Danger 5 S02E01-E07
 d	./Danger 5 (HD)/Danger 5 S02E01-E07/BDMV
 d	./Danger 5 (SD)
-d	./Disneyland (SD)
+d	./Disneyland Secrets Stories and Magic (SD)
+d	./Disneyland USA (SD)
 d	./Double Fine PsychOdyssey (HD)
 d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey (Bonus Disc 1 - The Seen)
 d	./Double Fine PsychOdyssey (HD)/Double Fine PsychOdyssey (Bonus Disc 1 - The Seen)/BDMV
@@ -131,11 +132,12 @@ d	./Eden of the East (HD)/Eden of the East S01E09-E11
 d	./Eden of the East (HD)/Eden of the East S01E09-E11/BDMV
 d	./Elvis - Aloha from Hawaii (SD)
 d	./Elvis Presley - '68 Comeback (SD)
+d	./FLCL (SD)
 d	./Fanny and Alexander (HD)
 d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD)
-d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD)/BDMV
 d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD) (Bonus Disc)
 d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD) (Bonus Disc)/BDMV
+d	./Fanny and Alexander (HD)/Fanny and Alexander (1982) (Criterion Collection) (HD)/BDMV
 d	./Fanny and Alexander (HD)/Fanny and Alexander S01E01-E04 (Criterion Collection) (HD)
 d	./Fanny and Alexander (HD)/Fanny and Alexander S01E01-E04 (Criterion Collection) (HD)/BDMV
 d	./Firefly (SD)
@@ -147,18 +149,17 @@ d	./Firefly (SD)/Firefly (2002) S01E08-E11.iso
 d	./Firefly (SD)/Firefly (2002) S01E08-E11.iso/VIDEO_TS
 d	./Firefly (SD)/Firefly (2002) S01E12-E14.iso
 d	./Firefly (SD)/Firefly (2002) S01E12-E14.iso/VIDEO_TS
-d	./FLCL (SD)
+d	./Ga Rei Zero (HD)
+d	./Ga Rei Zero (HD)/Ga Rei Zero S01E01-E09
+d	./Ga Rei Zero (HD)/Ga Rei Zero S01E01-E09/BDMV
+d	./Ga Rei Zero (HD)/Ga Rei Zero S01E10-E12
+d	./Ga Rei Zero (HD)/Ga Rei Zero S01E10-E12/BDMV
 d	./Game Changer (HD)
 d	./Game Changer (HD)/Game Changer S01E01-E05
 d	./Game Changer (HD)/Game Changer S01E01-E05/BDMV
 d	./Game Changer (HD)/Game Changer S02E01-E06
 d	./Game Changer (HD)/Game Changer S02E01-E06/BDMV
 d	./Gantz (SD)
-d	./Ga Rei Zero (HD)
-d	./Ga Rei Zero (HD)/Ga Rei Zero E01E01-E09
-d	./Ga Rei Zero (HD)/Ga Rei Zero E01E01-E09/BDMV
-d	./Ga Rei Zero (HD)/Ga Rei Zero S01E10-E12
-d	./Ga Rei Zero (HD)/Ga Rei Zero S01E10-E12/BDMV
 d	./Ghost in the Shell - Stand Alone Complex (SD)
 d	./How I Met Your Mother (SD)
 d	./Invader Zim (SD)
@@ -272,18 +273,19 @@ d	./Parks and Recreation (HD)/Parks and Recreation S07E08-E12
 d	./Parks and Recreation (HD)/Parks and Recreation S07E08-E12/BDMV
 d	./Princess Tutu (SD)
 d	./Pro Football Hall of Fame - 85 Years of Greatness (SD)
+d	./R.O.D The TV (HD)
+d	./R.O.D The TV (HD)/R.O.D The TV S01E01-E07
+d	./R.O.D The TV (HD)/R.O.D The TV S01E01-E07/BDMV
+d	./R.O.D The TV (HD)/R.O.D The TV S01E08-E13
+d	./R.O.D The TV (HD)/R.O.D The TV S01E08-E13/BDMV
+d	./R.O.D The TV (HD)/R.O.D The TV S01E14-E19
+d	./R.O.D The TV (HD)/R.O.D The TV S01E14-E19/BDMV
+d	./R.O.D The TV (HD)/R.O.D The TV S01E20-E26
+d	./R.O.D The TV (HD)/R.O.D The TV S01E20-E26/BDMV
 d	./Randy Feltface (SD)
 d	./Read or Die (HD)
 d	./Read or Die (HD)/R.O.D Read or Die S01E01-E06
 d	./Read or Die (HD)/R.O.D Read or Die S01E01-E06/BDMV
-d	./Read or Die (HD)/R.O.D The TV S01E01-E07
-d	./Read or Die (HD)/R.O.D The TV S01E01-E07/BDMV
-d	./Read or Die (HD)/R.O.D The TV S01E08-E13
-d	./Read or Die (HD)/R.O.D The TV S01E08-E13/BDMV
-d	./Read or Die (HD)/R.O.D The TV S01E14-E19
-d	./Read or Die (HD)/R.O.D The TV S01E14-E19/BDMV
-d	./Read or Die (HD)/R.O.D The TV S01E20-E26
-d	./Read or Die (HD)/R.O.D The TV S01E20-E26/BDMV
 d	./Read or Die (SD)
 d	./Red vs. Blue (SD)
 d	./Robotech (SD)
@@ -308,9 +310,9 @@ d	./Twin Peaks (HD)
 d	./Twin Peaks (HD)/Twin Peaks S00E01 (UHD) (Twin Peaks From A to Z)
 d	./Twin Peaks (HD)/Twin Peaks S00E01 (UHD) (Twin Peaks From A to Z)/BDMV
 d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992)
-d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992)/BDMV
 d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992) (Bonus Disc)
 d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992) (Bonus Disc)/BDMV
+d	./Twin Peaks (HD)/Twin Peaks S00E02 (HD) - Fire Walk with Me (1992)/BDMV
 d	./Twin Peaks (HD)/Twin Peaks S01E01-E03 (HD)
 d	./Twin Peaks (HD)/Twin Peaks S01E01-E03 (HD)/BDMV
 d	./Twin Peaks (HD)/Twin Peaks S01E04-E08 (HD)
@@ -368,12 +370,12 @@ d	./Twin Peaks (SD)/Twin Peaks S02E16-E19.iso
 d	./Twin Peaks (SD)/Twin Peaks S02E16-E19.iso/VIDEO_TS
 d	./Twin Peaks (SD)/Twin Peaks S02E20-E22.iso
 d	./Twin Peaks (SD)/Twin Peaks S02E20-E22.iso/VIDEO_TS
+d	./WBs Superstar USA (SD)
 d	./WandaVision (UHD)
 d	./WandaVision (UHD)/WandaVision S01E01-E05
 d	./WandaVision (UHD)/WandaVision S01E01-E05/BDMV
 d	./WandaVision (UHD)/WandaVision S01E06-E09
 d	./WandaVision (UHD)/WandaVision S01E06-E09/BDMV
-d	./WBs Superstar USA (SD)
 d	./When We Left Earth (HD)
 d	./When We Left Earth (HD)/When We Left Earth (Bonus Disc)
 d	./When We Left Earth (HD)/When We Left Earth (Bonus Disc)/BDMV
@@ -414,7 +416,6 @@ f	./Azumanga Daioh (SD)/Azumanga Daioh S01E24-E26.iso
 f	./Baccano (SD)/Baccano S01E01-E06.iso
 f	./Baccano (SD)/Baccano S01E07-E12.iso
 f	./Baccano (SD)/Baccano S01E13-E16.iso
-f	./Battlestar Galactica (HD)/.DS_Store
 f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S01E01-E04.iso
 f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S01E05-E08.iso
 f	./Buffy the Vampire Slayer (SD)/Buffy the Vampire Slayer (1997) S01E09-E12.iso
@@ -488,18 +489,16 @@ f	./Cosmos (SD)/Cosmos (1980) S01E10-E11.iso
 f	./Cosmos (SD)/Cosmos (1980) S01E12-E13.iso
 f	./Danger 5 (SD)/Danger 5 S01E01-E07.iso
 f	./Danger 5 (SD)/Danger 5 S02E01-E07.iso
-f	./Disneyland (SD)/Disneyland Secrets Stories and Magic S01E01-E02.iso
-f	./Disneyland (SD)/Disneyland Secrets Stories and Magic S01E03-E07.iso
-f	./Disneyland (SD)/Disneyland USA S01E01-E02.iso
-f	./Disneyland (SD)/Disneyland USA S01E03-E06.iso
+f	./Disneyland Secrets Stories and Magic (SD)/Disneyland Secrets Stories and Magic S01E01-E02.iso
+f	./Disneyland Secrets Stories and Magic (SD)/Disneyland Secrets Stories and Magic S01E03-E07.iso
+f	./Disneyland USA (SD)/Disneyland USA S01E01-E02.iso
+f	./Disneyland USA (SD)/Disneyland USA S01E03-E06.iso
 f	./Dr. Horrible's Sing-Along Blog (SD)/Dr. Horrible's Sing-Along Blog (2008) S01E01-E03.iso
-f	./.DS_Store
 f	./Elvis - Aloha from Hawaii (SD)/Elvis - Aloha from Hawaii (1973) (Bonus Disc).iso
 f	./Elvis - Aloha from Hawaii (SD)/Elvis - Aloha from Hawaii (1973).iso
 f	./Elvis Presley - '68 Comeback (SD)/Elvis Presley – ‘68 Comeback (1968) (Bonus Disc 1).iso
 f	./Elvis Presley - '68 Comeback (SD)/Elvis Presley – ‘68 Comeback (1968) (Bonus Disc 2).iso
 f	./Elvis Presley - '68 Comeback (SD)/Elvis Presley – ‘68 Comeback (1968).iso
-f	./Firefly (SD)/.DS_Store
 f	./FLCL (SD)/FLCL S01E01-E02.iso
 f	./FLCL (SD)/FLCL S01E03-E04.iso
 f	./FLCL (SD)/FLCL S01E05-E06.iso
@@ -513,34 +512,34 @@ f	./Gantz (SD)/Gantz (2004) S01E14-E17.iso
 f	./Gantz (SD)/Gantz (2004) S01E18-E20.iso
 f	./Gantz (SD)/Gantz (2004) S01E21-E23.iso
 f	./Gantz (SD)/Gantz (2004) S01E24-E26.iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E01-E04 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E01-E04 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E05-E08 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E01-E04 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E05-E08 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E09-E12 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E05-E08 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E09-E12 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E13-E16 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E09-E12 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E13-E16 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E17-E20 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E13-E16 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E17-E20 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E21-E23 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E17-E20 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E21-E23 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E24-E26 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E21-E23 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E24-E26 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E01-E04 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S01E24-E26 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E01-E04 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E05-E08 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E01-E04 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E05-E08 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E09-E12 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E05-E08 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E09-E12 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E13-E16 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E09-E12 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E13-E16 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E17-E20 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E13-E16 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E17-E20 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E21-E23 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E17-E20 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E21-E23 (DTS).iso
-f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E24-E26 (Dolby).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E21-E23 (Dolby).iso
 f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E24-E26 (DTS).iso
+f	./Ghost in the Shell - Stand Alone Complex (SD)/Ghost in the Shell - Stand Alone Complex (2002) S02E24-E26 (Dolby).iso
 f	./How I Met Your Mother (SD)/How I Met Your Mother S03E01-E06.iso
 f	./How I Met Your Mother (SD)/How I Met Your Mother S03E07-E13.iso
 f	./How I Met Your Mother (SD)/How I Met Your Mother S03E14-E20.iso
@@ -553,7 +552,6 @@ f	./Invader Zim (SD)/Invader Zim S01E24-E27.iso
 f	./Look Around You (SD)/Look Around You (2002) S01E01-E08.iso
 f	./Macross Plus (SD)/Macross Plus (1994) S01E01-E02.iso
 f	./Macross Plus (SD)/Macross Plus (1994) S01E03-E04.iso
-f	./Mad Men (HD)/.DS_Store
 f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E01-E05.iso
 f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E06-E10.iso
 f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion (1995) S01E11-E15.iso
@@ -565,7 +563,6 @@ f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion - S00E01.iso
 f	./Neon Genesis Evangelion (SD)/Neon Genesis Evangelion - S00E02.iso
 f	./Newlyweds - Nick and Jessica (SD)/Newlyweds - Nick and Jessica (2003) S01E01-E06.iso
 f	./Newlyweds - Nick and Jessica (SD)/Newlyweds - Nick and Jessica (2003) S01E07-E10.iso
-f	./Parks and Recreation (HD)/.DS_Store
 f	./Princess Tutu (SD)/Princess Tutu S01E01-E05.iso
 f	./Princess Tutu (SD)/Princess Tutu S01E06-E09.iso
 f	./Princess Tutu (SD)/Princess Tutu S01E10-E13.iso
@@ -579,7 +576,6 @@ f	./Randy Feltface (SD)/Randy Feltface - Randy Writes a Novel S00E03 (SD).iso
 f	./Read or Die (SD)/R.O.D Read or Die S01E01-E06.iso
 f	./Red vs. Blue (SD)/Red vs. Blue S01E01-E19.iso
 f	./Red vs. Blue (SD)/Red vs. Blue S02E01-E20.iso
-f	./Robotech (SD)/.DS_Store
 f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 1).iso
 f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 2).iso
 f	./Robotech (SD)/Extras/Robotech (1985) (Bonus Disc 3).iso
@@ -637,9 +633,8 @@ f	./The Offer (SD)/The Offer S01E10.iso
 f	./This American Life (SD)/This American Life - Lost Buildings.iso
 f	./This American Life (SD)/This American Life - Return to the Scene of the Crime (2009).iso
 f	./This American Life (SD)/This American Life S01E01-E06.iso
-f	./This American Life (SD)/This American Life S0SE01-E06.iso
+f	./This American Life (SD)/This American Life S02E01-E06.iso
 f	./Tomorrowland (SD)/Tomorroland S01E01-E03.iso
 f	./Tomorrowland (SD)/Tomorroland S01E04-E08.iso
-f	./Twin Peaks (SD)/.DS_Store
 f	./Twin Peaks (SD)/Twin Peaks S00E01.iso
 f	./WBs Superstar USA (SD)/WBs Superstar USA (2004).iso

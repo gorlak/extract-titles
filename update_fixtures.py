@@ -34,7 +34,14 @@ def listing(src: Path) -> list[str]:
         ["find", ".", "-printf", r"%y\t%p\n"],
         cwd=src, check=True, capture_output=True, text=True,
     )
-    return sorted(out.stdout.splitlines())
+    rows = (line for line in out.stdout.splitlines() if not _is_noise(line))
+    return sorted(rows)
+
+
+def _is_noise(line: str) -> bool:
+    """Drop macOS turds (.DS_Store) so they never reach the fixtures."""
+    path = line.split("\t", 1)[-1]
+    return os.path.basename(path) == ".DS_Store"
 
 
 def prune_discs(rows: list[str]) -> list[str]:

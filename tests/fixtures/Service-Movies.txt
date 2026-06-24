@@ -106,7 +106,6 @@ f	./Dr. No (1962) (Bond 50 Boxed Set) (HD).mkv
 f	./Drop Dead Gorgeous (1999) (SD).mkv
 f	./Dr. Strangelove or How I Learned to Stop Worrying and Love the Bomb (1964) (UHD).mkv
 f	./Drunken Master II (1994) (HD).mkv
-f	./.DS_Store
 f	./Dune (1984) (UHD).mkv
 f	./Enchanted (2007) (HD).mkv
 f	./End of Days (1999) (SD).mkv
