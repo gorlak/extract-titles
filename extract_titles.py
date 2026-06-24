@@ -380,6 +380,12 @@ def _dedup_television(discs):
     return kept
 
 
+def _disc_episodes(disc):
+    """The (season, episode) pairs a disc covers; empty if it has no usable range
+    (no span, or a malformed descending range). Such discs are 'unrangeable'."""
+    return disc.span.episodes() if disc.span is not None else []
+
+
 def _dedup_show(discs):
     """Keep a disc unless *every* episode it covers is also covered at *strictly
     higher* fidelity. We never drop a same-fidelity overlap: two discs of equal
@@ -388,21 +394,21 @@ def _dedup_show(discs):
     would lose content. A real same-fidelity duplicate is therefore kept (it just
     re-rips) and is left for M6 to flag rather than silently discarded.
     """
-    ranged = [d for d in discs if d.span is not None]
-    unranged = [d for d in discs if d.span is None]  # unrangeable: always keep
+    ranged = [d for d in discs if _disc_episodes(d)]
+    unranged = [d for d in discs if not _disc_episodes(d)]  # always keep
 
     # Best fidelity available for each episode across the show.
     best = {}
     for disc in ranged:
         rank = _QUALITY_RANK[disc.quality]
-        for episode in disc.span.episodes():
+        for episode in _disc_episodes(disc):
             best[episode] = max(best.get(episode, -1), rank)
 
     kept = list(unranged)
     for disc in ranged:
         rank = _QUALITY_RANK[disc.quality]
         # Keep if this disc is at the best fidelity for at least one of its episodes.
-        if any(best[episode] == rank for episode in disc.span.episodes()):
+        if any(best[episode] == rank for episode in _disc_episodes(disc)):
             kept.append(disc)
     return kept
 
@@ -446,11 +452,12 @@ def _television_served(disc, service_dirs):
     exists in the Television library. A disc with no parsable range can't be
     range-checked, so it is never considered served (it rips, and M6 flags it).
     """
-    if disc.span is None:
+    episodes = _disc_episodes(disc)
+    if not episodes:  # no usable range (none, or malformed): never "served"
         return False
     return all(
         _episode_served(disc.key, season, episode, service_dirs)
-        for season, episode in disc.span.episodes()
+        for season, episode in episodes
     )
 
 

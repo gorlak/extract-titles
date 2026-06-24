@@ -562,6 +562,31 @@ def test_television_episode_boundary_not_prefix_matched(et, tmp_path, monkeypatc
     assert extract_lines(out) != []  # E01 is NOT served -> must rip
 
 
+def test_television_real_fixture_serving(et, tmp_path, monkeypatch):
+    """End-to-end on the real fixtures: 'Parks and Recreation' overlaps both the
+    disc library and the Television service, so its fully-served discs are skipped
+    while everything else is planned. Pins the real serving-skip behavior."""
+    discs = build_from_fixture("Discs-Television.txt", tmp_path / "discs")
+    tv_srv = build_from_fixture("Service-Television.txt", tmp_path / "tv-srv")
+    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[tv_srv])
+    lines = extract_lines(out)
+    assert len(lines) == 352                       # 371 deduped - 19 Parks served
+    # 19 of 20 Parks discs are fully served and skipped; only S06E01-E08 rips
+    # (the service is missing S06E02), proving the range-existence skip.
+    parks = [l for l in lines if "Parks and Recreation" in l]
+    assert len(parks) == 1
+    assert "S06E01-E08" in parks[0]
+
+
+def test_television_malformed_range_is_not_served(et, tmp_path, monkeypatch):
+    """A descending range S05-E03 yields no episodes; must not count as served."""
+    listing = "d\t.\nd\t./Show (HD)\nd\t./Show (HD)/Show S01E05-E03\nd\t./Show (HD)/Show S01E05-E03/BDMV\n"
+    discs = build_skeleton(listing, tmp_path / "discs")
+    srv = build_skeleton("d\t.\nd\t./Show\n", tmp_path / "tv-srv")
+    out = run_main(et, discs, [], tmp_path / "extract", monkeypatch, tv_service_dirs=[srv])
+    assert extract_lines(out) != []  # rips rather than being falsely "served"
+
+
 def test_television_unranged_disc_is_never_served(et, tmp_path, monkeypatch):
     """A disc with no parsable range can't be range-checked -> always rips."""
     listing = "d\t.\nd\t./Show (HD)\nd\t./Show (HD)/Show Disc One\nd\t./Show (HD)/Show Disc One/BDMV\n"

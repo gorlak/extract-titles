@@ -260,10 +260,10 @@ behavior is a later milestone — the baseline skip is plain range existence —
 the resolution rule is what keeps the door open for it.*
 
 *Open input:* whether Television has **multiple service roots** (as movies do, with a
-separate `… - Anime/Rips`). The captured sample is a single root with two shows
-and does not overlap the disc fixtures, so it pins the *naming convention* but is
-not a coverage-matched golden pair — a matched capture would be needed for a Television
-"nothing to do" regression test.
+separate `… - Anime/Rips`). The captured sample is a single root. It overlaps the
+disc fixtures on **Parks and Recreation** (19 of 20 discs fully served; the disc
+covering the service's missing `S06E02` correctly rips), which gives a real
+end-to-end serving-skip regression (`test_television_real_fixture_serving`).
 
 ### Idempotent, incremental re-runs at **disc** granularity
 
