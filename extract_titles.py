@@ -355,10 +355,52 @@ def _dedup_movies(discs):
     return list(winners.values())
 
 
+_QUALITY_RANK = {q: i for i, q in enumerate(reversed(QUALITY_PRIORITY))}  # UHD high
+
+
 def _dedup_television(discs):
-    # TODO(M4): episode-level best-fidelity dedup (union coverage). For now, every
-    # discovered Television disc is kept as-is (no cross-fidelity resolution yet).
-    return list(discs)
+    """Per-episode best fidelity with union coverage, resolved per show.
+
+    For each show, take discs high-fidelity first and keep a disc iff it is the
+    best available source for at least one episode it covers; discs wholly
+    superseded by higher-fidelity coverage are dropped. Discs with no parsable
+    span can't be reasoned about, so they are always kept (and flagged in M6).
+    """
+    by_show = {}
+    for disc in discs:
+        by_show.setdefault(disc.key, []).append(disc)
+
+    kept = []
+    for show_discs in by_show.values():
+        kept.extend(_dedup_show(show_discs))
+    return kept
+
+
+def _dedup_show(discs):
+    """Keep a disc unless *every* episode it covers is also covered at *strictly
+    higher* fidelity. We never drop a same-fidelity overlap: two discs of equal
+    fidelity sharing episode numbers may be genuinely different content (e.g. an
+    OVA and a TV series filed in one folder, both numbered S01), so dropping one
+    would lose content. A real same-fidelity duplicate is therefore kept (it just
+    re-rips) and is left for M6 to flag rather than silently discarded.
+    """
+    ranged = [d for d in discs if d.span is not None]
+    unranged = [d for d in discs if d.span is None]  # unrangeable: always keep
+
+    # Best fidelity available for each episode across the show.
+    best = {}
+    for disc in ranged:
+        rank = _QUALITY_RANK[disc.quality]
+        for episode in disc.span.episodes():
+            best[episode] = max(best.get(episode, -1), rank)
+
+    kept = list(unranged)
+    for disc in ranged:
+        rank = _QUALITY_RANK[disc.quality]
+        # Keep if this disc is at the best fidelity for at least one of its episodes.
+        if any(best[episode] == rank for episode in disc.span.episodes()):
+            kept.append(disc)
+    return kept
 
 
 # --------------------------------------------------------------------------- #

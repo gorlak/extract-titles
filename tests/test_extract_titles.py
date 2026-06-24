@@ -431,6 +431,87 @@ def test_television_span_parsing(et, tmp_path, monkeypatch, disc_name, expected)
     assert got == expected
 
 
+# --------------------------------------------------------------------------- #
+# Television dedup (M4): per-episode best fidelity, union coverage
+# --------------------------------------------------------------------------- #
+def tv_deduped(et, discs):
+    return [d for d in et.deduplicate(discs) if d.media is et.Media.TELEVISION]
+
+
+def test_television_dedup_counts(et, tmp_path, monkeypatch):
+    """Pin post-dedup Television count on the real fixture (only SD superseded
+    by HD is dropped)."""
+    discs = discover(et, build_from_fixture("Discs-Television.txt", tmp_path / "discs"), monkeypatch)
+    deduped = tv_deduped(et, discs)
+    assert len(deduped) == 371
+    assert all(d.media is et.Media.TELEVISION for d in deduped)
+
+
+def test_dedup_drops_lower_fidelity_show(et, tmp_path, monkeypatch):
+    """Same show in HD and SD: the SD discs are dropped."""
+    listing = """\
+d\t.
+d\t./Show (HD)
+d\t./Show (HD)/Show S01E01-E03
+d\t./Show (HD)/Show S01E01-E03/BDMV
+d\t./Show (SD)
+f\t./Show (SD)/Show S01E01-E03.iso
+"""
+    deduped = tv_deduped(et, discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch))
+    assert {d.quality for d in deduped} == {et.Quality.HD}
+    assert len(deduped) == 1
+
+
+def test_dedup_partial_uhd_overlay_keeps_both(et, tmp_path, monkeypatch):
+    """A UHD override for some episodes + an HD disc for the whole season: both
+    kept (UHD wins its episodes, HD covers the rest); an SD copy is dropped."""
+    listing = """\
+d\t.
+d\t./Show (HD)
+d\t./Show (HD)/Show S01E01-E10
+d\t./Show (HD)/Show S01E01-E10/BDMV
+d\t./Show (HD)/Show S01E01-E03 (UHD)
+d\t./Show (HD)/Show S01E01-E03 (UHD)/BDMV
+d\t./Show (SD)
+f\t./Show (SD)/Show S01E01-E10.iso
+"""
+    deduped = tv_deduped(et, discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch))
+    kept = {d.name: d.quality for d in deduped}
+    assert kept == {
+        "Show S01E01-E10": et.Quality.HD,        # best for E04-E10
+        "Show S01E01-E03 (UHD)": et.Quality.UHD,  # best for E01-E03
+    }  # the SD disc is dropped
+
+
+def test_dedup_keeps_same_fidelity_overlap(et, tmp_path, monkeypatch):
+    """Two same-fidelity discs sharing episode numbers (e.g. an OVA and a series
+    in one folder) are BOTH kept -- dropping one could lose distinct content."""
+    listing = """\
+d\t.
+d\t./Read or Die (HD)
+d\t./Read or Die (HD)/OVA S01E01-E03
+d\t./Read or Die (HD)/OVA S01E01-E03/BDMV
+d\t./Read or Die (HD)/The TV S01E01-E03
+d\t./Read or Die (HD)/The TV S01E01-E03/BDMV
+"""
+    deduped = tv_deduped(et, discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch))
+    assert {d.name for d in deduped} == {"OVA S01E01-E03", "The TV S01E01-E03"}
+
+
+def test_dedup_keeps_unranged_discs(et, tmp_path, monkeypatch):
+    """A disc with no parsable span can't be reasoned about -> always kept."""
+    listing = """\
+d\t.
+d\t./Show (HD)
+d\t./Show (HD)/Show S01E01-E03
+d\t./Show (HD)/Show S01E01-E03/BDMV
+d\t./Show (HD)/Show Bonus Reel
+d\t./Show (HD)/Show Bonus Reel/BDMV
+"""
+    deduped = tv_deduped(et, discover(et, build_skeleton(listing, tmp_path / "d"), monkeypatch))
+    assert {d.name for d in deduped} == {"Show S01E01-E03", "Show Bonus Reel"}
+
+
 # NOTE: behavior that doesn't exist yet (the diagnostics/problems report — warn on
 # unmarked BDMV / unparsable Television span; synthesize (SD) for an unmarked .iso)
 # is tracked in TODO.md / DECISIONS.md and will be tested alongside M6, not before.
