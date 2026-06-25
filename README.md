@@ -1,4 +1,4 @@
-# media-library
+# extract-titles
 
 A tool for managing a physical disc backup library and turning it into a
 streamable collection. `extract_titles.py` trawls a directory of disc backups
