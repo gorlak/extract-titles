@@ -11,16 +11,27 @@ Requires GNU find (for -printf), matching how the fixtures were first captured.
 
 import subprocess
 import sys
+import yaml
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 FIXTURES = REPO / "tests" / "fixtures"
 
-# (source directory, fixture filename, prune?)
-CAPTURES = [
-    ("/mnt/your-discs/Television",                 "Discs-Television.txt",   True),
-    ("/mnt/your-media/Media/Video/Television/Rips", "Service-Television.txt", False),
-]
+
+def load_captures():
+    config_path = REPO / "config.yaml"
+    try:
+        with open(config_path) as f:
+            data = yaml.safe_load(f) or {}
+    except FileNotFoundError:
+        sys.exit(
+            f"ERROR: config file not found: {config_path}\n"
+            f"       Copy config.yaml.TEMPLATE to config.yaml and fill in your paths."
+        )
+    entries = data.get("fixtures")
+    if not entries:
+        sys.exit("ERROR: config.yaml has no 'fixtures' section; nothing to capture.")
+    return [(e["path"], e["fixture"], e.get("prune", False)) for e in entries]
 
 
 def listing(src: Path) -> list[str]:
@@ -87,7 +98,7 @@ def capture(src: str, name: str, prune: bool) -> None:
 
 def main() -> None:
     FIXTURES.mkdir(parents=True, exist_ok=True)
-    for src, name, prune in CAPTURES:
+    for src, name, prune in load_captures():
         capture(src, name, prune)
 
 

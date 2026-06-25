@@ -1,4 +1,4 @@
-# extract_titles.py configuration
+# extract_titles.py / update_fixtures.py configuration
 #
 # Copy this file to config.yaml (gitignored) and fill in your paths.
 # config.yaml is machine-specific and must NOT be committed to the repository.
@@ -17,10 +17,30 @@ extract_dir: /mnt/your-media/Temp
 # Supports multiple roots (e.g. Movies and Movies - Anime).
 movie_service_dirs:
   - /mnt/your-media/Movies/Rips
-  - /mnt/your-media/Movies - Anime/Rips
 
 # Directories already serving extracted Television episodes.
 # The script skips a Television disc if every episode in its SxxEyy range
 # already exists under the show's folder in one of these roots.
 television_service_dirs:
   - /mnt/your-media/Television/Rips
+
+# Source trees to snapshot as test fixtures (used by update_fixtures.py).
+# Each entry requires:
+#   path    — the directory to scan (must be mounted)
+#   fixture — filename to write under tests/fixtures/
+#   prune   — true for disc trees (keeps only title dirs + BDMV/VIDEO_TS markers
+#              + .iso files, dropping disc internals); false for service trees
+#              (kept whole, since the .mkv listing is what the serving-skip checks)
+fixtures:
+  - path: /mnt/your-discs/Movies
+    fixture: Discs-Movies.txt
+    prune: true
+  - path: /mnt/your-media/Movies/Rips
+    fixture: Service-Movies.txt
+    prune: false
+  - path: /mnt/your-discs/Television
+    fixture: Discs-Television.txt
+    prune: true
+  - path: /mnt/your-media/Television/Rips
+    fixture: Service-Television.txt
+    prune: false
