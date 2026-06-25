@@ -26,7 +26,7 @@ def load_captures():
     except FileNotFoundError:
         sys.exit(
             f"ERROR: config file not found: {config_path}\n"
-            f"       Copy config.yaml.TEMPLATE to config.yaml and fill in your paths."
+            f"       Copy config.yaml.example to config.yaml and fill in your paths."
         )
     entries = data.get("fixtures")
     if not entries:

@@ -31,7 +31,7 @@ def load_config(path=None):
     except FileNotFoundError:
         sys.exit(
             f"ERROR: config file not found: {path}\n"
-            f"       Copy config.yaml.TEMPLATE to config.yaml and fill in your paths."
+            f"       Copy config.yaml.example to config.yaml and fill in your paths."
         )
     required = ("extract_dir", "movie_service_dirs", "television_service_dirs")
     missing = [k for k in required if k not in data]
