@@ -41,7 +41,7 @@ def listing(src: Path) -> list[str]:
 def _is_noise(line: str) -> bool:
     """Drop macOS turds (.DS_Store) so they never reach the fixtures."""
     path = line.split("\t", 1)[-1]
-    return os.path.basename(path) == ".DS_Store"
+    return Path(path).name == ".DS_Store"
 
 
 def prune_discs(rows: list[str]) -> list[str]:

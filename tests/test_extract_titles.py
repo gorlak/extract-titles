@@ -67,9 +67,7 @@ def build_from_fixture(name, root):
 
 def discover(et, discs_root, monkeypatch):
     """Run the real discovery phase against a reconstructed library."""
-    monkeypatch.chdir(discs_root)
-    et.BACKUP_DIR = "."
-    return et.discover(".")
+    return et.discover(str(discs_root))
 
 
 def keys(et, discs, quality):
@@ -79,14 +77,14 @@ def keys(et, discs, quality):
 
 def run_main(et, discs_root, service_dirs, extract_dir, monkeypatch, tv_service_dirs=()):
     """Run the real main() via the --dry-run CLI and return its stdout."""
-    monkeypatch.chdir(discs_root)
-    et.BACKUP_DIR = "."
-    et.EXTRACT_DIR = str(extract_dir)
-    et.SERVICE_DIRS = [str(s) for s in service_dirs]
-    et.TELEVISION_SERVICE_DIRS = [str(s) for s in tv_service_dirs]
+    config = et.Config(
+        extract_dir=str(extract_dir),
+        movie_service_dirs=[str(s) for s in service_dirs],
+        television_service_dirs=[str(s) for s in tv_service_dirs],
+    )
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        et.main(["--dry-run"])
+        et.main(["--dry-run", str(discs_root)], config=config)
     return buf.getvalue()
 
 
@@ -141,9 +139,9 @@ f\t./Movie C (1992) (SD).iso
 """
     discs = discover(et, build_skeleton(listing, tmp_path / "discs"), monkeypatch)
 
-    assert keys(et, discs, et.Quality.UHD) == ["./Movie A (1990)"]
-    assert keys(et, discs, et.Quality.HD) == ["./Movie B (1991)"]
-    assert keys(et, discs, et.Quality.SD) == ["./Movie C (1992)"]
+    assert [os.path.basename(k) for k in keys(et, discs, et.Quality.UHD)] == ["Movie A (1990)"]
+    assert [os.path.basename(k) for k in keys(et, discs, et.Quality.HD)] == ["Movie B (1991)"]
+    assert [os.path.basename(k) for k in keys(et, discs, et.Quality.SD)] == ["Movie C (1992)"]
 
 
 def test_unpacked_dvd_with_video_ts_is_not_a_bluray(et, tmp_path, monkeypatch):
@@ -241,8 +239,9 @@ d\t./Some Film (1980) (HD)/BDMV
 """
     root = build_skeleton(listing, tmp_path / "discs")
     discs = discover(et, root, monkeypatch)
-    assert keys(et, discs, et.Quality.UHD) == ["./Some Film (1980)"]
-    assert keys(et, discs, et.Quality.HD) == ["./Some Film (1980)"]
+    uhd_keys = keys(et, discs, et.Quality.UHD)
+    hd_keys = keys(et, discs, et.Quality.HD)
+    assert len(uhd_keys) == 1 and uhd_keys == hd_keys  # Criterion suffix stripped; both share a key
 
     out = run_main(et, root, [], tmp_path / "extract", monkeypatch)
     assert len(extract_lines(out)) == 1  # deduped to a single title
@@ -314,35 +313,38 @@ def _stub_runner(et, monkeypatch):
 def test_makemkvcon_iso_source_argv(et, tmp_path, monkeypatch):
     recorded = _stub_runner(et, monkeypatch)
     out = str(tmp_path / "Movie (SD)")
-    et.makemkvcon("./Movie (SD).iso", out, dry_run=False)
-    assert recorded == [[et.MAKEMKVCON, "mkv", "iso:./Movie (SD).iso", "all", out + ".temp"]]
+    et.makemkvcon("./Movie (SD).iso", out, dry_run=False, makemkvcon_path="mkv-tool")
+    assert recorded == [["mkv-tool", "mkv", "iso:./Movie (SD).iso", "all", out + ".temp"]]
 
 
 def test_makemkvcon_bdmv_file_source_argv(et, tmp_path, monkeypatch):
     recorded = _stub_runner(et, monkeypatch)
     out = str(tmp_path / "Movie (HD)")
-    et.makemkvcon("./Movie (HD)/BDMV", out, dry_run=False)
-    assert recorded == [[et.MAKEMKVCON, "mkv", "file:./Movie (HD)/BDMV", "all", out + ".temp"]]
+    et.makemkvcon("./Movie (HD)/BDMV", out, dry_run=False, makemkvcon_path="mkv-tool")
+    assert recorded == [["mkv-tool", "mkv", "file:./Movie (HD)/BDMV", "all", out + ".temp"]]
 
 
 def test_makemkvcon_dry_run_does_not_invoke_subprocess(et, tmp_path, monkeypatch):
     recorded = _stub_runner(et, monkeypatch)
-    et.makemkvcon("./Movie (SD).iso", str(tmp_path / "out"), dry_run=True)
+    et.makemkvcon("./Movie (SD).iso", str(tmp_path / "out"), dry_run=True, makemkvcon_path="mkv-tool")
     assert recorded == []
 
 
 def test_default_invocation_executes(et, tmp_path, monkeypatch):
     """No --dry-run => the script actually invokes makemkvcon (polarity check)."""
     listing = "d\t.\nd\t./Movie (2000) (UHD)\nd\t./Movie (2000) (UHD)/BDMV\n"
-    monkeypatch.chdir(build_skeleton(listing, tmp_path / "discs"))
-    et.BACKUP_DIR = "."
-    et.EXTRACT_DIR = str(tmp_path / "extract")
-    et.SERVICE_DIRS = []
+    discs_dir = build_skeleton(listing, tmp_path / "discs")
+    config = et.Config(
+        extract_dir=str(tmp_path / "extract"),
+        movie_service_dirs=[],
+        television_service_dirs=[],
+    )
     recorded = _stub_runner(et, monkeypatch)
     with contextlib.redirect_stdout(io.StringIO()):
-        et.main([])  # default: execute
-    assert recorded == [[et.MAKEMKVCON, "mkv", "file:./Movie (2000) (UHD)/BDMV",
-                         "all", str(tmp_path / "extract" / "Movie (2000) (UHD)") + ".temp"]]
+        et.main([str(discs_dir)], config=config)  # default: execute
+    expected_source = str(discs_dir / "Movie (2000) (UHD)" / "BDMV")
+    expected_out = str(tmp_path / "extract" / "Movie (2000) (UHD)") + ".temp"
+    assert recorded == [[config.makemkvcon_path, "mkv", f"file:{expected_source}", "all", expected_out]]
 
 
 # --------------------------------------------------------------------------- #
@@ -626,10 +628,8 @@ def test_television_unranged_disc_is_never_served(et, tmp_path, monkeypatch):
 # Diagnostics / problems report (M6)
 # --------------------------------------------------------------------------- #
 def problems_for(et, root, monkeypatch):
-    monkeypatch.chdir(root)
-    et.BACKUP_DIR = "."
     problems = []
-    discs = et.discover(".", problems)
+    discs = et.discover(str(root), problems)
     et.deduplicate(discs, problems)
     return discs, problems
 

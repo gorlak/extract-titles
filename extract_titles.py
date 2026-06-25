@@ -4,28 +4,45 @@ import argparse
 import os
 import re
 import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from enum import Enum
 
-# Path to your makemkvcon executable
-MAKEMKVCON = "/usr/bin/makemkvcon"   # adjust this path if needed
+# --------------------------------------------------------------------------- #
+# Configuration
+# --------------------------------------------------------------------------- #
+@dataclass
+class Config:
+    extract_dir: str
+    movie_service_dirs: list
+    television_service_dirs: list
+    makemkvcon_path: str = "/usr/bin/makemkvcon"
 
-# Input folder containing your .iso files and BDMV folders
-BACKUP_DIR = "."
 
-# Output folder for extracted files
-EXTRACT_DIR = "/mnt/your-media/Temp"
-
-# Output folders for titles already being served (to skip extraction).
-# Split by media type: movies and Television use different naming conventions.
-SERVICE_DIRS = [
-    "/mnt/your-media/Media/Video/Movies/Rips",
-    "/mnt/your-media/Media/Video/Movies - Anime/Rips",
-]
-TELEVISION_SERVICE_DIRS = [
-    "/mnt/your-media/Media/Video/Television/Rips",
-]
+def load_config(path=None):
+    """Load config.yaml (next to this script) into a Config, or exit with a clear error."""
+    import yaml
+    if path is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.yaml")
+    try:
+        with open(path) as f:
+            data = yaml.safe_load(f) or {}
+    except FileNotFoundError:
+        sys.exit(
+            f"ERROR: config file not found: {path}\n"
+            f"       Copy config.yaml.TEMPLATE to config.yaml and fill in your paths."
+        )
+    required = ("extract_dir", "movie_service_dirs", "television_service_dirs")
+    missing = [k for k in required if k not in data]
+    if missing:
+        sys.exit(f"ERROR: config.yaml is missing required keys: {', '.join(missing)}")
+    return Config(
+        extract_dir=data["extract_dir"],
+        movie_service_dirs=data["movie_service_dirs"] or [],
+        television_service_dirs=data["television_service_dirs"] or [],
+        **( {"makemkvcon_path": data["makemkvcon_path"]} if "makemkvcon_path" in data else {} ),
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -93,7 +110,7 @@ class Problem:
 # --------------------------------------------------------------------------- #
 # makemkvcon
 # --------------------------------------------------------------------------- #
-def makemkvcon(input_path, output_path, dry_run):
+def makemkvcon(input_path, output_path, dry_run, makemkvcon_path):
     """
     Calls makemkvcon to extract all titles from an input ISO/BDMV into output_path.
     """
@@ -111,7 +128,7 @@ def makemkvcon(input_path, output_path, dry_run):
         print(f"Skipping extraction of {input_path} since temp folder {temp_path} exists! This script doesn't delete files by policy (to prevent bugs from deleting files). Please delete the temp folder manually.")
         return
 
-    args = [MAKEMKVCON, "mkv", source, "all", temp_path]
+    args = [makemkvcon_path, "mkv", source, "all", temp_path]
     if dry_run:
         print(f"  would run: {' '.join(args)}")
         return
@@ -487,7 +504,7 @@ def _out_subpath(disc):
     return disc.name
 
 
-def plan(discs, extract_dir, service_dirs, television_service_dirs):
+def plan(discs, extract_dir, movie_service_dirs, television_service_dirs):
     """Turn deduplicated discs into the jobs that still need ripping."""
     jobs = []
     for disc in sorted(discs, key=_out_subpath):
@@ -496,7 +513,7 @@ def plan(discs, extract_dir, service_dirs, television_service_dirs):
         if os.path.isdir(out_dir):
             continue  # already extracted
         if disc.media is Media.MOVIE:
-            if _movie_served(disc, service_dirs):
+            if _movie_served(disc, movie_service_dirs):
                 continue
         elif _television_served(disc, television_service_dirs):
             continue
@@ -504,10 +521,10 @@ def plan(discs, extract_dir, service_dirs, television_service_dirs):
     return jobs
 
 
-def _movie_served(disc, service_dirs):
+def _movie_served(disc, movie_service_dirs):
     return any(
         os.path.isfile(os.path.join(srv, disc.name + ".mkv"))
-        for srv in service_dirs
+        for srv in movie_service_dirs
     )
 
 
@@ -556,12 +573,12 @@ def _find_service_show(root, show_title):
 # --------------------------------------------------------------------------- #
 # 4. Execution
 # --------------------------------------------------------------------------- #
-def execute(jobs, dry_run):
+def execute(jobs, dry_run, makemkvcon_path):
     count = len(jobs)
     for index, job in enumerate(jobs, start=1):
         try:
             print(f"{index} of {count}: Extract {job.name} from {job.source}")
-            makemkvcon(job.source, job.out_dir, dry_run)
+            makemkvcon(job.source, job.out_dir, dry_run, makemkvcon_path)
         except subprocess.CalledProcessError as e:
             print(f"Error extracting {job.name}: {e}")
     if not jobs:
@@ -589,6 +606,11 @@ def parse_args(argv=None):
         description="Extract titles from disc backups (ISO / BDMV) with makemkvcon.",
     )
     parser.add_argument(
+        "discs_dir",
+        nargs="?", default=".",
+        help="directory containing disc backups (default: current directory)",
+    )
+    parser.add_argument(
         "-n", "--dry-run",
         action="store_true",
         help="preview what would be extracted without running makemkvcon",
@@ -596,14 +618,16 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
-def main(argv=None):
+def main(argv=None, config=None):
     args = parse_args(argv)
-    os.makedirs(EXTRACT_DIR, exist_ok=True)
+    if config is None:
+        config = load_config()
+    os.makedirs(config.extract_dir, exist_ok=True)
     problems = []
-    discs = discover(BACKUP_DIR, problems)
+    discs = discover(args.discs_dir, problems)
     winners = deduplicate(discs, problems)
-    jobs = plan(winners, EXTRACT_DIR, SERVICE_DIRS, TELEVISION_SERVICE_DIRS)
-    execute(jobs, dry_run=args.dry_run)
+    jobs = plan(winners, config.extract_dir, config.movie_service_dirs, config.television_service_dirs)
+    execute(jobs, dry_run=args.dry_run, makemkvcon_path=config.makemkvcon_path)
     report_problems(problems)
 
 

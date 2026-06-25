@@ -1,0 +1,26 @@
+# extract_titles.py configuration
+#
+# Copy this file to config.yaml (gitignored) and fill in your paths.
+# config.yaml is machine-specific and must NOT be committed to the repository.
+
+# Path to the makemkvcon executable.
+# Optional — defaults to /usr/bin/makemkvcon if not set.
+makemkvcon_path: /usr/bin/makemkvcon
+
+# Directory where MKV files are staged during extraction.
+# Rips land here as "<title>.temp/" while makemkvcon runs, then are
+# renamed to "<title>/" on success.
+extract_dir: /mnt/your-media/Temp
+
+# Directories already serving extracted movie files.
+# The script skips a movie disc if "<disc-name>.mkv" exists in any of these.
+# Supports multiple roots (e.g. Movies and Movies - Anime).
+movie_service_dirs:
+  - /mnt/your-media/Movies/Rips
+  - /mnt/your-media/Movies - Anime/Rips
+
+# Directories already serving extracted Television episodes.
+# The script skips a Television disc if every episode in its SxxEyy range
+# already exists under the show's folder in one of these roots.
+television_service_dirs:
+  - /mnt/your-media/Television/Rips
