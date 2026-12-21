@@ -65,30 +65,41 @@ titles.
 
 ## How the tests drive the real code
 
-The tests import the module fresh per test and monkeypatch the config constants
-(`BACKUP_DIR`, `SERVICE_DIRS`, `TELEVISION_SERVICE_DIRS`, `EXTRACT_DIR`) to point
-at throwaway `tmp_path` directories, then call the real phases — `discover()`,
-`deduplicate()`, or `main(["--dry-run"])`. `--dry-run` keeps `main()`
-side-effect-free (it prints the planned `Extract …` lines but never invokes
-`makemkvcon`); a separate `subprocess`-mocked test covers the real `makemkvcon`
-argv. The pipeline is `discover → deduplicate → plan → execute`, each a pure
-function over a list of `Disc` records.
+The tests load the module fresh per test and pass `main()` a `Config` whose
+directories point at throwaway `tmp_path` folders (`config.yaml` is never read),
+then call the real phases: `discover()`, `deduplicate()`, or
+`main(["--dry-run", ...])`. The pipeline is
+`discover → deduplicate → plan → execute → name_features`, plus the problems
+report.
+
+Nothing in the tests runs an external program or touches the network:
+`subprocess.run` (for `makemkvcon`), `probe_mkv` (for `ffprobe`) and the TMDB
+lookups are replaced with stand-ins. Real tool output is still covered through
+saved fixtures, such as `ffprobe/Brick_t00.json`.
 
 Coverage:
 
 - **`test_golden_nothing_to_do`** — the headline regression. Reconstructs the
-  real "up to date" library (`Discs-Movies.txt`) plus both service dirs and
+  real "up to date" library (`Discs-Movies.txt`) plus both movie service dirs and
   asserts `main()` rips nothing. Exercises classification, skip markers, dedup,
   and the already-serving skip together.
 - **`test_golden_discovery_counts`** — pins the discovered/deduped counts
   (149 UHD / 255 HD / 145 SD → 403 winners) so a classification regression is
   caught explicitly.
-- per-marker skip tests, UHD>HD>SD dedup, `(Criterion Collection)` key
+- Movies: per-marker skip tests, UHD>HD>SD dedup, `(Criterion Collection)` key
   normalization, and the already-extracted / already-serving skips.
+- Television: show discovery, fidelity resolution, episode-range parsing,
+  per-episode dedup, and the range-existence serving-skip against the real
+  `Discs-Television.txt` / `Service-Television.txt` (asserted as invariants, so
+  ongoing library cleanup doesn't break them).
+- Extraction: the `makemkvcon` command line, `--dry-run`, failed rips, stale
+  `.temp` folders, and the exit status.
+- Feature naming: parsing real `ffprobe` output, each rule in choosing the
+  feature, TMDB title matching, and when nothing is renamed.
 
-Behavior that isn't built yet (the unmarked-`BDMV` warning, `(SD)` synthesis for
-`.iso`) is specified in `TODO.md`; its tests will be written alongside the
-implementation, not before.
+Behavior that isn't built yet (`(SD)` synthesis for an unmarked `.iso`) is
+specified in [todo.md](todo.md); its tests will be written alongside the implementation,
+not before.
 
 ## Running
 
@@ -96,7 +107,8 @@ implementation, not before.
 python3 -m pytest tests/ -v
 ```
 
-(Requires `pytest`; on Debian/Ubuntu: `sudo apt install python3-pytest`.)
+(Requires `pytest` and PyYAML; on Debian/Ubuntu:
+`sudo apt install python3-pytest python3-yaml`.)
 
 ## Layout
 
@@ -106,12 +118,27 @@ tests/
 │   ├── Discs-Movies.txt         # pruned snapshot of the input disc library
 │   ├── Discs-Television.txt     # pruned snapshot of the Television disc library
 │   ├── Service-Movies.txt       # served titles -> Movies/Rips
-│   └── Service-Movies-Anime.txt # served titles -> Movies - Anime/Rips
+│   ├── Service-Movies-Anime.txt # served titles -> Movies - Anime/Rips
+│   ├── Service-Television.txt   # served episodes -> Television/Rips
+│   └── ffprobe/
+│       └── Brick_t00.json       # real ffprobe output for a ripped feature
 └── test_extract_titles.py
 ```
 
 The `Discs-*.txt` fixtures are **pruned**: only title folders, their
 `BDMV/`/`VIDEO_TS/` marker dir, and `.iso` files are kept — the per-disc
 internals the script never reads are dropped (272k → ~1.2k lines for Movies).
-Regenerate from a fresh `find` capture with the same pruning rule if the library
-changes.
+Service listings are kept whole.
+
+## Refreshing the fixtures
+
+`update_fixtures.py` recaptures every listing from the live library, applying
+the pruning rule. The trees to capture are listed under `fixtures:` in
+`config.yaml` (see `config.yaml.example`); the shares must be mounted.
+
+```bash
+./update_fixtures.py
+```
+
+Re-run the tests afterwards: the golden counts are pinned to the snapshot, so a
+real change to the library shows up as a deliberate test update.

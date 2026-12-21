@@ -3,7 +3,7 @@
 The script inspects the filesystem only *structurally* (os.listdir / isdir /
 isfile) and classifies discs by **name**; it never reads disc contents. So these
 tests reconstruct an empty skeleton filesystem from a `find -printf '%y\\t%p\\n'`
-listing (see TESTING.md) and run the real phases against it -- no logic is
+listing (see docs/testing.md) and run the real phases against it -- no logic is
 re-implemented here.
 
 The big regression case is `test_golden_nothing_to_do`: a real snapshot of the

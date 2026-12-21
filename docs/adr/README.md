@@ -6,7 +6,7 @@ migrated from the former `DECISIONS.md`.
 
 | ADR | Decision | Status |
 | --- | --- | --- |
-| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted; amended 2026-12-21 |
 | [0002](0002-classify-discs-by-name.md) | Classify discs by name, never by probing contents | Accepted |
 | [0003](0003-quality-marker-on-disc-entry.md) | Quality marker `(UHD)` / `(HD)` / `(SD)` on the disc entry | Accepted |
 | [0004](0004-one-winner-per-movie.md) | One winner per movie, deduplicated UHD > HD > SD | Accepted |

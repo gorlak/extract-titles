@@ -2,7 +2,7 @@
 """Regenerate the test fixtures from the live disc + service trees.
 
 Disc trees are *pruned* (title dirs + their BDMV/VIDEO_TS marker dir + .iso files
-only) to stay small and git-friendly -- see TESTING.md. Service trees are kept
+only) to stay small and git-friendly -- see docs/testing.md. Service trees are kept
 whole, since the .mkv listing is the data the serving-skip checks against.
 
 Runs from any working directory (paths are resolved relative to this file).
