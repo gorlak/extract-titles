@@ -196,6 +196,13 @@ that need a human fix rather than silently dropping them:
 - `redundant-marker` — a per-disc marker matching the show default (cosmetic).
 - `episode-collision` — two same-fidelity discs in one show share episode numbers
   (a duplicate to delete, or distinct content to renumber).
+- `extract-failed` — `makemkvcon` failed or couldn't start. An empty `.temp`
+  folder is removed so a re-run can retry; partial output is kept.
+- `stale-temp` — a `.temp` folder left by an earlier rip blocks this disc; check
+  it, delete it, and re-run.
+
+The script exits with status 1 when any queued rip didn't complete
+(`extract-failed` or `stale-temp`), and 0 otherwise.
 
 ## Testing
 

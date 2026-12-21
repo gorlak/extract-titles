@@ -347,6 +347,70 @@ def test_default_invocation_executes(et, tmp_path, monkeypatch):
     assert recorded == [[config.makemkvcon_path, "mkv", f"file:{expected_source}", "all", expected_out]]
 
 
+def _run_one_movie(et, tmp_path, monkeypatch, run, argv=()):
+    """Run main() over a single UHD movie disc with `run` standing in for
+    subprocess.run. Returns (exit status, stdout, the rip's .temp path)."""
+    listing = "d\t.\nd\t./Movie (2000) (UHD)\nd\t./Movie (2000) (UHD)/BDMV\n"
+    discs_dir = build_skeleton(listing, tmp_path / "discs")
+    config = et.Config(
+        extract_dir=str(tmp_path / "extract"),
+        movie_service_dirs=[],
+        television_service_dirs=[],
+    )
+    monkeypatch.setattr(et.subprocess, "run", run)
+    monkeypatch.setattr(et.time, "sleep", lambda *_: None)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        status = et.main([*argv, str(discs_dir)], config=config)
+    return status, out.getvalue(), tmp_path / "extract" / "Movie (2000) (UHD).temp"
+
+
+def test_failed_rip_is_reported_and_removes_empty_temp(et, tmp_path, monkeypatch):
+    def run(args, **kwargs):
+        raise et.subprocess.CalledProcessError(127, args)
+    status, out, temp = _run_one_movie(et, tmp_path, monkeypatch, run)
+    assert status == 1
+    assert "[extract-failed] (1)" in out
+    assert not temp.exists()  # empty, so a re-run isn't blocked
+
+
+def test_failed_rip_keeps_partial_output(et, tmp_path, monkeypatch):
+    def run(args, **kwargs):
+        Path(args[-1], "title_t00.mkv").write_bytes(b"partial")
+        raise et.subprocess.CalledProcessError(1, args)
+    status, out, temp = _run_one_movie(et, tmp_path, monkeypatch, run)
+    assert status == 1
+    assert "[extract-failed] (1)" in out
+    assert (temp / "title_t00.mkv").read_bytes() == b"partial"  # never deleted
+
+
+def test_missing_makemkvcon_is_reported(et, tmp_path, monkeypatch):
+    def run(args, **kwargs):
+        raise FileNotFoundError(args[0])
+    status, out, temp = _run_one_movie(et, tmp_path, monkeypatch, run)
+    assert status == 1
+    assert "[extract-failed] (1)" in out
+    assert not temp.exists()
+
+
+@pytest.mark.parametrize("argv", [(), ("--dry-run",)])
+def test_stale_temp_is_reported_not_ripped(et, tmp_path, monkeypatch, argv):
+    (tmp_path / "extract" / "Movie (2000) (UHD).temp").mkdir(parents=True)
+    calls = []
+    status, out, temp = _run_one_movie(et, tmp_path, monkeypatch, lambda args, **k: calls.append(args), argv)
+    assert calls == []
+    assert status == 1
+    assert "[stale-temp] (1)" in out
+    assert temp.is_dir()  # left for the user to inspect
+
+
+def test_successful_run_exits_zero(et, tmp_path, monkeypatch):
+    status, out, temp = _run_one_movie(et, tmp_path, monkeypatch, lambda args, **k: None)
+    assert status == 0
+    assert (tmp_path / "extract" / "Movie (2000) (UHD)").is_dir()
+    assert not temp.exists()
+
+
 # --------------------------------------------------------------------------- #
 # Television discovery (M3): show-vs-movie, fidelity resolution, span parsing
 # --------------------------------------------------------------------------- #

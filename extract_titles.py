@@ -104,7 +104,12 @@ class Problem:
     """
     path: str      # which disc needs attention
     kind: str      # 'unresolved-fidelity' | 'unparsable-span' | 'redundant-marker' | 'episode-collision'
+                   # | 'extract-failed' | 'stale-temp'
     detail: str    # what's wrong and how to fix it
+
+
+# Problem kinds meaning a queued rip didn't complete; main() exits non-zero.
+INCOMPLETE_KINDS = ("extract-failed", "stale-temp")
 
 
 # --------------------------------------------------------------------------- #
@@ -125,8 +130,8 @@ def makemkvcon(input_path, output_path, dry_run, makemkvcon_path):
 
     temp_path = output_path + '.temp'
     if os.path.isdir(temp_path):
-        print(f"Skipping extraction of {input_path} since temp folder {temp_path} exists! This script doesn't delete files by policy (to prevent bugs from deleting files). Please delete the temp folder manually.")
-        return
+        # Left by an earlier rip; never delete it, so the caller reports it.
+        raise FileExistsError(temp_path)
 
     args = [makemkvcon_path, "mkv", source, "all", temp_path]
     if dry_run:
@@ -139,13 +144,30 @@ def makemkvcon(input_path, output_path, dry_run, makemkvcon_path):
     os.makedirs(temp_path)
 
     # run makemkvcon
-    subprocess.run(args, check=True)
+    try:
+        subprocess.run(args, check=True)
+    except (subprocess.CalledProcessError, OSError):
+        _remove_if_empty(temp_path)
+        raise
 
     # give the filesystem some time to settle
     time.sleep(10)
 
     # rename temp_path to output_path
     os.rename(temp_path, output_path)
+
+
+def _remove_if_empty(path):
+    """Remove a failed rip's .temp folder, but only if makemkvcon wrote nothing
+    into it.
+
+    This is a deliberate exception to "never delete anything" (ADR-0008). A rip
+    that fails before writing anything (e.g. makemkvcon can't start) would
+    otherwise leave an empty .temp folder that blocks every retry as stale-temp.
+    os.rmdir refuses a non-empty folder, so partial rip output is never deleted.
+    """
+    if os.path.isdir(path) and not os.listdir(path):
+        os.rmdir(path)
 
 
 # --------------------------------------------------------------------------- #
@@ -573,14 +595,25 @@ def _find_service_show(root, show_title):
 # --------------------------------------------------------------------------- #
 # 4. Execution
 # --------------------------------------------------------------------------- #
-def execute(jobs, dry_run, makemkvcon_path):
+def execute(jobs, dry_run, makemkvcon_path, problems):
     count = len(jobs)
     for index, job in enumerate(jobs, start=1):
         try:
             print(f"{index} of {count}: Extract {job.name} from {job.source}")
             makemkvcon(job.source, job.out_dir, dry_run, makemkvcon_path)
-        except subprocess.CalledProcessError as e:
+        except FileExistsError as e:
+            print(f"Skipping {job.name}: temp folder {e} exists")
+            problems.append(Problem(
+                path=str(e), kind="stale-temp",
+                detail="Left by an earlier rip; check what's in it, delete it, and re-run.",
+            ))
+        except (subprocess.CalledProcessError, OSError) as e:
             print(f"Error extracting {job.name}: {e}")
+            problems.append(Problem(
+                path=job.source, kind="extract-failed",
+                detail=f"makemkvcon failed ({e}); fix the cause and re-run. "
+                       "Any partial output is kept in its .temp folder.",
+            ))
     if not jobs:
         print("Nothing to do!")
 
@@ -627,9 +660,11 @@ def main(argv=None, config=None):
     discs = discover(args.discs_dir, problems)
     winners = deduplicate(discs, problems)
     jobs = plan(winners, config.extract_dir, config.movie_service_dirs, config.television_service_dirs)
-    execute(jobs, dry_run=args.dry_run, makemkvcon_path=config.makemkvcon_path)
+    execute(jobs, dry_run=args.dry_run, makemkvcon_path=config.makemkvcon_path, problems=problems)
     report_problems(problems)
+    # Exit non-zero when a queued rip didn't happen, so callers can tell.
+    return 1 if any(p.kind in INCOMPLETE_KINDS for p in problems) else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
