@@ -1,0 +1,161 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_type": "video",
+            "side_data_list": [
+                {
+
+                }
+            ]
+        },
+        {
+            "codec_type": "audio",
+            "channels": 6
+        },
+        {
+            "codec_type": "audio",
+            "channels": 6
+        },
+        {
+            "codec_type": "audio",
+            "channels": 2
+        },
+        {
+            "codec_type": "audio",
+            "channels": 2
+        },
+        {
+            "codec_type": "audio",
+            "channels": 2
+        },
+        {
+            "codec_type": "audio",
+            "channels": 2
+        },
+        {
+            "codec_type": "subtitle"
+        }
+    ],
+    "chapters": [
+        {
+            "id": 2100210228200949950,
+            "time_base": "1/1000000000",
+            "start": 0,
+            "start_time": "0.000000",
+            "end": 517099916666,
+            "end_time": "517.099917",
+            "tags": {
+                "title": "Chapter 01"
+            }
+        },
+        {
+            "id": -8306820263244359259,
+            "time_base": "1/1000000000",
+            "start": 517099916666,
+            "start_time": "517.099917",
+            "end": 1303135166666,
+            "end_time": "1303.135167",
+            "tags": {
+                "title": "Chapter 02"
+            }
+        },
+        {
+            "id": -5152641637867931938,
+            "time_base": "1/1000000000",
+            "start": 1303135166666,
+            "start_time": "1303.135167",
+            "end": 2108147708333,
+            "end_time": "2108.147708",
+            "tags": {
+                "title": "Chapter 03"
+            }
+        },
+        {
+            "id": -2086388866971584592,
+            "time_base": "1/1000000000",
+            "start": 2108147708333,
+            "start_time": "2108.147708",
+            "end": 3106603500000,
+            "end_time": "3106.603500",
+            "tags": {
+                "title": "Chapter 04"
+            }
+        },
+        {
+            "id": -5994357569661906948,
+            "time_base": "1/1000000000",
+            "start": 3106603500000,
+            "start_time": "3106.603500",
+            "end": 3947360083333,
+            "end_time": "3947.360083",
+            "tags": {
+                "title": "Chapter 05"
+            }
+        },
+        {
+            "id": -7067843418539415623,
+            "time_base": "1/1000000000",
+            "start": 3947360083333,
+            "start_time": "3947.360083",
+            "end": 4820440625000,
+            "end_time": "4820.440625",
+            "tags": {
+                "title": "Chapter 06"
+            }
+        },
+        {
+            "id": -2912800165633032475,
+            "time_base": "1/1000000000",
+            "start": 4820440625000,
+            "start_time": "4820.440625",
+            "end": 5759670583333,
+            "end_time": "5759.670583",
+            "tags": {
+                "title": "Chapter 07"
+            }
+        },
+        {
+            "id": -4755125652439745756,
+            "time_base": "1/1000000000",
+            "start": 5759670583333,
+            "start_time": "5759.670583",
+            "end": 6312931625000,
+            "end_time": "6312.931625",
+            "tags": {
+                "title": "Chapter 08"
+            }
+        },
+        {
+            "id": 6895462257369767497,
+            "time_base": "1/1000000000",
+            "start": 6312931625000,
+            "start_time": "6312.931625",
+            "end": 6592752833333,
+            "end_time": "6592.752833",
+            "tags": {
+                "title": "Chapter 09"
+            }
+        },
+        {
+            "id": 6547194701031151338,
+            "time_base": "1/1000000000",
+            "start": 6592752833333,
+            "start_time": "6592.752833",
+            "end": 6593795541666,
+            "end_time": "6593.795542",
+            "tags": {
+                "title": "Chapter 10"
+            }
+        }
+    ],
+    "format": {
+        "duration": "6593.795000",
+        "size": "76203550507"
+    }
+}

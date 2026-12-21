@@ -28,3 +28,4 @@ migrated from the former `DECISIONS.md`.
 | [0020](0020-television-must-not-disturb-movies.md) | Television support must not disturb the movie path | Accepted |
 | [0021](0021-diagnostics-report-problems.md) | Do the work you can; report the problems you can't | Accepted |
 | [0022](0022-identify-episodes-by-corroborating-evidence.md) | Identify episodes by corroborating evidence | Proposed |
+| [0023](0023-name-the-movie-feature-after-ripping.md) | Name the movie feature after ripping | Proposed |

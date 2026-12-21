@@ -7,6 +7,15 @@
 # Optional — defaults to /usr/bin/makemkvcon if not set.
 makemkvcon_path: /usr/bin/makemkvcon
 
+# Path to the ffprobe executable (from ffmpeg), used to pick a movie's feature.
+# Optional — defaults to /usr/bin/ffprobe if not set.
+ffprobe_path: /usr/bin/ffprobe
+
+# File holding a TMDB read access token (themoviedb.org -> Settings -> API),
+# used to check a movie's runtime when picking its feature. Optional: without
+# it, features aren't named. Keep the token in its own file, outside the repo.
+tmdb_key_file: /path/to/secrets/tmdb-key
+
 # Directory where MKV files are staged during extraction.
 # Rips land here as "<title>.temp/" while makemkvcon runs, then are
 # renamed to "<title>/" on success.

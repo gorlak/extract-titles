@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
 import time
+import urllib.parse
+import urllib.request
 from dataclasses import dataclass
 from enum import Enum
 
@@ -18,6 +21,8 @@ class Config:
     movie_service_dirs: list
     television_service_dirs: list
     makemkvcon_path: str = "/usr/bin/makemkvcon"
+    ffprobe_path: str = "/usr/bin/ffprobe"
+    tmdb_key_file: str = None    # file holding a TMDB read access token
 
 
 def load_config(path=None):
@@ -37,11 +42,14 @@ def load_config(path=None):
     missing = [k for k in required if k not in data]
     if missing:
         sys.exit(f"ERROR: config.yaml is missing required keys: {', '.join(missing)}")
+    if "tmdb_key_file" in data:
+        # Relative to config.yaml, not to wherever the script is run from.
+        data["tmdb_key_file"] = os.path.join(os.path.dirname(os.path.abspath(path)), data["tmdb_key_file"])
     return Config(
         extract_dir=data["extract_dir"],
         movie_service_dirs=data["movie_service_dirs"] or [],
         television_service_dirs=data["television_service_dirs"] or [],
-        **( {"makemkvcon_path": data["makemkvcon_path"]} if "makemkvcon_path" in data else {} ),
+        **{k: data[k] for k in ("makemkvcon_path", "ffprobe_path", "tmdb_key_file") if k in data},
     )
 
 
@@ -104,7 +112,7 @@ class Problem:
     """
     path: str      # which disc needs attention
     kind: str      # 'unresolved-fidelity' | 'unparsable-span' | 'redundant-marker' | 'episode-collision'
-                   # | 'extract-failed' | 'stale-temp'
+                   # | 'extract-failed' | 'stale-temp' | 'feature-not-named'
     detail: str    # what's wrong and how to fix it
 
 
@@ -168,6 +176,116 @@ def _remove_if_empty(path):
     """
     if os.path.isdir(path) and not os.listdir(path):
         os.rmdir(path)
+
+
+# --------------------------------------------------------------------------- #
+# Feature naming (movies): pick the ripped feature and name it (ADR-0023)
+# --------------------------------------------------------------------------- #
+SIZE_TIE = 0.02             # titles within 2% of the largest count as "the biggest"
+RUNTIME_TOLERANCE = 0.15    # titles further than 15% from TMDB's runtime are dropped
+TMDB_API = "https://api.themoviedb.org/3"
+
+
+@dataclass(frozen=True)
+class Title:
+    """One ripped title (an MKV in a rip folder), as ffprobe reports it."""
+    file: str
+    seconds: int
+    size: int                 # bytes
+    chapters: int
+    audio_channels: tuple     # channel count of each audio track
+
+    def describe(self):
+        h, rem = divmod(self.seconds, 3600)
+        return (f"{self.file}: {h}:{rem // 60:02d}:{rem % 60:02d}, {self.size / 1e9:.1f} GB, "
+                f"{self.chapters} chapters, {len(self.audio_channels)} audio tracks")
+
+
+def parse_ffprobe(file, output):
+    """Build a Title from `ffprobe -show_entries format=duration,size
+    -show_entries stream=codec_type,channels -show_chapters -of json`."""
+    data = json.loads(output)
+    return Title(
+        file=file,
+        seconds=int(float(data["format"]["duration"])),
+        size=int(data["format"]["size"]),
+        chapters=len(data.get("chapters", [])),
+        audio_channels=tuple(s.get("channels", 0) for s in data["streams"]
+                             if s.get("codec_type") == "audio"),
+    )
+
+
+def probe_mkv(path, ffprobe_path):
+    args = [ffprobe_path, "-v", "error",
+            "-show_entries", "format=duration,size",
+            "-show_entries", "stream=codec_type,channels",
+            "-show_chapters", "-of", "json", path]
+    result = subprocess.run(args, check=True, capture_output=True, text=True)
+    return parse_ffprobe(os.path.basename(path), result.stdout)
+
+
+def choose_feature(titles, expected_seconds):
+    """Pick a movie's feature among its ripped titles the way it's done by hand
+    (ADR-0023): of the titles close to the expected runtime, the biggest; among
+    tied biggest, the one with chapters; then the most complete audio.
+    Returns (feature, candidates): the feature is None when there's no clear
+    choice, and candidates are the titles in contention.
+    """
+    titles = [t for t in titles
+              if abs(t.seconds - expected_seconds) <= RUNTIME_TOLERANCE * expected_seconds]
+    if not titles:
+        return None, []
+    largest = max(t.size for t in titles)
+    biggest = [t for t in titles if t.size >= largest * (1 - SIZE_TIE)]
+    chaptered = [t for t in biggest if t.chapters]
+    if len(chaptered) == 1:
+        return chaptered[0], biggest
+    pool = chaptered or biggest
+
+    def audio_rank(t):
+        return (len(t.audio_channels), sum(t.audio_channels))
+
+    best = max(audio_rank(t) for t in pool)
+    finalists = [t for t in pool if audio_rank(t) == best]
+    if len(finalists) == 1:
+        return finalists[0], biggest
+    return None, finalists
+
+
+def _tmdb_get(path, token, **query):
+    url = f"{TMDB_API}{path}?{urllib.parse.urlencode(query)}"
+    request = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}", "accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def _same_title(a, b):
+    """Compare titles ignoring case and punctuation ("Dr Caligari" == "Dr. Caligari")."""
+    return re.sub(r"[^a-z0-9]", "", a.lower()) == re.sub(r"[^a-z0-9]", "", b.lower())
+
+
+def tmdb_runtime(title, year, token):
+    """The runtime in minutes TMDB lists for exactly one film with this title and
+    year. Returns (minutes, None), or (None, why not)."""
+    results = _tmdb_get("/search/movie", token, query=title, year=year)["results"]
+    matches = [m for m in results
+               if m.get("release_date", "").startswith(str(year))
+               and (_same_title(m.get("title", ""), title)
+                    or _same_title(m.get("original_title", ""), title))]
+    if len(matches) != 1:
+        found = "no film" if not matches else f"{len(matches)} films"
+        return None, f'TMDB has {found} titled "{title}" from {year}'
+    runtime = _tmdb_get(f"/movie/{matches[0]['id']}", token).get("runtime")
+    if not runtime:
+        return None, f'TMDB lists no runtime for "{title}" ({year})'
+    return runtime, None
+
+
+def _title_and_year(disc):
+    """ "Brick (2006) (UHD)" -> ("Brick", 2006), or None if the name has no year."""
+    match = re.fullmatch(r"(.+?) \((\d{4})\)", sanitize_title(_strip_quality(disc.name)))
+    return (match.group(1), int(match.group(2))) if match else None
 
 
 # --------------------------------------------------------------------------- #
@@ -618,6 +736,67 @@ def execute(jobs, dry_run, makemkvcon_path, problems):
         print("Nothing to do!")
 
 
+# --------------------------------------------------------------------------- #
+# 5. Feature naming
+# --------------------------------------------------------------------------- #
+def name_features(discs, extract_dir, movie_service_dirs, dry_run, ffprobe_path, tmdb_token, problems):
+    """Rename each ripped movie's feature to "<disc name>.mkv" in its rip folder
+    (ADR-0023), leaving the other titles for the user to check and clear out.
+
+    Covers every movie rip folder without that file yet, so earlier rips are
+    named too. A disc already served is skipped: once the feature has been moved
+    to the service folder, the leftovers must not be picked again. Where the
+    feature isn't clear, nothing is renamed and the disc is reported.
+    """
+    for disc in sorted(discs, key=_out_subpath):
+        if disc.media is not Media.MOVIE or _movie_served(disc, movie_service_dirs):
+            continue
+        out_dir = os.path.join(extract_dir, _out_subpath(disc))
+        target = os.path.join(out_dir, disc.name + ".mkv")
+        if not os.path.isdir(out_dir) or os.path.exists(target):
+            continue
+        title_year = _title_and_year(disc)
+        if not tmdb_token or not title_year:
+            why = "no TMDB key is configured" if not tmdb_token else "the disc name has no (year)"
+            problems.append(Problem(
+                path=out_dir, kind="feature-not-named",
+                detail=f"Can't check runtimes because {why}; name the feature by hand.",
+            ))
+            continue
+        try:
+            runtime, why = tmdb_runtime(*title_year, tmdb_token)
+            titles = [probe_mkv(os.path.join(out_dir, f), ffprobe_path)
+                      for f in sorted(os.listdir(out_dir)) if f.endswith(".mkv")]
+        except (subprocess.CalledProcessError, OSError, ValueError, KeyError) as e:
+            problems.append(Problem(
+                path=out_dir, kind="feature-not-named",
+                detail=f"Couldn't look up or read the titles ({e}); name the feature by hand.",
+            ))
+            continue
+        if runtime is None:
+            problems.append(Problem(
+                path=out_dir, kind="feature-not-named",
+                detail=f"{why}, so the runtime can't be checked; name the feature by hand.",
+            ))
+            continue
+        feature, candidates = choose_feature(titles, runtime * 60)
+        if feature is None:
+            if candidates:
+                detail = ("Can't tell which title is the feature: "
+                          + "; ".join(t.describe() for t in candidates)
+                          + f'. Rename the right one to "{disc.name}.mkv".')
+            else:
+                detail = (f"No title is within {RUNTIME_TOLERANCE:.0%} of TMDB's runtime "
+                          f"({runtime} min); not a feature film? Name it by hand.")
+            problems.append(Problem(path=out_dir, kind="feature-not-named", detail=detail))
+            continue
+        print(f"Feature of {disc.name}: {feature.describe()}")
+        if dry_run:
+            print(f"  would rename it to {disc.name}.mkv")
+            continue
+        os.rename(os.path.join(out_dir, feature.file), target)
+
+
 def report_problems(problems):
     """Print the discs that need human attention, grouped by kind."""
     if not problems:
@@ -651,6 +830,16 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
+def _read_token(path):
+    if not path:
+        return None
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError as e:
+        sys.exit(f"ERROR: can't read tmdb_key_file: {e}")
+
+
 def main(argv=None, config=None):
     args = parse_args(argv)
     if config is None:
@@ -661,6 +850,9 @@ def main(argv=None, config=None):
     winners = deduplicate(discs, problems)
     jobs = plan(winners, config.extract_dir, config.movie_service_dirs, config.television_service_dirs)
     execute(jobs, dry_run=args.dry_run, makemkvcon_path=config.makemkvcon_path, problems=problems)
+    name_features(winners, config.extract_dir, config.movie_service_dirs,
+                  dry_run=args.dry_run, ffprobe_path=config.ffprobe_path,
+                  tmdb_token=_read_token(config.tmdb_key_file), problems=problems)
     report_problems(problems)
     # Exit non-zero when a queued rip didn't happen, so callers can tell.
     return 1 if any(p.kind in INCOMPLETE_KINDS for p in problems) else 0

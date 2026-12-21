@@ -769,3 +769,224 @@ def test_report_problems_groups_by_kind(et, capsys):
 def test_report_problems_silent_when_clean(et, capsys):
     et.report_problems([])
     assert capsys.readouterr().out == ""
+
+
+# --------------------------------------------------------------------------- #
+# Feature naming (ADR-0023): parsing ffprobe, choosing the feature, renaming it
+# --------------------------------------------------------------------------- #
+def title(et, file="Movie_t00.mkv", minutes=100, gb=30.0, chapters=0, audio=(6,)):
+    return et.Title(file=file, seconds=minutes * 60, size=int(gb * 1e9), chapters=chapters,
+                    audio_channels=tuple(audio))
+
+
+def choose(et, titles, minutes=100):
+    """choose_feature with TMDB listing the film at `minutes`."""
+    return et.choose_feature(titles, minutes * 60)
+
+
+def test_parse_real_ffprobe_output(et):
+    text = (FIXTURES / "ffprobe" / "Brick_t00.json").read_text()
+    t = et.parse_ffprobe("Brick_t00.mkv", text)
+    assert (t.seconds // 60, t.chapters, t.audio_channels) == (109, 10, (6, 6, 2, 2, 2, 2))
+    assert round(t.size / 1e9, 1) == 76.2
+
+
+def test_single_title_is_the_feature(et):
+    only = title(et)
+    assert choose(et, [only])[0] == only
+
+
+def test_biggest_title_wins(et):
+    feature = title(et, "b.mkv", gb=30)
+    assert choose(et, [title(et, "a.mkv", gb=2), feature, title(et, "c.mkv", gb=5)])[0] == feature
+
+
+def test_playlist_with_chapters_beats_identical_raw_stream(et):
+    """Brick, Mystery Men, Xanadu (UHD): the playlist and the raw stream behind
+    it tie on size and length; only the playlist has chapters."""
+    playlist = title(et, "Brick_t00.mkv", gb=76.2, chapters=10)
+    raw = title(et, "Brick_t01.mkv", gb=76.2, chapters=0)
+    assert choose(et, [playlist, raw])[0] == playlist
+
+
+def test_near_tie_on_size_still_counts_as_biggest(et):
+    chaptered = title(et, "b.mkv", gb=29.6, chapters=8)
+    assert choose(et, [title(et, "a.mkv", gb=30.0), chaptered])[0] == chaptered
+
+
+def test_audio_decides_when_no_biggest_title_has_chapters(et):
+    full = title(et, "b.mkv", audio=(6, 6, 2))
+    assert choose(et, [title(et, "a.mkv", audio=(6,)), full])[0] == full
+
+
+def test_audio_decides_between_chaptered_ties(et):
+    full = title(et, "a.mkv", chapters=10, audio=(8, 6, 2))
+    assert choose(et, [full, title(et, "b.mkv", chapters=10, audio=(6, 6, 2))])[0] == full
+
+
+def test_alternate_versions_are_ambiguous(et):
+    """The Cabinet of Dr Caligari (UHD): two playlists, both with chapters and
+    the same audio; one has music over the restoration credits -- a human choice."""
+    a = title(et, "a.mkv", minutes=77, gb=58.5, chapters=10, audio=(2, 2, 6, 6))
+    b = title(et, "b.mkv", minutes=77, gb=58.5, chapters=10, audio=(2, 2, 6, 6))
+    assert choose(et, [a, b], minutes=76) == (None, [a, b])
+
+
+def test_nothing_near_the_runtime_is_not_a_feature(et):
+    """A short-film or videography disc: nothing close to the listed runtime."""
+    assert choose(et, [title(et, "a.mkv", minutes=25), title(et, "b.mkv", minutes=12)]) == (None, [])
+
+
+def test_runtime_tolerance_allows_a_longer_cut(et):
+    cut = title(et, "a.mkv", minutes=114, chapters=12)
+    assert choose(et, [cut], minutes=100)[0] == cut
+
+
+def test_expected_runtime_drops_a_stitched_together_title(et):
+    jumble = title(et, "a.mkv", minutes=300, gb=60, chapters=40)
+    feature = title(et, "b.mkv", minutes=104, gb=30, chapters=12)
+    assert choose(et, [jumble, feature], minutes=100)[0] == feature
+
+
+def _rip_folder(et, tmp_path, monkeypatch, titles, served=False, runtime=(100, None)):
+    """A rip folder for "Movie (2000) (UHD)" holding `titles` (probing is stubbed,
+    and TMDB answers `runtime`).
+    Returns (disc, extract_dir, service_dir, rip folder)."""
+    extract = tmp_path / "extract"
+    out_dir = extract / "Movie (2000) (UHD)"
+    out_dir.mkdir(parents=True)
+    for t in titles:
+        (out_dir / t.file).write_bytes(b"")
+    srv = tmp_path / "srv"
+    srv.mkdir()
+    if served:
+        (srv / "Movie (2000) (UHD).mkv").write_bytes(b"")
+    by_file = {t.file: t for t in titles}
+    monkeypatch.setattr(et, "probe_mkv", lambda path, _ffprobe: by_file[os.path.basename(path)])
+    monkeypatch.setattr(et, "tmdb_runtime", lambda *a: runtime)
+    disc = et.Disc(source="src/BDMV", name="Movie (2000) (UHD)", quality=et.Quality.UHD, key="Movie (2000)")
+    return disc, extract, srv, out_dir
+
+
+def _name(et, disc, extract, srv, dry_run=False, token="token"):
+    problems = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        et.name_features([disc], str(extract), [str(srv)], dry_run, "ffprobe", token, problems)
+    return problems
+
+
+def test_feature_is_renamed_and_the_rest_left(et, tmp_path, monkeypatch):
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [
+        title(et, "Movie_t00.mkv", chapters=10), title(et, "Movie_t01.mkv")])
+    assert _name(et, disc, extract, srv) == []
+    assert sorted(p.name for p in out_dir.iterdir()) == ["Movie (2000) (UHD).mkv", "Movie_t01.mkv"]
+
+
+def test_dry_run_renames_nothing(et, tmp_path, monkeypatch):
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [title(et, "Movie_t00.mkv")])
+    _name(et, disc, extract, srv, dry_run=True)
+    assert [p.name for p in out_dir.iterdir()] == ["Movie_t00.mkv"]
+
+
+def test_unclear_feature_is_reported_not_renamed(et, tmp_path, monkeypatch):
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [
+        title(et, "Movie_t00.mkv", chapters=10), title(et, "Movie_t01.mkv", chapters=10)])
+    problems = _name(et, disc, extract, srv)
+    assert [p.kind for p in problems] == ["feature-not-named"]
+    assert "Movie_t00.mkv: 1:40:00" in problems[0].detail
+    assert sorted(p.name for p in out_dir.iterdir()) == ["Movie_t00.mkv", "Movie_t01.mkv"]
+
+
+def test_served_movie_is_not_renamed_again(et, tmp_path, monkeypatch):
+    """After the feature moves to the service folder, the leftover duplicate
+    must not be picked and named as the feature."""
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [title(et, "Movie_t01.mkv")], served=True)
+    assert _name(et, disc, extract, srv) == []
+    assert [p.name for p in out_dir.iterdir()] == ["Movie_t01.mkv"]
+
+
+def test_unreadable_title_is_reported(et, tmp_path, monkeypatch):
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [title(et, "Movie_t00.mkv")])
+    def fail(path, _ffprobe):
+        raise et.subprocess.CalledProcessError(1, ["ffprobe", path])
+    monkeypatch.setattr(et, "probe_mkv", fail)
+    assert [p.kind for p in _name(et, disc, extract, srv)] == ["feature-not-named"]
+    assert [p.name for p in out_dir.iterdir()] == ["Movie_t00.mkv"]
+
+
+def test_no_tmdb_key_names_nothing(et, tmp_path, monkeypatch):
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [title(et, "Movie_t00.mkv")])
+    problems = _name(et, disc, extract, srv, token=None)
+    assert [p.kind for p in problems] == ["feature-not-named"]
+    assert "no TMDB key" in problems[0].detail
+    assert [p.name for p in out_dir.iterdir()] == ["Movie_t00.mkv"]
+
+
+def test_film_not_found_on_tmdb_names_nothing(et, tmp_path, monkeypatch):
+    disc, extract, srv, out_dir = _rip_folder(et, tmp_path, monkeypatch, [title(et, "Movie_t00.mkv")],
+                                              runtime=(None, 'TMDB has no film titled "Movie" from 2000'))
+    problems = _name(et, disc, extract, srv)
+    assert [p.kind for p in problems] == ["feature-not-named"]
+    assert [p.name for p in out_dir.iterdir()] == ["Movie_t00.mkv"]
+
+
+def test_title_and_year_from_disc_name(et):
+    disc = et.Disc(source="s", name="Seven Samurai (1954) (Criterion Collection) (HD)",
+                   quality=et.Quality.HD, key="k")
+    assert et._title_and_year(disc) == ("Seven Samurai", 1954)
+
+
+def _tmdb(et, monkeypatch, results, runtime=110):
+    """Stand in for TMDB: `results` for a search, `runtime` for any film."""
+    def get(path, token, **query):
+        return {"results": results} if path == "/search/movie" else {"runtime": runtime}
+    monkeypatch.setattr(et, "_tmdb_get", get)
+
+
+def test_tmdb_runtime_matches_title_ignoring_punctuation(et, monkeypatch):
+    _tmdb(et, monkeypatch, [
+        {"id": 234, "title": "The Cabinet of Dr. Caligari", "release_date": "1920-02-27"},
+    ], runtime=76)
+    assert et.tmdb_runtime("The Cabinet of Dr Caligari", 1920, "t") == (76, None)
+
+
+def test_tmdb_runtime_ignores_similar_titles(et, monkeypatch):
+    _tmdb(et, monkeypatch, [
+        {"id": 9270, "title": "Brick", "release_date": "2006-03-31"},
+        {"id": 605846, "title": "Building Brick", "release_date": "2006-09-21"},
+    ])
+    assert et.tmdb_runtime("Brick", 2006, "t") == (110, None)
+
+
+def test_tmdb_runtime_matches_original_title(et, monkeypatch):
+    _tmdb(et, monkeypatch, [
+        {"id": 1, "title": "Spirited Away", "original_title": "Sen to Chihiro no Kamikakushi",
+         "release_date": "2001-07-20"},
+    ], runtime=125)
+    assert et.tmdb_runtime("Sen to Chihiro no Kamikakushi", 2001, "t") == (125, None)
+
+
+def test_tmdb_two_films_with_the_same_title_is_unclear(et, monkeypatch):
+    _tmdb(et, monkeypatch, [
+        {"id": 1, "title": "Twins", "release_date": "1988-12-09"},
+        {"id": 2, "title": "Twins", "release_date": "1988-01-01"},
+    ])
+    minutes, why = et.tmdb_runtime("Twins", 1988, "t")
+    assert minutes is None and "2 films" in why
+
+
+def test_tmdb_no_match_is_unclear(et, monkeypatch):
+    _tmdb(et, monkeypatch, [{"id": 1, "title": "Brick", "release_date": "2019-01-01"}])
+    minutes, why = et.tmdb_runtime("Brick", 2006, "t")
+    assert minutes is None and "no film" in why
+
+
+def test_tmdb_key_file_is_relative_to_config(et, tmp_path, monkeypatch):
+    config_dir = tmp_path / "repo"
+    config_dir.mkdir()
+    (config_dir / "config.yaml").write_text(
+        "extract_dir: /x\nmovie_service_dirs: []\ntelevision_service_dirs: []\n"
+        "tmdb_key_file: secrets/tmdb-key\n")
+    monkeypatch.chdir(tmp_path)  # run from somewhere else
+    config = et.load_config(str(config_dir / "config.yaml"))
+    assert config.tmdb_key_file == str(config_dir / "secrets" / "tmdb-key")

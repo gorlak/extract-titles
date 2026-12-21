@@ -136,8 +136,14 @@ Reference data is cached on disk so repeated runs don't hit rate-limited service
 
 ## Open questions
 
-- **Metadata source:** TMDB (Jellyfin's default, so numbering matches what's served)
-  or TVDB (records DVD order). Possibly per show.
+- **Metadata source:** *decided 2026-12-21:* **TMDB**, for Television as for movies
+  ([ADR-0023](0023-name-the-movie-feature-after-ripping.md)), because one free key
+  is the easiest setup. Jellyfin can't do these lookups for us: its remote search
+  returns no runtimes or episode lists. Caveat: TMDB's season and episode
+  numbering differs from TheTVDB's for some shows (mostly anime and specials). A
+  disc range that doesn't fit TMDB's season is reported rather than matched, and
+  TMDB "episode groups" (alternative orderings) can be selected per show if
+  needed.
 - **Dependencies and accounts:** `ffmpeg`, an OCR tool, TMDB and OpenSubtitles API
   keys (OpenSubtitles limits downloads), and the local LLM endpoint and model.
 - **Discovering titles before ripping:** `makemkvcon info` could drop "play all"

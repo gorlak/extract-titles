@@ -10,17 +10,19 @@ fully handle instead of silently dropping them.
 
 ## What it does
 
-The script is a pipeline of four pure phases over a `Disc` record:
+The script is a pipeline of five phases over a `Disc` record:
 
-1. **Discover** — recursively walk `BACKUP_DIR`, classifying each entry as a
+1. **Discover** — recursively walk the discs directory, classifying each entry as a
    movie disc, a television show (a marked folder whose children are discs), a
    skip, or a directory to descend into.
 2. **Deduplicate** — movies: keep only the highest-quality copy of each title,
    **UHD > Blu-ray (HD) > DVD (SD)**. Television: per-episode best fidelity (keep
    every disc that's the best source for some episode).
-3. **Plan** — drop anything already extracted (in `EXTRACT_DIR`) or already
+3. **Plan** — drop anything already extracted (in `extract_dir`) or already
    served, producing the list of rip jobs.
 4. **Extract** — run each job through `makemkvcon` (unless `--dry-run`).
+5. **Name features** — in each movie's rip folder, pick the feature film and
+   rename it to `<disc name>.mkv`, or report the disc if it isn't clear.
 
 Afterwards it prints a **problems report**: discs that need a human fix (no
 quality marker, no episode range, etc.) — see [Diagnostics](#diagnostics).
@@ -86,43 +88,70 @@ For each deduplicated title:
 - DVDs: rip from `iso:<path>` (or `VIDEO_TS/` if the entry is an unpacked
   folder).
 - Blu-ray / UHD: rip from `file:<path>/BDMV`.
-- **Skip** if the movie already exists in `EXTRACT_DIR`, or if a
-  `<title>.mkv` already exists in any of the `SERVICE_DIRS`.
+- **Skip** if the movie already exists in `extract_dir`, or if a
+  `<title>.mkv` already exists in any of the `movie_service_dirs`.
 
 Output is written to a `<title>.temp` folder first and only renamed to the final
 name once `makemkvcon` succeeds, so an interrupted rip never looks complete.
 
+### 4. Feature naming (movies)
+
+A movie disc rips every title over 2 minutes, often including the feature twice
+(the authored playlist and the raw stream behind it). After extraction, the script
+probes each MKV in a movie's rip folder with `ffprobe` and picks the feature the
+way you would by hand
+([ADR-0023](docs/adr/0023-name-the-movie-feature-after-ripping.md)):
+
+1. ignore titles more than 15% away from the film's runtime on TMDB, looked up by
+   the title and year in the disc name (short films and the like usually match
+   nothing, so they're left to you);
+2. take the biggest titles (within 2% of the largest);
+3. among those, the one with chapter marks;
+4. failing that, the one with the most audio tracks.
+
+The feature is renamed in place to `<disc name>.mkv`; the other titles are left
+for you to check and clear out, and moving the feature into a service folder is
+up to you. If the choice isn't clear (two cuts of the film, say), nothing is
+renamed and the disc is reported as `feature-not-named` with each candidate's
+details. Folders ripped by earlier runs are named too; a movie that's already
+served is skipped.
+
 ## Configuration
 
-Edit the constants at the top of `extract_titles.py`:
+Copy `config.yaml.example` to `config.yaml` (not committed) and fill in your
+paths:
 
-| Constant       | Meaning                                                        |
-| -------------- | -------------------------------------------------------------- |
-| `MAKEMKVCON`   | Path to the `makemkvcon` executable.                           |
-| `BACKUP_DIR`   | Root folder of disc backups to scan (default `.`).             |
-| `EXTRACT_DIR`  | Where ripped MKVs are written.                                 |
-| `SERVICE_DIRS` | Movie folders of already-served titles; used to skip re-ripping. |
-| `TELEVISION_SERVICE_DIRS` | Television service root(s); used for the episode-range serving-skip. |
-| `collection_strings` | Substrings stripped from titles (e.g. ` (Criterion Collection)`). |
+| Key | Meaning |
+| --- | --- |
+| `extract_dir` | Where ripped MKVs are written. |
+| `movie_service_dirs` | Movie folders of already-served titles; used to skip re-ripping. |
+| `television_service_dirs` | Television service root(s); used for the episode-range serving-skip. |
+| `makemkvcon_path` | Path to `makemkvcon` (optional; default `/usr/bin/makemkvcon`). |
+| `ffprobe_path` | Path to `ffprobe`, used for feature naming (optional; default `/usr/bin/ffprobe`). |
+| `tmdb_key_file` | File holding a TMDB read access token, used for feature naming (optional; without it, no features are named). |
+
+Titles are also normalized with `collection_strings` in the script (e.g.
+` (Criterion Collection)` is stripped).
 
 ### Safety notes
 
-- The script **never deletes** files. If a `<title>.temp` folder already exists
-  it refuses to re-rip and asks you to remove it manually.
+- The script **never deletes** rip output. If a `<title>.temp` folder already
+  exists it refuses to re-rip and reports it for you to remove. (The one
+  exception: a `.temp` folder that a failed rip left empty is removed.)
 - Extraction writes to `<out>.temp` and only renames to the final name on success,
   so an interrupted rip never looks complete.
 - Use `--dry-run` to preview the plan without ripping anything.
 
 ## Usage
 
-Run from **inside** `BACKUP_DIR` (paths are resolved relative to `.`):
+Pass the discs directory (default: the current directory):
 
 ```bash
-# Preview: print the plan + problems report, rip nothing
-./extract_titles.py --dry-run
+# Preview: print the plan, the features it would name, and the problems report
+./extract_titles.py --dry-run /mnt/discs/Movies
 
-# Real run: actually rip (default is execute)
-./extract_titles.py
+# Real run: rip and name features (default is execute)
+./extract_titles.py /mnt/discs/Movies
 ```
 
 ## Library naming convention
@@ -200,6 +229,9 @@ that need a human fix rather than silently dropping them:
   folder is removed so a re-run can retry; partial output is kept.
 - `stale-temp` — a `.temp` folder left by an earlier rip blocks this disc; check
   it, delete it, and re-run.
+- `feature-not-named` — a movie's rip folder has no clear feature (alternate cuts,
+  no title near TMDB's runtime, or the film not found on TMDB); rename the right
+  title to `<disc name>.mkv`.
 
 The script exits with status 1 when any queued rip didn't complete
 (`extract-failed` or `stale-temp`), and 0 otherwise.

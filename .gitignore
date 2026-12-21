@@ -5,3 +5,5 @@ __pycache__/
 
 # this is the private user's data
 config.yaml
+
+secrets/
