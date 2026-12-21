@@ -1,13 +1,13 @@
 # Television support — implementation plan
 
 Sequenced plan for adding Television extraction to `extract_titles.py`. The **decisions**
-behind this design live in `DECISIONS.md`; this document is the *how* and the
-*order*. Episode-number mapping is explicitly **out of scope** (a human job).
+behind this design live in the [ADRs](adr/README.md); this document is the *how*
+and the *order*. Episode-number mapping is **out of scope** for this plan; see
+[ADR-0022](adr/0022-identify-episodes-by-corroborating-evidence.md).
 
 > **Status (2026-06-23):** M1–M6 implemented on branch `television-support`
 > (55 tests pass; movies golden preserved at 149/255/145 → 403). **M7
 > (fidelity-aware upgrade) is deferred** — not needed for the current library.
-> See `IMPLEMENTATION_REPORT.md` for the run-down and follow-ups.
 
 ## Guardrail principle
 
@@ -133,7 +133,7 @@ phase cares where the marker came from.
 
 - **Scope.** Thread a `Problem` collector through the phases and print a grouped
   report at the end of a run (and in `--dry-run`). Burn down the catalogue from
-  `DECISIONS.md` § Diagnostics: `unresolved-fidelity` (a `BDMV`/disc with no marker
+  [ADR-0021](adr/0021-diagnostics-report-problems.md): `unresolved-fidelity` (a `BDMV`/disc with no marker
   and no folder default — *stop silently dropping it*, the `Network` case),
   `unparsable-span` (a Television disc with no `SxxEyy[-Ezz]` — still rips, but
   can't range-skip), and `redundant-marker` (cosmetic hint). Replaces the
@@ -183,7 +183,8 @@ phase cares where the marker came from.
 
 ## Out of scope
 
-- Mapping a ripped `titleNN.mkv` to a specific `SxxEyy` (no canonical source).
+- Mapping a ripped `titleNN.mkv` to a specific `SxxEyy`; proposed separately in
+  [ADR-0022](adr/0022-identify-episodes-by-corroborating-evidence.md).
 - A coverage-matched Television golden test (needs a service capture that overlaps the
   disc fixtures; today's `Service-Television.txt` pins the naming convention only).
 

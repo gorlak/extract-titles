@@ -25,7 +25,8 @@ The script is a pipeline of four pure phases over a `Disc` record:
 Afterwards it prints a **problems report**: discs that need a human fix (no
 quality marker, no episode range, etc.) — see [Diagnostics](#diagnostics).
 
-Design rationale for every rule below lives in [DECISIONS.md](DECISIONS.md);
+Design rationale for every rule below lives in the
+[architecture decision records](docs/adr/README.md);
 the television build sequence is in [docs/television-plan.md](docs/television-plan.md).
 
 ### 1. Discovery
@@ -166,7 +167,7 @@ Television/
     └── Twin Peaks S00E01 (UHD)/      └─ BDMV/...   # per-disc override -> UHD
 ```
 
-Key rules (full rationale in [DECISIONS.md](DECISIONS.md)):
+Key rules (full rationale in the [ADRs](docs/adr/README.md)):
 
 - **Fidelity resolution:** a disc's quality is its own marker if present, else the
   show-folder default. So a show is normally single-fidelity with clean disc
@@ -178,9 +179,11 @@ Key rules (full rationale in [DECISIONS.md](DECISIONS.md)):
 - **Serving-skip:** a disc is skipped only when **every** episode in its range
   already exists in `TELEVISION_SERVICE_DIRS` (matched as `<Show> SxxEyy*`,
   tolerating a trailing episode title and any video extension).
-- **Episode → file mapping is *your* job.** The script rips a disc's titles into
-  `EXTRACT_DIR/<Show (Q)>/<disc>/`; you identify and rename the episodes (there's
-  no reliable machine source for disc-title → `SxxEyy`).
+- **Episode → file mapping is *your* job, for now.** The script rips a disc's
+  titles into `EXTRACT_DIR/<Show (Q)>/<disc>/`; you identify and rename the
+  episodes. [ADR-0022](docs/adr/0022-identify-episodes-by-corroborating-evidence.md)
+  (proposed) adds a separate step that proposes the mapping from durations,
+  subtitles, title cards and synopses, for you to confirm.
 
 ## Diagnostics
 

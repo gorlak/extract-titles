@@ -100,7 +100,7 @@ class Problem:
     """A disc the script couldn't fully handle; reported for the user to fix.
 
     The script does all the work it can and never silently drops a disc — it
-    collects these and prints a report (see report_problems / DECISIONS.md).
+    collects these and prints a report (see report_problems / docs/adr/0021).
     """
     path: str      # which disc needs attention
     kind: str      # 'unresolved-fidelity' | 'unparsable-span' | 'redundant-marker' | 'episode-collision'
